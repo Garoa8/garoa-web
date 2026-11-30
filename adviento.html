@@ -94,11 +94,20 @@
   .contenido .diario { background:#f1e7e5; padding:14px 16px; border-left:3px solid var(--gold); }
   .contenido .diario p { margin:0 0 8px; }
   .contenido audio { display:block; width:100%; margin:8px 0 16px; }
+  .musica { position:fixed; right:16px; bottom:16px; z-index:15; width:44px; height:44px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; background:rgba(46,5,7,.55); color:var(--cream); border:1px solid rgba(249,247,246,.4); cursor:pointer; transition:background .3s, color .3s, border-color .3s; }
+  .musica:hover { border-color:var(--cream); }
+  .musica:focus-visible { outline:2px solid var(--cream); outline-offset:3px; }
+  .musica[aria-pressed="true"] { background:var(--linen); color:var(--garnet); border-color:var(--linen); }
+  .musica svg { width:18px; height:18px; fill:currentColor; }
 </style>
 <!-- Analítica sin cookies (Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
 </head>
 <body class="bloqueado">
+<button class="musica" type="button" aria-pressed="false" aria-label="Poner música" title="Poner música" data-umami-event="clic-musica-adviento">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5v11.1a3.6 3.6 0 1 0 2 3.2V8.2l7-1.6v6a3.6 3.6 0 1 0 2 3.2V2z"/></svg>
+</button>
+<audio id="musica" src="taller-navidad-musica.m4a" preload="none" loop></audio>
 <canvas id="brillo"></canvas>
 <canvas id="confeti"></canvas>
 <header>
@@ -651,6 +660,42 @@ pinta();
   addEventListener('resize', size);
   addEventListener('load', () => setTimeout(lluvia, 250));
 })();
+</script>
+<script>
+  (function () {
+    var boton = document.querySelector('.musica');
+    var audio = document.getElementById('musica');
+    var VOLUMEN = 0.55, fundido;
+    function fundir(destino, alAcabar) {
+      var pasos = 0;
+      clearInterval(fundido);
+      fundido = setInterval(function () {
+        var paso = audio.volume + (destino > audio.volume ? .04 : -.04);
+        if (Math.abs(destino - audio.volume) <= .04 || ++pasos > 25) {
+          audio.volume = destino; clearInterval(fundido); if (alAcabar) alAcabar();
+        } else { audio.volume = paso; }
+      }, 60);
+    }
+    function marcar(sonando) {
+      var texto = sonando ? 'Parar la música' : 'Poner música';
+      boton.setAttribute('aria-pressed', sonando);
+      boton.setAttribute('aria-label', texto);
+      boton.title = texto;
+    }
+    boton.addEventListener('click', function () {
+      if (boton.getAttribute('aria-pressed') === 'true') {
+        marcar(false);
+        fundir(0, function () { audio.pause(); });
+      } else {
+        clearInterval(fundido);
+        if (audio.paused) audio.volume = 0;
+        audio.play().then(function () { marcar(true); fundir(VOLUMEN); }).catch(function () { marcar(false); });
+      }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && !audio.paused) { clearInterval(fundido); audio.pause(); marcar(false); }
+    });
+  })();
 </script>
 </body>
 </html>
