@@ -61,12 +61,46 @@
   .ficha button { font-family:'Lato',sans-serif; font-size:12px; letter-spacing:.2em; background:var(--garnet); color:var(--cream); border:0; padding:11px 22px; cursor:pointer; }
 
   canvas { position:fixed; inset:0; pointer-events:none; z-index:20; }
+  #confeti { z-index:25; }
+
+  /* contenido de los cajones (mismo diseño que la vista previa) */
+  dialog { width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 32px); }
+  .ficha { max-height:calc(100vh - 32px); overflow-y:auto; }
+  .ficha .bienvenida { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; line-height:1.5; margin:0 0 22px; padding-bottom:22px; border-bottom:1px solid var(--gold); }
+  .ficha .motivo { display:block; width:92px; height:auto; margin:0 auto 10px; }
+  .contenido { text-align:left; }
+  .contenido h3 { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; margin:26px 0 8px; }
+  .contenido p, .contenido li { font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.5; }
+  .contenido p { margin:0 0 12px; }
+  .contenido ul, .contenido ol { margin:0 0 12px; padding-left:22px; }
+  .contenido li { margin-bottom:8px; }
+  .contenido a { color:var(--garnet); }
+  .contenido .descarga { display:inline-block; font:700 12px 'Lato',sans-serif; letter-spacing:.2em; background:var(--gold); color:#2e0507; text-decoration:none; padding:12px 22px; margin:4px 0 8px; }
+  .contenido .tarea { text-align:center; margin:-4px auto 20px; max-width:400px; }
+  .contenido .tarea span { display:block; font:700 11px 'Lato',sans-serif; letter-spacing:.25em; text-transform:uppercase; color:#8a6a2a; margin-bottom:4px; }
+  .contenido .gancho { text-align:center; font-style:italic; color:#8a5a5c; }
+  .contenido .letra { font-family:'Lato',sans-serif; font-size:12px; line-height:1.5; color:#8a5a5c; }
+  .contenido .foto { position:relative; margin:4px -6px 14px; border-radius:3px; overflow:hidden; }
+  .contenido .foto img { display:block; width:100%; height:auto; }
+  .contenido .foto::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(to bottom, rgba(46,5,7,0), rgba(46,5,7,.78)); }
+  .contenido .foto .frase { position:absolute; z-index:1; left:0; right:0; bottom:0; margin:0; padding:0 26px 24px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(22px, 5.6vw, 29px); line-height:1.25; color:var(--cream); text-shadow:0 1px 12px rgba(0,0,0,.35); }
+  .contenido .aceite { border:1px solid #e3d3d0; border-radius:3px; padding:14px 16px 10px; margin:0 0 14px; background:#fff; }
+  .contenido .aceite h4 { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:22px; margin:0; }
+  .contenido .aceite .inci { font:italic 12px 'Lato',sans-serif; color:#8a5a5c; margin:0 0 8px; }
+  .contenido .aceite dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0 0 8px; font-family:'Lato',sans-serif; font-size:13.5px; line-height:1.45; }
+  .contenido .aceite dt { font-weight:700; color:#8a6a2a; }
+  .contenido .aceite dd { margin:0; color:#3a2324; }
+  .contenido .aceite .producto { font:13px 'Lato',sans-serif; margin:6px 0 2px; }
+  .contenido .diario { background:#f1e7e5; padding:14px 16px; border-left:3px solid var(--gold); }
+  .contenido .diario p { margin:0 0 8px; }
+  .contenido audio { display:block; width:100%; margin:8px 0 16px; }
 </style>
 <!-- Analítica sin cookies (Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
 </head>
 <body class="bloqueado">
 <canvas id="brillo"></canvas>
+<canvas id="confeti"></canvas>
 <header>
   <img src="narciso.garoa.cream.png" alt="GAROA Organic Skin Rituals">
   <h1>Calendario de adviento</h1>
@@ -94,10 +128,12 @@
 
 <dialog id="modal">
   <div class="ficha">
+    <div id="mAntes"></div>
+    <div id="mMotivo"></div>
     <div class="tag" id="mTag"></div>
     <h2 id="mTit"></h2>
     <div class="tema" id="mTema"></div>
-    <p id="mTxt"></p>
+    <div class="contenido" id="mTxt"></div>
     <button onclick="document.getElementById('modal').close()">CERRAR</button>
   </div>
 </dialog>
@@ -110,14 +146,348 @@ const nums = [7,15,2,19, 11,4,22,9, 1,17,13,6, 20,10,3,16, 12,23,8,5, 18,14,21,2
 
 const temas = d => d <= 7 ? 'Semana 1 · La piel en invierno' : d <= 14 ? 'Semana 2 · Ritual y calma'
                : d <= 21 ? 'Semana 3 · Leer y elegir mejor' : 'Semana 4 · Cerrar el año cuidándote';
-// PENDIENTE (noviembre): los 24 textos de Sarai. Mientras tanto, textos provisionales.
-const especiales = {
-  5:  'Sorpresa: la tienda abre para ti antes que para nadie, con un regalo dentro.',
-  8:  'Aquí irá la puerta del vídeo «Antes del ritual».',
-  12: 'Aquí irá el aviso del último día de pedido para que llegue antes de Navidad.',
-  20: 'Aquí irán las plazas de asesoría de enero.',
-  24: 'El cierre del adviento y tu regalo final.'
+const CAJONES = {
+  1: {
+    antes: `<p class="bienvenida">¡Hola! Estoy encantada de teneros aquí porque la Navidad es una de mis épocas favoritas y en mi cabeza ronda desde finales de agosto. En cuanto acaba Halloween y celebramos a los seres queridos que ya no están con nosotros, solo reproduzco a Mariah y cía. Así que te doy la bienvenida a este calendario lleno de regalitos y sorpresas que espero que te encanten.</p>`,
+    titulo: 'Comienza diciembre con un momento para ti',
+    html: `
+
+      <h3>Qué le pasa a tu piel en invierno</h3>
+      <p>En invierno tu piel te manda mensajes: tirantez, descamación, rojeces que antes no estaban. Tienen tres explicaciones:</p>
+      <ul>
+        <li><strong>Los contrastes del día.</strong> Mañanas de 10 grados, mediodías de 20 o 25, la calle fría y la casa caliente: tu piel pasa el día adaptándose. La barrera cambia con el clima y con las estaciones, y este otoño se lo está poniendo difícil.</li>
+        <li><strong>La calefacción y el agua caliente.</strong> La calefacción seca el aire de casa, y cuando la humedad baja de un 30 %, la piel y los ojos se resecan. Y el agua caliente daña la barrera bastante más que la tibia.</li>
+        <li><strong>Una barrera con menos «cemento».</strong> En invierno, el estrato córneo —la capa más externa de la piel— tiene muchos menos lípidos que en primavera y verano, sobre todo ceramidas, que son las que ayudan a mantener el agua dentro.</li>
+      </ul>
+      <p>Frío y poca humedad juntos reducen la función barrera y hacen que la piel reaccione más ante irritantes.</p>
+
+      <h3>Tu ritual de esta noche</h3>
+      <p>Te dejo una mascarilla de avena para hacer esta noche con algo que seguro tienes en la despensa. Descárgala, guárdala en el móvil o imprímela.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/cajon-01-mascarilla-avena.pdf" download>DESCARGAR MI RITUAL</a></p>
+
+`
+  },
+  2: {
+    titulo: 'Tu ritual de mañana en invierno',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Busca un aceite vegetal y hazte un masaje. Un momento para ti.</p>
+      <figure class="foto">
+        <img src="adviento/cajon-02-gotero.jpg" alt="Sarai, con bata de gofre, se pone unas gotas de aceite en la mejilla con los ojos cerrados">
+        <p class="frase">En invierno, cuidar la barrera apetece: es la estación de los aceites.</p>
+      </figure>
+      <p class="gancho">Mañana te cuento por qué tu piel lo agradece.</p>
+`
+  },
+  3: {
+    titulo: 'Cuatro aceites, cuatro maneras',
+    html: `
+      <p>Ayer te dije que en invierno apetecen los aceites. Hoy, por qué no todos hacen lo mismo.</p>
+      <p>Tu barrera es una pared: las células son los ladrillos y, entre ellas, hay un cemento de lípidos que guarda el agua.</p>
+
+      <div class="aceite">
+        <h4>Rosa mosqueta</h4><p class="inci">Rosa canina fruit oil</p>
+        <dl>
+          <dt>Comedogenicidad</dt><dd>1/5</dd>
+          <dt>Piel sensible</dt><dd>Sí, probándola antes en una zona pequeña.</dd>
+          <dt>Fotosensible</dt><dd>No está demostrado. Muchas marcas aconsejan usarla de noche porque contiene trazas de ácido retinoico, pero la cantidad es mínima.</dd>
+          <dt>Tipo de piel</dt><dd>Mixta o con tendencia grasa.</dd>
+          <dt>Textura</dt><dd>Ligera y seca.</dd>
+          <dt>Conservación</dt><dd>Delicada: se oxida con la luz y el calor. Guárdala en frío y a oscuras, y gástala pronto.</dd>
+        </dl>
+        <p class="producto">Mi favorita: <a href="https://beclementine.es/producto/aceite-bioregenerante-de-rosa-mosqueta-edicion-limitada-10ml/" target="_blank" rel="noopener">Rosehip BioRegenerate de Pai, en tamaño mini</a></p>
+      </div>
+
+      <div class="aceite">
+        <h4>Jojoba</h4><p class="inci">Simmondsia chinensis seed oil</p>
+        <dl>
+          <dt>Comedogenicidad</dt><dd>2/5</dd>
+          <dt>Piel sensible</dt><dd>Sí.</dd>
+          <dt>Fotosensible</dt><dd>No.</dd>
+          <dt>Tipo de piel</dt><dd>Grasa, mixta o con tendencia a granitos.</dd>
+          <dt>Textura</dt><dd>No es un aceite: es una cera líquida. Ligera, y la que menos sella de las cuatro.</dd>
+          <dt>Conservación</dt><dd>Muy estable, apenas se enrancia.</dd>
+        </dl>
+        <p class="producto">Para el pelo: <a href="https://beclementine.es/producto/aceite-de-jojoba-100ml/" target="_blank" rel="noopener">aceite de jojoba de Apeiron</a>, unas gotas en las puntas secas.</p>
+      </div>
+
+      <div class="aceite">
+        <h4>Almendras dulces</h4><p class="inci">Prunus amygdalus dulcis oil</p>
+        <dl>
+          <dt>Comedogenicidad</dt><dd>2/5</dd>
+          <dt>Piel sensible</dt><dd>Sí, salvo alergia a los frutos secos. Tampoco en bebés con piel atópica.</dd>
+          <dt>Fotosensible</dt><dd>No.</dd>
+          <dt>Tipo de piel</dt><dd>Normal a seca, y cuerpo.</dd>
+          <dt>Textura</dt><dd>Untuosa y suave, ideal para masaje.</dd>
+          <dt>Conservación</dt><dd>Media: en un sitio fresco.</dd>
+        </dl>
+        <p class="producto">Me encanta: <a href="https://beclementine.es/producto/aceite-corporal-bebe-y-piel-sensible/" target="_blank" rel="noopener">aceite corporal bebé y piel sensible de Matarrania</a>, una mezcla de aceites con almendras.</p>
+      </div>
+
+      <div class="aceite">
+        <h4>Coco</h4><p class="inci">Cocos nucifera oil</p>
+        <dl>
+          <dt>Comedogenicidad</dt><dd>4/5</dd>
+          <dt>Piel sensible</dt><dd>En el cuerpo, sí. En la cara, con prudencia si te salen granitos.</dd>
+          <dt>Fotosensible</dt><dd>No.</dd>
+          <dt>Tipo de piel</dt><dd>Seca, y sobre todo cuerpo.</dd>
+          <dt>Textura</dt><dd>Sólida con el frío; se funde con el calor de las manos.</dd>
+          <dt>Conservación</dt><dd>Muy estable.</dd>
+        </dl>
+        <p class="producto">Uno sencillo y puro: <a href="https://beclementine.es/producto/aceite-de-coco-bio/" target="_blank" rel="noopener">aceite de coco bio de Comptoir des Huiles</a></p>
+      </div>
+
+      <p class="letra">La comedogenicidad es orientativa: sale de pruebas antiguas, no de estudios en la cara. Si dudas, prueba en una zona pequeña.</p>
+      <p class="letra">Estos productos son de Be Clementine, una tienda que conozco y en la que compro. No gano comisión, pero ellas me hacen un descuento por recomendarlas: si compras, diles que vienes de parte de GAROA.</p>
+
+      <p>Cada aceite está hecho de piezas distintas: unas se parecen al cemento de tu piel y se integran, otras se quedan encima como un velo. Por eso elegir aceite es elegir qué le das a tu barrera.</p>
+
+      <h3>Tu diario de un día</h3>
+      <div class="diario">
+        <p>Sin juicio, sin análisis: solo registro. Con buena luz y la yema de un dedo limpio.</p>
+        <p><em>Esta noche, tras limpiar:</em> Tirante · Cómoda · Grasa · Irritada</p>
+        <p><em>Mañana, antes de aplicar nada.</em> Al tacto: Tirante · Normal · Grasa · Mixta. A la vista: Opaca · Luminosa · Rojeces · Granitos</p>
+        <p><em>Una línea libre:</em> lo que te llame la atención.</p>
+      </div>
+      <p style="text-align:center"><a class="descarga" href="adviento/cajon-03-diario.pdf" download>DESCARGAR MI DIARIO</a></p>
+      <p class="gancho">Guárdalo para ti. El domingo lo repetimos y comparas.</p>
+`
+  },
+  4: {
+    titulo: 'Un minuto antes de la crema',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Escucha el audio con tu crema o tu aceite ya en las manos.</p>
+      <p style="text-align:center">Hoy no hay nada que leer. Dale al play antes de tu crema de esta noche: un minuto para respirar, notar tus manos y llegar a tu piel sin prisa.</p>
+      <audio controls preload="none" src="adviento/cajon-04-audio.mp3"></audio>
+`
+  },
+  5: {
+    titulo: 'Tu ritual de noche',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Baja la luz y deja el móvil fuera del baño.</p>
+      <figure class="foto">
+        <img src="adviento/cajon-10-noche.jpg" alt="Un gua sha de cuarzo rosa y una flor seca sobre una mesa de madera, en penumbra cálida">
+        <p class="frase">De noche no hay prisa: luz baja, aceite tibio y cinco minutos para ti.</p>
+      </figure>
+      <p class="gancho">El martes abro algo pensado para tu pelo, y te lo enseño a ti primero.</p>
+`
+  },
+  6: {
+    titulo: '¿Cómo notas tu piel estos días?',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Haz el test y compáralo con tu diario del jueves.</p>
+      <p>Hoy te pregunto yo. ¿Cómo notas tu piel estos días: tirante, tranquila, áspera, con rojeces…?</p>
+      <p>Haz mi test de barrera: son unas preguntas cortas y al final te da una respuesta.</p>
+      <p style="text-align:center"><a class="descarga" href="https://garoa-skinrituals.com/test-barrera.html?adviento" target="_blank" rel="noopener">HACER EL TEST</a></p>
+      <p>Después, compáralo con lo que observaste el jueves en tu diario. ¿Coincide lo que sientes con lo que dice el test?</p>
+`
+  },
+  7: {
+    titulo: 'Ácido hialurónico, el agua que tu piel ya conoce',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Busca en tu neceser si algún producto lo lleva y en qué puesto del INCI aparece.</p>
+      <p>El ácido hialurónico no viene de ninguna planta. Lo fabrica tu propia piel, y en cosmética hoy se obtiene por fermentación: una bacteria se alimenta de azúcar y lo produce, de forma parecida a como se hace un yogur. No tiene nada de petróleo. Pero tampoco es un extracto vegetal, y me parece importante que lo sepas.</p>
+      <p>Su trabajo es atraer agua. Cuando es grande, se queda en la superficie y forma una película fina; cuando es pequeño, entra un poco más en las primeras capas.</p>
+      <p>Cómo lo uso yo: sobre la piel aún húmeda, unas gotas, y encima un aceite para sellar.</p>
+      <p>Te dejo la ficha para tu colección.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/ficha-1-acido-hialuronico.pdf" download>DESCARGAR MI FICHA</a></p>
+`
+  },
+  8: {
+    titulo: 'Cuatro minutos antes de dormir',
+    html: `
+      <p>¿Te acuerdas del minuto del viernes, respirando despacio antes de la crema? Así empieza mi ritual.</p>
+      <p>Lo grabé entero para ti en «Tu ritual minimalista»: un vídeo corto en el que respiramos juntas, te enseño la rutina paso a paso y un automasaje sencillo para soltar la cara al final del día. Lo tienes para siempre y vuelves a él cuando lo necesites.</p>
+      <p style="text-align:center"><strong>Solo hoy, 27 €</strong> en lugar de 37 €.<br>Esta noche a las 23:59 vuelve a su precio.</p>
+      <p style="text-align:center"><a class="descarga" href="https://buy.stripe.com/9B6cN6g8d69x4qXdgebII01?prefilled_promo_code=ADVIENTO8">QUIERO HACER EL RITUAL CONTIGO</a></p>
+      <p style="text-align:center;font-size:.9em">Código <strong>ADVIENTO8</strong>: ya va aplicado en el enlace.<br>Si al pagar ves 37 €, escríbelo en «Añadir código promocional».</p>
+`
+  },
+  9: {
+    titulo: 'Tres miradas para leer cualquier etiqueta',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Coge el producto que más usas, dale la vuelta y haz las tres miradas.</p>
+      <p>Delante del bote está lo que te quieren contar. Detrás, lo que la ley obliga a contar: la lista de ingredientes, el INCI. Con tres miradas te dice mucho.</p>
+      <p><strong>1 · Mira arriba.</strong> Los ingredientes van de más a menos cantidad hasta llegar al 1 %. Las primeras líneas son la base del producto: casi siempre agua, aceites, mantecas. Si el ingrediente que anuncia el frontal aparece muy abajo, no es la base. Eso no lo hace inútil, porque algunos activos funcionan en dosis pequeñas. Pero ya sabes qué estás comprando.</p>
+      <p><strong>2 · Busca las plantas.</strong> Se escriben con su nombre en latín: <em>Butyrospermum parkii</em> es karité; <em>Calendula officinalis</em>, caléndula. Un asterisco suele indicar que viene de agricultura ecológica certificada. Ojo: no todo lo que está en latín es una planta. <em>Paraffinum liquidum</em> es parafina, y viene del petróleo.</p>
+      <p><strong>3 · Lee el final.</strong> Ahí están «parfum» y los alérgenos del perfume: linalool, limonene, citral… Desde este verano la ley obliga a nombrar muchos más. Si ves la lista más larga, no es que tu crema haya cambiado: es que ahora te cuentan más.</p>
+      <p class="gancho">Y recuerda: la preventa de The Clean Hair Ritual, con la tote de regalo, cierra mañana a las 9:00.</p>
+`
+  },
+  10: {
+    titulo: 'Tu ritual de noche',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Baja la luz y deja el móvil fuera del baño.</p>
+      <figure class="foto">
+        <img src="adviento/cajon-10-noche.jpg" alt="Un gua sha de cuarzo rosa y una flor seca sobre una mesa de madera, en penumbra cálida">
+        <p class="frase">De noche no hay prisa: luz baja, aceite tibio y cinco minutos para ti.</p>
+      </figure>
+`
+  },
+  11: {
+    titulo: 'Caléndula, la flor de las boticas',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Busca «Calendula officinalis» en el INCI de lo que tienes en el baño.</p>
+      <p>La caléndula es una flor naranja de jardín que lleva siglos en las boticas europeas. En cosmética se usan sus pétalos macerados en aceite (lo que llamamos oleato), en extracto o en agua floral.</p>
+      <p>Es un calmante clásico: la Agencia Europea del Medicamento la reconoce, por su largo uso tradicional, para aliviar irritaciones leves de la piel y ayudar a cerrar heridas pequeñas. Tiene más tradición que ensayos, y me gusta contártelo así.</p>
+      <p>Para cuándo: piel que tira o se enrojece con el frío y el viento, manos castigadas, las aletas de la nariz en pleno resfriado.</p>
+      <p>Cómo usarla: en oleato o bálsamo, unas gotas sobre la piel limpia, de noche.</p>
+      <p>Si tienes alergia a la manzanilla o a la árnica, mejor evítala: son de la misma familia.</p>
+      <p>Te dejo la ficha para tu colección.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/ficha-2-calendula.pdf" download>DESCARGAR MI FICHA</a></p>
+`
+  },
+  12: {
+    titulo: 'Un regalo que se usa cada noche',
+    html: `
+      <p style="text-align:center"><strong>Quedan 9 días para pedir y recibirlo antes de Navidad.</strong><br>Los pedidos hasta el lunes 21 de diciembre a las 14:00 llegan a tiempo.</p>
+      <p>Si estás pensando en alguien que siempre cuida de todos, una pieza de ritual es un regalo que se usa cada noche: The Clean Hair Ritual, la bandanita y el scrunchie para recogerse el pelo mientras se cuida la piel.</p>
+      <p>Y si ese alguien eres tú, también vale.</p>
+      <p style="text-align:center"><a class="descarga" href="https://garoa-skinrituals.com/tienda.html" target="_blank" rel="noopener">ELEGIR MI REGALO</a></p>
+`
+  },
+  13: {
+    titulo: 'Pausa de domingo',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Siéntate, dale al play y, durante dos minutos, no hagas nada más.</p>
+      <p style="text-align:center">Hoy no hay nada que aprender. Solo dos minutos para respirar conmigo antes de que empiece otra semana. Busca un rincón tranquilo, ponte cómoda y dale al play.</p>
+      <audio controls preload="none" src="adviento/cajon-13-audio.mp3"></audio>
+`
+  },
+  14: {
+    titulo: 'Lo que hace tu piel mientras duermes',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Esta noche, tu ritual con la luz baja y el móvil ya cargando fuera.</p>
+      <p>Tu piel también tiene horario. Por la tarde y por la noche es algo más permeable que por la mañana: deja escapar más agua. Por eso de noche le sienta tan bien un aceite o un bálsamo, que ayuda a mantener el agua dentro.</p>
+      <p>Cuando dormimos poco, se nota: más ojeras, la cara más apagada… y a la barrera le cuesta más recuperarse.</p>
+      <p>No te voy a pedir que duermas ocho horas. Sé lo que es una noche con despertares y una semana que no da para más. Lo que sí te propongo es que la última media hora del día te ayude a bajar revoluciones.</p>
+      <h3>Micro-ritual de noche</h3>
+      <ol>
+        <li>Baja la luz del baño o enciende solo una lámpara.</li>
+        <li>Lávate la cara con agua tibia, nunca caliente, y sécala a toquecitos.</li>
+        <li>Calienta unas gotas de aceite entre las palmas y apóyalas en la cara. Respira tres veces.</li>
+        <li>Deja el móvil fuera de la habitación.</li>
+      </ol>
+      <p>Cinco minutos. No van a cambiar tu noche, pero son tuyos.</p>
+      <p class="gancho">Mañana enciendo algo para estas noches, y te lo enseño a ti primero.</p>
+`
+  },
+  15: {
+    titulo: 'Tres miradas para leer cualquier etiqueta',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Coge el producto que más usas, dale la vuelta y haz las tres miradas.</p>
+      <p>Delante del bote está lo que te quieren contar. Detrás, lo que la ley obliga a contar: la lista de ingredientes, el INCI. Con tres miradas te dice mucho.</p>
+      <p><strong>1 · Mira arriba.</strong> Los ingredientes van de más a menos cantidad hasta llegar al 1 %. Las primeras líneas son la base del producto: casi siempre agua, aceites, mantecas. Si el ingrediente que anuncia el frontal aparece muy abajo, no es la base. Eso no lo hace inútil, porque algunos activos funcionan en dosis pequeñas. Pero ya sabes qué estás comprando.</p>
+      <p><strong>2 · Busca las plantas.</strong> Se escriben con su nombre en latín: <em>Butyrospermum parkii</em> es karité; <em>Calendula officinalis</em>, caléndula. Un asterisco suele indicar que viene de agricultura ecológica certificada. Ojo: no todo lo que está en latín es una planta. <em>Paraffinum liquidum</em> es parafina, y viene del petróleo.</p>
+      <p><strong>3 · Lee el final.</strong> Ahí están «parfum» y los alérgenos del perfume: linalool, limonene, citral… Desde este verano la ley obliga a nombrar muchos más. Si ves la lista más larga, no es que tu crema haya cambiado: es que ahora te cuentan más.</p>
+`
+  },
+  16: {
+    titulo: 'Dos mitos, dos frases',
+    html: `
+      <h3>«La piel absorbe el 60 % de lo que te pones.»</h3>
+      <p>Esa cifra no sale de ningún estudio. Tu piel es una barrera: deja pasar algunas moléculas y frena la mayoría. Depende de cada ingrediente, y por eso merece la pena leerlos.</p>
+      <h3>«El ácido hialurónico retiene mil veces su peso en agua.»</h3>
+      <p>Se repite en casi todas las etiquetas, pero cuando lo han medido no sale. Atrae agua, sí; mil veces, no.</p>
+`
+  },
+  17: {
+    titulo: 'Hoy es el último día',
+    html: `
+      <p style="text-align:center"><strong>Hoy es el último día para pedir y recibirlo antes de Navidad.</strong><br>Los pedidos hasta esta noche a las 23:59 llegan a tiempo.</p>
+      <p>Si todavía te falta un regalo para alguien que siempre cuida de todos, o para ti, en la tienda están las piezas de ritual: las velas, las bandanitas y los scrunchies.</p>
+      <p style="text-align:center"><a class="descarga" href="https://garoa-skinrituals.com/tienda.html" target="_blank" rel="noopener">ELEGIR MI REGALO</a></p>
+      <p class="letra" style="text-align:center">Los pedidos de mañana en adelante salen igual, pero ya no puedo asegurarte que lleguen antes del 24.</p>
+`
+  },
+  18: {
+    titulo: 'Lo que no entra en mi neceser, y por qué',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Abre la guía y busca una sola de estas familias en el producto que más usas. Solo mirar, nada de tirar.</p>
+      <p>No le tengo miedo a las etiquetas. Las leo, y con lo que leo decido. Hay ingredientes que no entran en mi neceser, y no todos por el mismo motivo.</p>
+      <p><strong>Por mi piel.</strong> Algunos tienen bien documentado que irritan o dan alergia: el perfume sintético, la metilisotiazolinona, los liberadores de formaldehído o los sulfatos que se llevan los lípidos de la barrera. Si tu piel te manda mensajes, empieza por aquí.</p>
+      <p><strong>Por el planeta.</strong> Las siliconas cíclicas y los microplásticos no se degradan: se quedan en el agua. La propia Unión Europea los está limitando.</p>
+      <p><strong>Por coherencia.</strong> En mi neceser no entra nada de origen petroquímico. Aquí no hablo de peligro, hablo de criterio: si hay una alternativa vegetal que cuida, elijo esa.</p>
+      <p>Y una cosa que digo siempre: natural no significa inocuo. Los aceites esenciales también tienen alérgenos. Por eso no me basta con que algo sea natural: cada ingrediente tiene que tener la ciencia de su parte.</p>
+      <p>Lo tienes todo en mi guía gratuita «Lo que no entra en mi neceser».</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/cajon-18-lo-que-no-entra-en-mi-neceser.pdf" download>DESCARGAR LA GUÍA</a></p>
+`
+  },
+  19: {
+    titulo: 'Karité, la manteca del invierno',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Esta noche, sella tus manos con un poco de karité.</p>
+      <p>La manteca de karité es la grasa de la semilla del árbol de karité, que crece en el Sahel africano. Es sólida a temperatura ambiente y se funde al contacto con la piel.</p>
+      <p>Su composición se conoce muy bien: unos ácidos grasos que forman un velo sobre la piel y frenan la pérdida de agua, y otras moléculas que en el laboratorio calman la inflamación.</p>
+      <p>Para cuándo: piel seca y zonas que en invierno se resienten (manos, labios, codos, talones). En la cara, si tu piel es grasa, empieza con muy poca.</p>
+      <p>Cómo usarla: una cantidad como un guisante. Caliéntala entre las palmas hasta que se funda y presiónala sobre la piel aún algo húmeda, como último paso de la noche.</p>
+      <p>Si es sin refinar huele a nuez y puede tener grumos: es normal, se deshacen con el calor de las manos.</p>
+      <p>Te dejo la ficha para tu colección.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/ficha-3-karite.pdf" download>DESCARGAR MI FICHA</a></p>
+`
+  },
+  20: {
+    titulo: 'Empieza enero con tu ritual hecho a medida',
+    html: `
+      <p>Si estos días, leyendo etiquetas, has pensado «no sé qué me sobra ni qué me falta», esto es para ti. O para alguien a quien quieras regalárselo.</p>
+      <p>En enero abro 5 asesorías 1:1. Son tres semanas juntas: las dos primeras pruebas el ritual que diseño para ti y anotas cómo responde tu piel en un diario de cinco días; la tercera lo ajustamos con lo que hemos visto.</p>
+      <p><strong>Para regalar (o regalarte).</strong> Si es un regalo, te preparo un cupón imprimible para dejarlo bajo el árbol.</p>
+      <p style="text-align:center"><strong>315 € en lugar de 350 € (un 10 % menos)</strong>, hasta el 24 de diciembre o hasta que se llenen las 5 plazas.</p>
+      <p style="text-align:center"><a class="descarga" href="https://buy.stripe.com/4gMaEY8FL0PdbTp1xwbII07">RESERVAR MI ASESORÍA DE ENERO</a></p>
+`
+  },
+  21: {
+    titulo: '¿Qué te llevas de estas semanas?',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Escribe tu respuesta en un pósit y pégalo en el espejo.</p>
+      <p>Faltan pocos días para cerrar el calendario, y el año. Antes, una pregunta solo para ti: de todo lo que hemos visto estas semanas, <strong>¿qué te llevas?</strong></p>
+      <p>Puede ser:</p>
+      <ul>
+        <li><strong>un gesto nuevo</strong>, como calentar el aceite entre las manos antes de ponértelo;</li>
+        <li><strong>algo que has aprendido</strong>, como leer un INCI;</li>
+        <li><strong>algo que has dejado de hacer</strong>, como lavarte la cara con agua caliente.</li>
+      </ul>
+      <p>Escríbelo en un pósit, en una palabra o una frase corta, y pégalo en el espejo del baño. Cada noche te recordará lo que ya has conseguido.</p>
+`
+  },
+  22: {
+    titulo: 'Tres gestos para empezar enero',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>La noche del 1 de enero, hazlo solo con estos tres gestos, y fíjate en cómo notas la piel al día siguiente.</p>
+      <p>En enero todo nos pide más: más propósitos, más pasos, más productos. Yo te propongo lo contrario. Tu piel, como mínimo, necesita tres cosas. Todo lo demás es un regalo, no una obligación.</p>
+      <p><strong>1 · Limpiar sin arrancar.</strong> Un limpiador agresivo se lleva también los lípidos que sujetan el agua de tu piel, y por eso tira. Usa uno suave, mañana y noche, con agua tibia, y sécate a toquecitos.</p>
+      <p><strong>2 · Tonificar.</strong> Justo después de limpiar, un tónico suave, como un hidrolato, devuelve agua a la piel y la deja húmeda para el siguiente paso. Mejor sin alcohol, que reseca. GAROA significa «rocío» en euskera, y para mí no hay mejor sensación que la del tónico sobre la piel: se parece mucho al rocío de la mañana.</p>
+      <p><strong>3 · Hidratar y sellar.</strong> Sobre la piel aún húmeda, tu crema, o unas gotas de aceite o un bálsamo encima, para que el agua se quede dentro.</p>
+      <p>Tres gestos. Si un día solo puedes hacer uno, que sea el tercero.</p>
+`
+  },
+  23: {
+    titulo: 'Bakuchiol, la alternativa amable al retinol',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Busca «Bakuchiol» en el INCI de tu crema de noche.</p>
+      <p>El bakuchiol se extrae de las semillas de una planta, la <em>Psoralea corylifolia</em>. Lo llaman «el retinol vegetal», aunque no se parecen en nada por dentro: actúa de forma parecida sobre la piel, no es lo mismo.</p>
+      <p>En el estudio comparativo más serio, dio resultados parecidos al retinol en arrugas y manchas, y con mucha menos irritación. Es de los activos que más ganas tengo de probar. Eso sí, todavía hay pocos estudios y casi todos pequeños, así que te lo cuento con ilusión y con prudencia.</p>
+      <p>Cómo usarlo: por la noche, sobre la piel limpia. Si tu piel es sensible y el retinol te irrita, es buena alternativa.</p>
+      <p>Si estás embarazada o dando el pecho, no hay estudios, así que mejor consúltalo antes.</p>
+      <p>Te dejo la ficha para tu colección.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/ficha-4-bakuchiol.pdf" download>DESCARGAR MI FICHA</a></p>
+`
+  },
+  24: {
+    titulo: 'El último cajón es para guardar',
+    html: `
+      <p class="tarea"><span>Tu microtarea de hoy</span>Esta noche, antes de dormir, desmaquíllate despacio. Es el último ritual del año.</p>
+      <p>Hemos llegado al último cajón.</p>
+      <p>Gracias por abrir cada día esta botica conmigo. Sé lo que es diciembre: listas, compras, cenas, prisa. Que hayas sacado un momento para ti, aunque fuera de un minuto, ya es un ritual.</p>
+      <p>Mi regalo de hoy es para todo el año: <strong>«Tu año de rituales 2027»</strong>, un calendario para imprimir con un gesto para cada mes. Si empiezas, un gesto sencillo; si ya tienes tu rutina, un paso más. Déjalo donde lo veas cada día.</p>
+      <p style="text-align:center"><a class="descarga" href="adviento/tu-ano-de-rituales-2027.pdf" download>DESCARGAR MI CALENDARIO 2027</a></p>
+      <p>En enero seguimos en La Pausa, mi newsletter: ciencia de la piel y rituales sencillos, como en este calendario. Ya estás dentro, no tienes que hacer nada.</p>
+      <p style="text-align:center"><em>Feliz Nochebuena.</em></p>
+`
+  }
 };
+// Motivos en acuarela que rotan cada día (lazo · abeto · estrella · vela · jengibre · abeto con estrella); el 24 cierra con el lazo
+const MOTIVOS = ['motivo-1-lazo.png', 'motivo-2-abeto.png', 'motivo-3-estrella.png', 'motivo-4-vela.png', 'motivo-5-jengibre.png', 'motivo-6-abeto-estrella.png'];
+const motivo = d => `<img class="motivo" src="adviento/${d === 24 ? MOTIVOS[0] : MOTIVOS[(d - 1) % MOTIVOS.length]}" alt="">`;
 
 // "Hoy" según la hora de Madrid: 0 = antes del 1 de diciembre de 2026; del 25 en adelante, todo abierto (24)
 const hoy = () => {
@@ -172,12 +542,18 @@ function abre(p, b) {
                              : 'Este cajón se abrió antes de que llegaras. Los que vienen ya son tuyos.');
   }
   abiertas.add(p.d); guardar('adviento-abiertas', [...abiertas]); pinta();
-  document.getElementById('mTag').textContent = 'CAJÓN ' + p.d;
-  document.getElementById('mTit').textContent = 'Día ' + p.d;
+  const c = CAJONES[p.d];
+  document.getElementById('mAntes').innerHTML = c.antes || '';
+  document.getElementById('mMotivo').innerHTML = motivo(p.d);
+  document.getElementById('mTag').textContent = p.d + ' DE DICIEMBRE';
+  document.getElementById('mTit').textContent = c.titulo;
   document.getElementById('mTema').textContent = temas(p.d);
-  document.getElementById('mTxt').textContent = especiales[p.d] || 'Aquí irá el texto que escribas para este día.';
-  document.getElementById('modal').showModal();
-  if (p.d === 24) lluvia();
+  document.getElementById('mTxt').innerHTML = c.html;
+  document.querySelector('#modal .ficha').scrollTop = 0;
+  // confeti desde el cajón y, un instante después, el regalo
+  const r = b.getBoundingClientRect();
+  confeti(r.left + r.width/2, r.top + r.height/2);
+  setTimeout(() => { document.getElementById('modal').showModal(); if (p.d === 24) lluvia(); }, 650);
 }
 
 // Formulario de Kit: "Calendario de adviento" (el día de alta va al campo dia_alta, que usan los enlaces de los emails)
@@ -199,6 +575,41 @@ document.getElementById('form').onsubmit = async e => {
   if (dia === 0) setTimeout(() => aviso('¡Ya estás dentro! El 1 de diciembre se abre tu primer cajón.'), 900);
 };
 pinta();
+
+// Confeti navideño al abrir un regalo: papelitos, puntos y estrellas en los colores de GAROA
+(function(){
+  const cv = document.getElementById('confeti'), ctx = cv.getContext('2d');
+  const colores = ['#540B0E','#8B1A1F','#C9A24A','#E8C46A','#2F5D3A','#F9F7F6'];
+  let piezas = [], raf = 0, W = 0, H = 0;
+  function size(){ const dpr = Math.min(window.devicePixelRatio||1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+'px'; cv.style.height = H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function estrella(r){ ctx.beginPath(); for (let i = 0; i < 10; i++){ const a = i*Math.PI/5 - Math.PI/2, q = i%2 ? r*0.45 : r; ctx.lineTo(Math.cos(a)*q, Math.sin(a)*q); } ctx.closePath(); ctx.fill(); }
+  function paso(){
+    ctx.clearRect(0,0,W,H);
+    piezas = piezas.filter(c => c.vida > 0);
+    for (const c of piezas){
+      c.vx *= 0.985; c.vy = c.vy*0.985 + 0.16; c.x += c.vx; c.y += c.vy; c.rot += c.vr; c.vida -= 1;
+      ctx.save(); ctx.globalAlpha = Math.min(1, c.vida/40); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.fillStyle = c.color;
+      if (c.forma === 0) ctx.fillRect(-c.t, -c.t*0.4, c.t*2, c.t*0.8);                       // papelito
+      else if (c.forma === 1) { ctx.beginPath(); ctx.arc(0, 0, c.t*0.6, 0, 6.283); ctx.fill(); } // punto
+      else estrella(c.t);                                                                      // estrella
+      ctx.restore();
+    }
+    if (piezas.length) raf = requestAnimationFrame(paso); else ctx.clearRect(0,0,W,H);
+  }
+  window.confeti = function(x, y){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    size();
+    for (let i = 0; i < 150; i++){
+      const ang = -Math.PI/2 + (Math.random()-0.5)*Math.PI*1.3, v = Math.random()*9 + 5;
+      piezas.push({ x, y, vx: Math.cos(ang)*v, vy: Math.sin(ang)*v, rot: Math.random()*6.28, vr: (Math.random()-0.5)*0.3,
+        t: Math.random()*3.5 + 4.5, forma: Math.random() < 0.5 ? 0 : (Math.random() < 0.6 ? 1 : 2),
+        color: colores[Math.random()*colores.length|0], vida: 110 + Math.random()*60 });
+    }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(paso);
+  };
+  addEventListener('resize', size);
+})();
 
 // Rocío dorado
 (function(){
