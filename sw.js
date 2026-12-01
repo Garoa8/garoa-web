@@ -1,4 +1,4 @@
-const CACHE = 'garoa-v139';
+const CACHE = 'garoa-v140';
 const URLS = [
   '/',
   '/derechos-de-autor.html',
