@@ -548,6 +548,10 @@
       </div>
     </div>
 
+    <label class="consentimiento" style="display:flex;gap:10px;align-items:flex-start;font-size:0.8rem;line-height:1.6;color:var(--muted);margin:0 0 16px;cursor:pointer">
+      <input type="checkbox" class="consentimiento-check" required style="width:auto;margin-top:4px;accent-color:var(--garnet);flex-shrink:0">
+      <span>Doy mi consentimiento para que Sarai trate los datos sobre mi piel y mi salud que incluyo en este test, con el fin de preparar mi asesoría. Mis respuestas le llegan cifradas y, sin mi nombre, también pueden servirle para mejorar el servicio y sus contenidos. Más información en la <a href="politica-privacidad.html" target="_blank" style="color:var(--garnet)">política de privacidad</a>.</span>
+    </label>
     <button type="submit" class="btn-enviar">Enviar mis respuestas a Sarai</button>
 
   </form>
@@ -712,6 +716,7 @@ form.addEventListener('submit', async function(e) {
     direccion:        val('t-direccion'),
     telefono:         val('t-telefono'),
     referido:         val('t-referido'),
+    consentimiento:   new Date().toISOString(),
     pieles:           checks('piel'),
     pielManana:       val('t-manana'),
     pielTarde:        val('t-tarde'),
