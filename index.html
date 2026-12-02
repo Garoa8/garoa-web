@@ -1269,5 +1269,51 @@
   }
 
 </script>
+<!-- PÍLDORA FLOTANTE → TEST DE BARRERA (2/12/2026) -->
+<style>
+  .pildora-test{position:fixed;right:20px;bottom:20px;z-index:900;display:flex;align-items:center;gap:12px;
+    background:#F9F7F6;border:1px solid #E9D9D6;border-radius:999px;padding:9px 12px 9px 9px;
+    box-shadow:0 10px 30px rgba(84,11,14,.16);text-decoration:none;color:#540B0E;
+    opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+  .pildora-test.visible{opacity:1;transform:none;pointer-events:auto}
+  .pildora-test:hover{box-shadow:0 14px 36px rgba(84,11,14,.24)}
+  .pildora-test__icono{width:40px;height:40px;border-radius:50%;background:#E9D9D6;display:flex;align-items:center;justify-content:center;flex:none}
+  .pildora-test__icono img{width:24px;height:24px;object-fit:contain}
+  .pildora-test__texto{display:flex;flex-direction:column;line-height:1.15}
+  .pildora-test__titulo{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:500}
+  .pildora-test__titulo em{font-style:italic}
+  .pildora-test__sub{font-family:'Lato',sans-serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8A7070;margin-top:3px}
+  .pildora-test__cerrar{background:none;border:0;color:#8A7070;font-size:1.1rem;line-height:1;padding:4px 4px 4px 2px;cursor:pointer}
+  @media (max-width:520px){.pildora-test{right:12px;bottom:12px;max-width:calc(100vw - 24px)}}
+  @media (prefers-reduced-motion:reduce){.pildora-test{transition:none}}
+</style>
+<a href="test-barrera.html" class="pildora-test" id="pildoraTest" data-umami-event="pildora-test-barrera" aria-label="Hacer el test de barrera cutánea, gratis, 2 minutos">
+  <span class="pildora-test__icono"><img src="narciso-icon-garoa.png" alt=""></span>
+  <span class="pildora-test__texto">
+    <span class="pildora-test__titulo">¿Qué te pide <em>tu piel?</em></span>
+    <span class="pildora-test__sub">Test gratis · 2 min →</span>
+  </span>
+  <button type="button" class="pildora-test__cerrar" id="pildoraCerrar" aria-label="Cerrar">×</button>
+</a>
+<script>
+(function(){
+  var p=document.getElementById('pildoraTest'); if(!p) return;
+  try{ if(sessionStorage.getItem('pildoraCerrada')){p.remove();return;} }catch(e){}
+  var cta=document.getElementById('cta'), ctaVisible=false;
+  if(cta && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ctaVisible=es[0].isIntersecting;mirar();}).observe(cta);
+  }
+  function mirar(){
+    var bajado=window.scrollY>window.innerHeight*0.6;
+    p.classList.toggle('visible', bajado && !ctaVisible);
+  }
+  window.addEventListener('scroll',mirar,{passive:true}); mirar();
+  document.getElementById('pildoraCerrar').addEventListener('click',function(ev){
+    ev.preventDefault(); ev.stopPropagation(); p.remove();
+    try{sessionStorage.setItem('pildoraCerrada','1');}catch(e){}
+  });
+})();
+</script>
+
 </body>
 </html>
