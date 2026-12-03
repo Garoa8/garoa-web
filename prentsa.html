@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prentsa · GAROA</title>
+<meta name="description" content="GAROA · Organic Skin Rituals-en prentsa-gela: sortzailearen biografia, elkarrizketa-gaiak, irudiak eta prentsa-harremana.">
+<link rel="alternate" hreflang="es" href="https://garoa-skinrituals.com/prensa.html">
+<link rel="alternate" hreflang="en" href="https://garoa-skinrituals.com/prensa-en.html">
+<link rel="alternate" hreflang="eu" href="https://garoa-skinrituals.com/prentsa.html">
+<link rel="icon" type="image/png" href="garoa-flower.png">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#540B0E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GAROA">
+<link rel="apple-touch-icon" href="narciso.garoa.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://garoa-skinrituals.com/prentsa.html">
+<meta property="og:title" content="Prentsa · GAROA">
+<meta property="og:description" content="Errituala bihurtzen den zientzia. Biografia, elkarrizketa-gaiak, irudiak eta harremana.">
+<meta property="og:image" content="https://garoa-skinrituals.com/prensa-retrato.jpg">
+<meta property="og:locale" content="eu_ES">
+<meta property="og:site_name" content="GAROA Organic Skin Rituals">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --garnet: #540B0E;
+    --cream: #F9F7F6;
+    --pink: #E9D9D6;
+    --dark: #2A1A1B;
+    --text: #3D2B2C;
+    --muted: #8A7070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 24px 48px;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled { background: var(--cream); border-bottom: 1px solid var(--pink); padding: 14px 48px; }
+
+  .nav-links {
+    display: flex; gap: 40px; align-items: center;
+  }
+  .nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--garnet); }
+
+  /* Dropdown */
+  .nav-dropdown { position: relative; }
+  .nav-dropdown > a::after { content: ' ▾'; font-size: 0.6rem; letter-spacing: 0; }
+  .dropdown-menu {
+    display: none; position: absolute; top: calc(100% + 16px); left: 0;
+    background: var(--cream); border: 1px solid var(--pink);
+    min-width: 220px; padding: 8px 0; z-index: 200;
+  }
+  .nav-dropdown.active .dropdown-menu { display: block; }
+  .dropdown-menu a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 24px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text);
+    text-decoration: none; transition: background 0.2s, color 0.2s;
+  }
+  .dropdown-menu a:hover { background: var(--pink); color: var(--garnet); }
+  .badge-pronto {
+    font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em;
+    color: var(--muted); text-transform: uppercase;
+    border: 1px solid var(--pink); padding: 2px 6px;
+    white-space: nowrap; margin-left: 12px;
+  }
+
+  .nav-logo {
+    text-decoration: none; display: flex; justify-content: center; align-items: center;
+    margin: 0 32px;
+  }
+  .nav-logo img {
+    height: 220px; width: auto; display: block;
+    mix-blend-mode: multiply;
+    transition: height 0.4s;
+  }
+  nav.scrolled .nav-logo img { height: 84px; }
+
+  .nav-right { display: flex; justify-content: flex-end; align-items: center; }
+  .nav-cta {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--garnet);
+    text-decoration: none; transition: color 0.2s;
+    border-bottom: 1px solid var(--garnet); padding-bottom: 2px;
+  }
+  .nav-cta:hover { color: var(--dark); border-bottom-color: var(--dark); }
+
+  /* Trigger del menú */
+  .nav-menu-trigger { cursor: pointer; }
+
+  /* Menú: panel fijo detrás de la página, siempre ahí. Solo asoma en la
+     franja izquierda que deja libre el desplazamiento de #page-wrap. */
+  .mobile-menu {
+    display: flex; position: fixed; inset: 0; z-index: 1;
+    background: var(--garnet); flex-direction: column;
+    justify-content: center; align-items: flex-start; gap: 10px;
+    padding: 0 0 0 15px;
+  }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--cream);
+    text-decoration: none; text-align: left; padding: 4px 0;
+    max-width: 3.2cm; line-height: 1.2; overflow-wrap: break-word;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--pink); }
+  .nav-dropdown-mobile { text-align: left; max-width: 3.2cm; }
+  .nav-dropdown-mobile > a { display: block; }
+  .nav-dropdown-mobile > a::after { content: ' ▾'; font-size: 1rem; }
+  .mobile-submenu {
+    display: none; flex-direction: column; align-items: flex-start; gap: 6px;
+    margin-top: 6px;
+  }
+  .nav-dropdown-mobile.active .mobile-submenu { display: flex; }
+  .mobile-submenu a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(249,247,246,0.75);
+    padding: 4px 0; max-width: 3.2cm; line-height: 1.4;
+  }
+  .mobile-submenu a:hover { color: var(--pink); }
+  .mobile-submenu .badge-pronto {
+    display: block; margin: 2px 0 0; color: rgba(249,247,246,0.5);
+    border-color: rgba(233,217,214,0.3); font-size: 0.52rem;
+  }
+  .mobile-menu-close {
+    margin-top: 20px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; color: rgba(249,247,246,0.6);
+  }
+  .mobile-menu-close:hover { color: var(--pink); }
+
+  /* La página en sí: se desplaza un poco en diagonal para dejar ver el menú */
+  #page-wrap {
+    position: relative; z-index: 2; background: var(--cream);
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.5s cubic-bezier(.65,0,.35,1), border-radius 0.5s, box-shadow 0.5s;
+  }
+  body.menu-open #page-wrap {
+    transform: translate(3.6cm, 1cm);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: -12px 12px 40px rgba(42,26,27,0.3);
+  }
+  @media (max-width: 768px) {
+    body.menu-open #page-wrap { transform: translate(2.4cm, 0.6cm); border-radius: 14px; }
+    .mobile-menu { padding-left: 16px; }
+    .mobile-menu a { font-size: 1rem; max-width: 2.2cm; }
+    .mobile-submenu a { font-size: 0.6rem; max-width: 2.2cm; }
+    .nav-dropdown-mobile { max-width: 2.2cm; }
+  }
+
+  /* Modal */
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(42,26,27,0.7); align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    background: var(--cream); max-width: 560px; width: 100%;
+    padding: 64px 56px; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: var(--muted); line-height: 1; z-index: 2;
+  }
+  .modal-close:hover { color: var(--garnet); }
+  .modal-badge {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--muted);
+    border: 1px solid var(--pink); padding: 4px 10px;
+    display: inline-block; margin-bottom: 24px;
+  }
+  .modal-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; line-height: 1.2;
+    color: var(--dark); margin-bottom: 20px;
+  }
+  .modal-inner h2 em { font-style: italic; color: var(--garnet); }
+  .modal-inner p {
+    font-size: 0.95rem; line-height: 1.8; color: var(--muted); margin-bottom: 16px;
+  }
+  .modal-inner .btn-primary { margin-top: 8px; }
+
+  /* ══════════ PRENSA ══════════ */
+  .btn-primary {
+    display: inline-block; padding: 16px 48px;
+    background: var(--garnet); color: var(--cream);
+    font-family: 'Lato', sans-serif; font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--dark); transform: translateY(-2px); }
+
+  .p-wrap { max-width: 1240px; margin: 0 auto; }
+  .p-label {
+    display: flex; align-items: baseline; gap: 18px;
+    font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.32em; text-transform: uppercase; color: var(--garnet);
+    margin-bottom: 56px;
+  }
+  .p-label .num {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 400;
+    font-style: italic; letter-spacing: 0.05em; text-transform: none;
+  }
+  .p-label::after { content: ''; flex: 1; height: 1px; background: var(--pink); transform: translateY(-4px); }
+
+  /* HERO */
+  .p-hero {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px;
+    align-items: end; padding: 250px 48px 120px; max-width: 1336px; margin: 0 auto;
+  }
+  .p-eyebrow {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.38em;
+    text-transform: uppercase; color: var(--garnet);
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .p-title {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(5rem, 13vw, 11.5rem); line-height: 0.85; letter-spacing: -0.02em;
+    color: var(--dark); margin: 28px 0 40px -0.06em;
+    opacity: 0; animation: fadeUp 1s 0.35s forwards;
+  }
+  .p-claim {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.2; color: var(--dark);
+    max-width: 520px; padding-top: 32px; border-top: 1px solid var(--garnet);
+    opacity: 0; animation: fadeUp 1s 0.55s forwards;
+  }
+  .p-claim em { font-style: italic; color: var(--garnet); }
+  .p-meta {
+    margin-top: 36px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--muted);
+    opacity: 0; animation: fadeUp 1s 0.75s forwards;
+  }
+  .p-hero-foto { position: relative; opacity: 0; animation: fadeUp 1.2s 0.45s forwards; }
+  .p-hero-foto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 30%; display: block; }
+  .p-credit {
+    font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+  }
+  .p-hero-foto .p-credit {
+    position: absolute; right: -30px; bottom: 0; writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+
+  /* DESCARGA */
+  .p-descarga { background: var(--dark); color: var(--cream); padding: 64px 48px; }
+  .p-descarga-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto auto; gap: 56px; align-items: center;
+  }
+  .p-descarga h2 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1;
+  }
+  .p-descarga h2 em { font-style: italic; color: var(--pink); }
+  .p-descarga .info {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(249,247,246,0.5); line-height: 2;
+  }
+  .p-btn-claro {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 40px; border: 1px solid var(--pink); color: var(--cream);
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.3s, color 0.3s;
+  }
+  .p-btn-claro:hover { background: var(--cream); color: var(--garnet); }
+
+  /* FUNDADORA */
+  .p-seccion { padding: 150px 48px; }
+  .p-fundadora { display: grid; grid-template-columns: 5fr 7fr; gap: 96px; align-items: start; }
+  .p-fundadora figure { position: sticky; top: 140px; }
+  .p-fundadora figure img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .p-fundadora figcaption { margin-top: 14px; }
+  .p-nombre {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1; color: var(--dark); margin-bottom: 12px;
+  }
+  .p-cargo {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--garnet); margin-bottom: 48px;
+  }
+  .p-bio {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.42rem; line-height: 1.65;
+    color: var(--text); font-weight: 400;
+  }
+  .p-bio::first-letter {
+    font-size: 5.4em; float: left; line-height: 0.82; margin: 0.06em 0.1em 0 0;
+    color: var(--garnet); font-weight: 300;
+  }
+  .p-datos { margin-top: 64px; border-top: 1px solid var(--pink); }
+  .p-datos div {
+    display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+    padding: 20px 0; border-bottom: 1px solid var(--pink);
+  }
+  .p-datos dt {
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--muted); padding-top: 4px;
+  }
+  .p-datos dd { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--dark); }
+
+  /* CITA */
+  .p-cita { background: var(--pink); padding: 160px 48px; text-align: center; position: relative; overflow: hidden; }
+  .p-cita blockquote {
+    position: relative; max-width: 980px; margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+    font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1.28; color: var(--garnet);
+  }
+  .p-cita blockquote span { font-style: normal; }
+  .p-cita cite {
+    display: block; margin-top: 48px; font-style: normal;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--text);
+  }
+
+  /* MARCA · DICCIONARIO */
+  .p-dic { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; margin-bottom: 120px; }
+  .p-dic-palabra {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+    font-size: clamp(5.5rem, 14vw, 12rem); line-height: 0.8; color: var(--garnet); letter-spacing: -0.02em;
+  }
+  .p-dic-fon {
+    margin-top: 56px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .p-dic-fon i { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: none; }
+  .p-dic-def {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.35; color: var(--dark); font-weight: 300;
+    border-left: 1px solid var(--garnet); padding-left: 40px;
+  }
+  .p-dic-def b { font-weight: 600; color: var(--garnet); margin-right: 10px; }
+  .p-marca { display: grid; grid-template-columns: 7fr 5fr; gap: 96px; align-items: start; }
+  .p-marca p { font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; line-height: 1.7; color: var(--text); margin-bottom: 26px; }
+  .p-marca p:first-child { font-size: 1.6rem; line-height: 1.5; color: var(--dark); }
+  .p-marca figure img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .p-marca figcaption { margin-top: 14px; }
+
+  /* FUENTE EXPERTA */
+  .p-experta { background: var(--cream); border-top: 1px solid var(--pink); }
+  .p-experta-intro {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.15; color: var(--dark);
+    max-width: 820px; margin-bottom: 80px;
+  }
+  .p-experta-intro em { font-style: italic; color: var(--garnet); }
+  .p-temas { list-style: none; border-top: 1px solid var(--dark); }
+  .p-temas li {
+    display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: baseline;
+    padding: 34px 0; border-bottom: 1px solid var(--pink);
+    transition: padding-left 0.4s ease;
+  }
+  .p-temas li:hover { padding-left: 16px; }
+  .p-temas .n {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: var(--garnet);
+  }
+  .p-temas .t {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1.25; color: var(--dark); font-weight: 400;
+  }
+
+  /* QUÉ OFRECE */
+  .p-ofrece { border-top: 1px solid var(--pink); }
+  .p-grupo { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--garnet); margin: 64px 0 0; }
+  .p-oferta { list-style: none; border-top: 1px solid var(--dark); margin-top: 20px; }
+  .p-oferta li { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: baseline; padding: 32px 0; border-bottom: 1px solid var(--pink); }
+  .p-oferta .o-nom { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; color: var(--dark); }
+  .p-oferta .o-desc { font-size: 0.95rem; line-height: 1.8; color: var(--muted); }
+  .p-donde { margin-top: 36px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+  .p-donde a { color: var(--garnet); text-decoration: none; border-bottom: 1px solid var(--pink); padding-bottom: 4px; }
+  /* RESEÑAS — The Complete Skin Ritual */
+  .p-resenas { background: var(--pink); color: var(--dark); padding: 140px 48px; }
+  .p-resenas .p-label::after { background: rgba(84,11,14,0.2); }
+  .p-resenas h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.2; margin: 0 0 64px; max-width: 760px; color: var(--dark); }
+  .p-resenas h2 em { font-style: italic; color: var(--garnet); }
+  .p-resenas-lista { columns: 3; column-gap: 56px; }
+  .p-resena { break-inside: avoid; margin: 0 0 48px; padding-top: 22px; border-top: 1px solid rgba(84,11,14,0.2); }
+  .p-resena blockquote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.6; color: var(--dark); }
+  .p-resena figcaption { margin-top: 16px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--garnet); }
+  @media (max-width: 1000px) { .p-resenas-lista { columns: 2; } }
+  @media (max-width: 640px) { .p-resenas { padding: 96px 24px; } .p-resenas-lista { columns: 1; } }
+
+  @media (max-width: 900px) { .p-oferta li { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; } }
+
+  /* IMÁGENES */
+  .p-galeria {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: start;
+  }
+  .p-galeria figure { margin: 0; }
+  .p-galeria img {
+    width: 100%; display: block; object-fit: cover;
+    -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none;
+  }
+  .g1 { grid-column: 1 / span 5; }   .g1 img { aspect-ratio: 4/5; }
+  .g2 { grid-column: 7 / span 4; margin-top: 140px !important; } .g2 img { aspect-ratio: 3/4; }
+  .g3 { grid-column: 2 / span 3; margin-top: 24px !important; } .g3 img { aspect-ratio: 3/4; }
+  .g4 { grid-column: 6 / span 3; margin-top: 40px !important; }  .g4 img { aspect-ratio: 3/4; }
+  .g5 { grid-column: 10 / span 3; } .g5 img { aspect-ratio: 3/4; }
+  .g6 { grid-column: 4 / span 6; margin-top: 40px !important; } .g6 img { aspect-ratio: 4/3; object-position: center 55%; }
+  .p-peticion {
+    margin-top: 110px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+    padding: 56px 0 0; border-top: 1px solid var(--dark);
+  }
+  .p-peticion h3 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.2; color: var(--dark); margin-bottom: 14px;
+  }
+  .p-peticion h3 em { font-style: italic; color: var(--garnet); }
+  .p-peticion p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); max-width: 620px; }
+  .p-peticion p strong { color: var(--text); font-weight: 700; }
+
+  /* CONTACTO */
+  .p-contacto { background: var(--garnet); color: var(--cream); padding: 150px 48px; text-align: center; }
+  .p-contacto .p-eyebrow { color: var(--pink); opacity: 1; animation: none; }
+  .p-contacto a.mail {
+    display: inline-block; margin: 36px 0 28px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+    font-size: clamp(1.9rem, 5.2vw, 4.4rem); color: var(--cream); text-decoration: none;
+    border-bottom: 1px solid rgba(233,217,214,0.4); padding-bottom: 8px;
+    transition: border-color 0.3s; overflow-wrap: anywhere;
+  }
+  .p-contacto a.mail:hover { border-color: var(--cream); }
+  .p-contacto .copiar { background: none; border: 1px solid rgba(249,247,246,0.45); color: var(--cream); font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; padding: 14px 28px; margin: 0 0 56px; cursor: pointer; transition: background .3s, color .3s; }
+  .p-contacto .copiar:hover { background: var(--cream); color: var(--garnet); }
+  .p-contacto .redes { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; }
+  .p-contacto .redes a { color: rgba(249,247,246,0.7); text-decoration: none; margin: 0 14px; }
+  .p-contacto .redes a:hover { color: var(--cream); }
+
+  footer { background: var(--dark); color: rgba(249,247,246,0.4); text-align: center; padding: 40px 48px; font-size: 0.75rem; letter-spacing: 0.15em; }
+  footer span { color: var(--pink); }
+  .foto-credit { display: block; margin-top: 10px; font-size: 0.62rem; letter-spacing: 0.18em; color: rgba(249,247,246,0.22); text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { grid-template-columns: auto 1fr auto; padding: 16px 24px; }
+    .nav-right { display: none; }
+    .nav-logo { justify-content: center; }
+    .nav-logo img { height: 140px; }
+    .p-hero { grid-template-columns: 1fr; gap: 56px; padding: 190px 24px 80px; }
+    .p-hero-foto .p-credit { position: static; writing-mode: horizontal-tb; transform: none; display: block; margin-top: 12px; }
+    .p-descarga { padding: 56px 24px; }
+    .p-descarga-inner { grid-template-columns: 1fr; gap: 24px; }
+    .p-seccion { padding: 96px 24px; }
+    .p-fundadora, .p-dic, .p-marca { grid-template-columns: 1fr; gap: 48px; }
+    .p-fundadora figure { position: static; }
+    .p-dic { margin-bottom: 72px; }
+    .p-dic-def { padding-left: 24px; }
+    .p-datos div { grid-template-columns: 1fr; gap: 6px; }
+    .p-cita { padding: 110px 24px; }
+    .p-temas li { grid-template-columns: 56px 1fr; padding: 26px 0; }
+    .p-galeria { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .p-galeria figure { grid-column: auto !important; margin-top: 0 !important; }
+    .g6 { grid-column: 1 / -1 !important; }
+    .p-peticion { grid-template-columns: 1fr; margin-top: 72px; }
+    .p-contacto { padding: 110px 24px; }
+    .p-label { margin-bottom: 40px; }
+  }
+
+  /* ===== v2 · sala de prensa ===== */
+  .p-hero2 { align-items: center; }
+  .p-pill {
+    display: inline-block; margin-top: 30px; padding: 9px 20px; border: 1px solid var(--garnet); border-radius: 999px;
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--garnet);
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .p-h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.06; letter-spacing: -0.01em;
+    color: var(--dark); margin: 30px 0 34px; max-width: 760px;
+    opacity: 0; animation: fadeUp 1s 0.4s forwards;
+  }
+  .p-h1 em { font-style: italic; color: var(--garnet); }
+  .p-escenas {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; line-height: 1.6; color: var(--text);
+    max-width: 600px; padding-top: 26px; border-top: 1px solid var(--garnet);
+    opacity: 0; animation: fadeUp 1s 0.55s forwards;
+  }
+  .p-para { margin-top: 22px; font-size: 0.95rem; line-height: 1.75; color: var(--text); max-width: 600px; opacity: 0; animation: fadeUp 1s 0.65s forwards; }
+  .p-cred { margin-top: 14px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: fadeUp 1s 0.7s forwards; }
+  .p-botones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; opacity: 0; animation: fadeUp 1s 0.8s forwards; }
+  .btn-linea {
+    display: inline-block; padding: 15px 40px; border: 1px solid var(--garnet); color: var(--garnet);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none;
+    transition: background .3s, color .3s;
+  }
+  .btn-linea:hover { background: var(--garnet); color: var(--cream); }
+
+  /* POR QUÉ AHORA */
+  .p-porque { background: var(--cream); border-top: 1px solid var(--pink); }
+  .p-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid var(--dark); padding-top: 40px; }
+  .p-cols h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; color: var(--dark); margin-bottom: 18px; }
+  .p-cols h3 em { font-style: italic; color: var(--garnet); }
+  .p-cols p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); }
+
+  /* ÁREAS (chips) */
+  .p-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .p-chips span { padding: 9px 18px; border-radius: 999px; background: var(--pink); color: var(--garnet); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* LOGOS FORMACIÓN */
+  .p-logos { display: flex; align-items: center; gap: 40px; margin-top: 40px; }
+  .p-logos img { height: 54px; width: auto; display: block; filter: grayscale(1); opacity: .75; }
+
+  /* TEMAS CON TITULAR */
+  .p-temas .t small { display: block; margin-top: 16px; }
+  .p-burbuja {
+    display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 22px 22px 22px 6px;
+    background: var(--garnet); color: var(--cream);
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.4;
+  }
+
+  /* FORMULARIO */
+  .p-form-sec { background: var(--cream); border-top: 1px solid var(--pink); }
+  .p-form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; max-width: 900px; }
+  .p-form label { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .p-form input, .p-form select, .p-form textarea {
+    width: 100%; padding: 13px 0; background: transparent; border: none; border-bottom: 1px solid var(--dark);
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--dark); border-radius: 0; -webkit-appearance: none; appearance: none;
+  }
+  .p-form textarea { min-height: 120px; resize: vertical; }
+  .p-form input:focus, .p-form select:focus, .p-form textarea:focus { outline: none; border-bottom-color: var(--garnet); }
+  .p-form .full { grid-column: 1 / -1; }
+  .p-form .aviso { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+  .p-form .aviso a { color: var(--garnet); }
+  .p-form-ok { display: none; max-width: 700px; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1.4; color: var(--dark); }
+  .p-form-ok em { font-style: italic; color: var(--garnet); }
+
+  @media (max-width: 900px) {
+    .p-cols { grid-template-columns: 1fr; gap: 40px; }
+    .p-form { grid-template-columns: 1fr; }
+    .p-logos { gap: 28px; }
+    .p-logos img { height: 44px; }
+  }
+</style>
+<!-- Analítica sin cookies (Umami) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
+</head>
+<body>
+<!-- MENÚ (panel fijo, siempre detrás de la página) -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="nav-dropdown-mobile" id="navDropdownMobile">
+    <a href="#" onclick="toggleDropdown(event)">Diseinatu zure errituala nirekin</a>
+    <div class="mobile-submenu">
+      <a href="reto.html" onclick="toggleMobileMenu()">Talde-erronka · Ikuskatu zure nezeserra</a>
+      <a href="asesoria.html">Aholkularitza 1:1 · The Complete Skin Ritual</a>
+    </div>
+  </div>
+  <a href="talleres.html">Tailerrak</a>
+  <a href="recursos.html" onclick="toggleMobileMenu()">Doako baliabideak</a>
+  <a href="sobre-garoa.html#presentacion" onclick="toggleMobileMenu()">Niri buruz</a>
+  <a href="sobre-garoa.html#valores" onclick="toggleMobileMenu()">GAROAri buruz</a>
+  <a href="tienda.html" onclick="toggleMobileMenu()">Denda</a>
+  <a href="contacto.html" onclick="toggleMobileMenu()">Harremanetarako</a>
+  <button class="mobile-menu-close" onclick="toggleMobileMenu(event)">Itxi ×</button>
+</div>
+
+<!-- PÁGINA (se desplaza en diagonal al abrir el menú) -->
+<div id="page-wrap">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-links">
+    <a href="#" class="nav-menu-trigger" onclick="toggleMobileMenu(event)">Menua</a>
+  </div>
+  <a href="/" class="nav-logo"><img src="narciso.garoa.png" alt="GAROA Organic Skin Rituals"></a>
+  <div class="nav-right">
+    <a href="newsletter.html" class="nav-cta">Newsletter</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="p-hero p-hero2">
+  <div>
+    <p class="p-eyebrow">Prentsa-dosierra · Sarai Orrego &nbsp;·&nbsp; <a href="prensa.html" lang="es" style="color:inherit">Español</a> &nbsp;·&nbsp; <a href="prensa-en.html" lang="en" style="color:inherit">English</a></p>
+    <span class="p-pill">Ez <em>influencer</em>, ez estetizista</span>
+    <h1 class="p-h1">GAROAk ez du kosmetikorik saltzen: <em>horiek aukeratzen irakasten du,</em> eta erabiltzea errituala bihurtzen.</h1>
+    <p class="p-escenas">Glow-a lortzeko modan dagoen guztia probatu eta azala itzalita ikusten jarraitzen duen emakumearentzat. Gogoratzen denean eta denbora baldin badu, gauean alabaren krema jartzen duenarentzat. Lotara joan aurreko une hori berea izatea nahi duenarentzat, eta aurpegi freskoarekin oheratzea, produktu-geruzarik gabe.</p>
+    <p class="p-para">Kazetari, editore eta podcastentzat: Saraik azalari, osagaiei eta errituari buruzko kontsultak eta elkarrizketak egiten ditu, biokimikari baten begiradatik.</p>
+    <p class="p-cred">Biokimikaria eta biologo molekularra (UPV/EHU) · Biomedikuntzako masterra · Bilbo</p>
+    <div class="p-botones">
+      <a class="btn-primary" href="#solicitud" data-umami-event="prentsa-ir-formulario">Bidali eskaera</a>
+      <a class="btn-linea" href="#temas" data-umami-event="prentsa-ver-temas">Ikusi gaiak</a>
+    </div>
+  </div>
+  <figure class="p-hero-foto">
+    <img src="prensa-retrato.jpg" alt="Sarai Orrego, GAROAren sortzailea, tonikoa aurpegira botatzen" draggable="false">
+    <figcaption class="p-credit">Sarai Orrego · © Olaia · Verbena Studio</figcaption>
+  </figure>
+</header>
+
+<!-- DESCARGA -->
+<section class="p-descarga">
+  <div class="p-descarga-inner">
+    <h2>Prentsa-kita, <em>dokumentu bakarrean.</em></h2>
+    <p class="info">PDF · 5 orri · gaztelaniaz<br>Marka · Eskaintza · Sortzailea · Harremana</p>
+    <a class="p-btn-claro" href="garoa-kit-de-prensa.pdf" download data-umami-event="prentsa-descarga-kit">Deskargatu <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- 01 POR QUÉ AHORA -->
+<section class="p-seccion p-porque">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">01</span> Zergatik GAROA, zergatik orain</p>
+    <div class="p-cols">
+      <div class="reveal">
+        <h3>Sare sozialek gomendatu egiten dute, <em>zu ezagutu gabe.</em></h3>
+        <p>Astero osagai berri bat jartzen da modan, zure azala, zure zikloa edo zure unea begiratu gabe.</p>
+      </div>
+      <div class="reveal">
+        <h3>INCIa irakurtzen duten aplikazioek <em>nota bat ematen dute, eta kitto.</em></h3>
+        <p>Ona ala txarra, testuingururik gabe. Ez dizute esaten produktu hori zuretzat den, ezta zein ordenatan erabili ere.</p>
+      </div>
+      <div class="reveal">
+        <h3>Dendan <em>saldu egiten dizute, ez orientatu.</em></h3>
+        <p>Hiru produktu gehiagorekin eta zalantza berarekin ateratzen zara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LA MARCA -->
+<section class="p-seccion">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">02</span> Marka</p>
+    <div class="p-dic reveal">
+      <div>
+        <p class="p-dic-palabra">garoa</p>
+        <p class="p-dic-fon"><i>/ga·ˈro·a/</i> &nbsp;·&nbsp; bizkaiera &nbsp;·&nbsp; izena</p>
+      </div>
+      <p class="p-dic-def"><b>1.</b>Ihintza. Gauak belarraren gainean uzten dituen tanta txikiak, tonikoak azalean uzten dituenak bezalakoak.</p>
+    </div>
+    <div class="p-marca">
+      <div class="reveal">
+        <p>Bizkaieraz, garoa ihintza da. Izena sortzailearen abizenetako silabak elkartuz jaio zen, eta hitza bazegoela jakin zuenean, berehalako baiezkoa izan zen: ihintzak belarrean uzten dituen tanta txiki berberak uzten ditu tonikoak azalean, errituko urratsik gogokoenetako bat, eta gutxien aipatzen direnetako bat.</p>
+        <p>Marka Sarairen ohitura batetik jaio zen: gauean kremak ematea, haien usainek eta testurek inguratzen uztea, eta azal mamitsuarekin esnatzea. GAROArentzat azala zaintzea norbera zaintzea da: zentzumenekin konektatzeko eta kanpoko zaratatik deskonektatzeko unea, indarberritze gisa bizi dena, ez errudun sentitzeko edo betebehar gisa.</p>
+        <p>Zientziaz eta botanikaz, irizpidez erosten laguntzen du, besteen estetika-estandarretatik eta ehun urratseko errutinetatik urrun, eta azal osasuntsu eta polit batekin zahartzeko beldurrik gabe. Gaur egun aholkularitza pertsonalizatuak, erronkak eta tailerrak eskaintzen ditu; 2026ko abenduan iritsiko dira bere lehen erritu-piezak.</p>
+      </div>
+      <figure class="reveal">
+        <img src="prensa-tonico.jpg" alt="Egurrezko ontzia espatularekin, liho-eskuoihal baten gainean" draggable="false">
+        <figcaption class="p-credit">© Olaia · Verbena Studio</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 QUÉ OFRECE -->
+<section class="p-seccion p-ofrece">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">03</span> Zer eskaintzen du GAROAk</p>
+    <div class="p-chips reveal">
+      <span>Azaleko hesia</span><span>Osagaiak eta INCIa</span><span>Azala eta zikloa</span><span>Estresa eta nerbio-sistema</span><span>Naturala, ezer petrokimikorik ez</span>
+    </div>
+    <p class="p-grupo reveal">Laguntza</p>
+    <ul class="p-oferta">
+      <li class="reveal"><span class="o-nom">The Complete Skin Ritual</span><span class="o-desc">Aholkularitza 1:1. Hiru asteko laguntza pertsonala Sarairekin: nezeserra produktuz produktu berrikustea, bi probaste azal-egunerokoarekin eta hirugarren bat doikuntzetarako, pertsona bakoitzarentzat funtzionatzen duen errituala eraikitzeko.</span></li>
+      <li class="reveal"><span class="o-nom">«Ikuskatu zure nezeserra» erronka</span><span class="o-desc">Bost eguneko talde-erronka, Telegram bidezko laguntzarekin: egunero, zeregin gidatu bat norberaren azala ezagutzeko, dauden produktuak berrikusteko, haien etiketak irakurtzeko eta benetan funtzionatzen duenarekin bakarrik geratzeko.</span></li>
+      <li class="reveal"><span class="o-nom">Aurrez aurreko tailerrak</span><span class="o-desc">Taldeko saioak, aurpegiko automasajea eta errituko tresnen erabilera ikasteko.</span></li>
+    </ul>
+
+    <p class="p-grupo reveal">Erritu-piezak · 2026ko abendutik salgai</p>
+    <ul class="p-oferta">
+      <li class="reveal"><span class="o-nom">The Gua Sha Ritual</span><span class="o-desc">Bihotz itxurako gua sha + kuartzo arrosazko stick-a, gorri granatezko gutun-azalean.</span></li>
+      <li class="reveal"><span class="o-nom">The Light Ritual</span><span class="o-desc">Zeramika artisaueko kandelak, egile-lurrinarekin, Saraik eskuz eginak, banan-banan.</span></li>
+      <li class="reveal"><span class="o-nom">The Clean-Hair Ritual</span><span class="o-desc">Scrunchie-a eta ile-zinta, % 100 kotoizko gasa bikoitzean, arrosa hautseztatua, OEKO-TEX® 1. klaseko ziurtagiriarekin, azala zaintzen duzun bitartean ilea biltzeko.</span></li>
+    </ul>
+    <p class="p-donde reveal"><a href="tienda.html">Ikusi denda (ES)</a> &nbsp;·&nbsp; <a href="asesoria.html">Ikusi aholkularitza (ES)</a></p>
+  </div>
+</section>
+
+<!-- CITA -->
+<section class="p-cita">
+  <blockquote class="reveal">«Ez dut sinesten ez zahartzeko mila urratseko errutinetan. Azal osasuntsu eta polit batean sinesten dut, azalaren zaintza errituala bihurtzearen eta hura indarberritze, presentzia eta zentzumen-plazer gisa bizitzearen emaitza gisa.»</blockquote>
+  <cite class="reveal">Sarai Orrego · GAROAren sortzailea</cite>
+</section>
+
+<!-- 04 FUNDADORA -->
+<section class="p-seccion">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">04</span> Sortzailea</p>
+    <div class="p-fundadora">
+      <figure class="reveal">
+        <img src="prensa-fundadora.jpg" alt="Sarai Orregoren erretratua, GAROAren sortzailea, alde batera begira" draggable="false">
+        <figcaption class="p-credit">© Olaia · Verbena Studio</figcaption>
+      </figure>
+      <div class="reveal">
+        <h2 class="p-nombre">Sarai Orrego</h2>
+        <p class="p-cargo">Biokimikaria eta biologo molekularra · GAROAren sortzailea</p>
+        <p class="p-bio">Sarai Orrego biokimikaria eta biologo molekularra da UPV/EHUn, Biomedikuntzako masterra du, eta ikertzaile aritu zen haurren minbiziari buruzko talde batean. Ikerketaren eta irakaskuntzaren artean aukeratu behar izan zuenean, irakastea hautatu zuen, baina ez zuen inoiz kosmetika naturala alde batera utzi: sektorean lan egin zuen, eta formulazio kosmetikoan eta azalean prestatu da. 2023an ama izan zen, eta bizitzako bira horretatik jaio zen GAROA · Organic Skin Rituals: beti amestu zuen marka, familia eta lana uztartu ahal izateko ere sortua. Bere irizpidea zientziak dioenean oinarritzen da, ez kosmetikaren modetan. Bilbon bizi da, bere hirian, Galiziako eta Andaluziako sustraiekin.</p>
+        <dl class="p-datos">
+          <div><dt>Prestakuntza</dt><dd>Biokimika eta biologia molekularra (UPV/EHU) · Biomedikuntzako masterra · Formulazio kosmetikoko eta azaleko prestakuntza</dd></div>
+          <div><dt>Marka</dt><dd>GAROA · Organic Skin Rituals, 2026an sortua</dd></div>
+          <div><dt>Non</dt><dd>Bilbo, Bizkaia</dd></div>
+          <div><dt>Gainera</dt><dd>Zientzia-irakaslea DBHn eta batxilergoan</dd></div>
+          <div><dt>Buletina</dt><dd>«La Pausa» (gaztelaniaz)</dd></div>
+        </dl>
+        <div class="p-logos"><img src="logo-ehu.png" alt="UPV/EHU · Euskal Herriko Unibertsitatea"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TEMAS -->
+<section class="p-seccion p-experta" id="temas">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">05</span> Elkarrizketetarako gaiak</p>
+    <p class="p-experta-intro reveal">Saraik <em>azalari, osagaiei eta errituari</em> buruzko kontsultak eta elkarrizketak egiten ditu, biokimikari baten begiradatik.</p>
+    <ol class="p-temas">
+      <li class="reveal"><span class="n">i.</span><span class="t">Kosmetiko baten osagaien zerrenda nola irakurri<small><span class="p-burbuja">Jakin daiteke krema bat zuretzat den, etiketa irakurrita?</span></small></span></li>
+      <li class="reveal"><span class="n">ii.</span><span class="t">Osagaien mitoak eta egiak, biokimikari batek azalduta<small><span class="p-burbuja">Kosmetikako zer mito dabiltza oraindik, eta zer dio zientziak?</span></small></span></li>
+      <li class="reveal"><span class="n">iii.</span><span class="t">Azaleko hesia: zergatik izan daitekeen gehiago produktu gutxiago erabiltzea<small><span class="p-burbuja">Eta zure azala okerrago badago produktu gehiegi erabiltzeagatik?</span></small></span></li>
+      <li class="reveal"><span class="n">iv.</span><span class="t">Errituala, edertasuna eta nerbio-sistema: oinarri zientifikoa duen norbera-zaintza<small><span class="p-burbuja">Zergatik lasaitzen zaitu zu ere azala lasai zaintzeak?</span></small></span></li>
+      <li class="reveal"><span class="n">v.</span><span class="t">Tonikoa: errutinako urratsik ahaztuena, eta zergatik merezi duen bere lekua<small><span class="p-burbuja">Zertarako balio du benetan tonikoak?</span></small></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RESEÑAS · THE COMPLETE SKIN RITUAL -->
+<section class="p-resenas">
+  <div class="p-wrap">
+    <p class="p-label reveal">Iritziak</p>
+    <h2 class="reveal">Zer diote <em>The Complete Skin Ritual-i</em> buruz?</h2>
+    <div class="p-resenas-lista">
+      <figure class="p-resena reveal">
+        <blockquote lang="es">«Después de probar muchas cosas, de gastar mucho dinero en cremas, he entendido que lo que hace brillar la piel es dedicar tiempo a entenderla en su esencia. He obtenido los resultados que buscaba desde hace años. ¡Ahora hasta me apetece desmaquillarme!»</blockquote>
+        <figcaption>N. · Aholkularitza 1:1</figcaption>
+      </figure>
+      <figure class="p-resena reveal">
+        <blockquote lang="es">«Sarai ofrece un trato cercano y personalizado, recomendándote los productos más adecuados para tu tipo de piel y teniendo en cuenta el momento vital en el que te encuentras. Se nota que sabe de lo que habla y que se preocupa por encontrar lo que realmente necesitas.»</blockquote>
+        <figcaption>M. · Aholkularitza 1:1</figcaption>
+      </figure>
+      <figure class="p-resena reveal">
+        <blockquote lang="es">«Estoy encantada con la experiencia. Una asesoría cercana, respetuosa y muy detallista. Ha acertado de lleno con lo que necesitaba. Se nota el cariño que pone en todo. ¡Totalmente recomendable!»</blockquote>
+        <figcaption>L. · Aholkularitza 1:1</figcaption>
+      </figure>
+      <figure class="p-resena reveal">
+        <blockquote lang="es">«Gracias a esta asesoría tengo una rutina sencilla de seguir, que se adapta a las necesidades de mi piel, con productos naturales que cuidan de mi piel y de mi salud. Destaco su trato cercano y que haya tenido la paciencia de explicarme todos los pasos y para qué sirve cada producto.»</blockquote>
+        <figcaption>Clienta · Aholkularitza 1:1</figcaption>
+      </figure>
+      <figure class="p-resena reveal">
+        <blockquote lang="es">«Llevo dos días haciendo el ritual de mañana y de tarde y ya he notado el cambio en mi piel. Está muchísimo más suave, no me voy a la cama con sensación de tener demasiado producto en la piel y encima la rutina es sencilla. Los productos se nota que son de muy buena calidad.»</blockquote>
+        <figcaption>A. · Aholkularitza 1:1</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 06 IMÁGENES -->
+<section class="p-seccion">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">06</span> Irudiak</p>
+    <div class="p-galeria" oncontextmenu="return false">
+      <figure class="g1 reveal"><img src="prensa-sarai-1.jpg" alt="Sarai Orregoren erretratua" draggable="false" loading="lazy"></figure>
+      <figure class="g2 reveal"><img src="prensa-sombras.jpg" alt="Hosto-itzalak soineko gorri granate baten gainean" draggable="false" loading="lazy"></figure>
+      <figure class="g3 reveal"><img src="prensa-flores.jpg" alt="Jadezko koilara loreen ondoan, lihoaren gainean" draggable="false" loading="lazy"></figure>
+      <figure class="g4 reveal"><img src="prensa-ritual.jpg" alt="Sarai Orrego aurpegia eskuilatzeko erritu batean" draggable="false" loading="lazy"></figure>
+      <figure class="g5 reveal"><img src="prensa-cuenco.jpg" alt="Eskuak maskara bat prestatzen egurrezko ontzi batean" draggable="false" loading="lazy"></figure>
+      <figure class="g6 reveal"><img src="prensa-manos.jpg" alt="Eskuak kuartzo arrosazko pieza bati eusten" draggable="false" loading="lazy"></figure>
+    </div>
+    <div class="p-peticion reveal">
+      <div>
+        <h3>Bereizmen handiko irudiak, <em>eskatuta.</em></h3>
+        <p>Idatzi <strong>hola@garoa-skinrituals.com</strong> helbidera, hedabidea eta argitalpena adierazita, eta deskargatzeko esteka bidaliko dizugu.</p>
+      </div>
+      <a class="btn-primary" href="mailto:hola@garoa-skinrituals.com?subject=Irudi-eskaera%20%C2%B7%20Prentsa" data-umami-event="prentsa-solicitar-imagenes">Eskatu irudiak</a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SOLICITUD -->
+<section class="p-seccion p-form-sec" id="solicitud">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">07</span> Bidali eskaera</p>
+    <p class="p-experta-intro reveal">Kontatu zer behar duzun: <em>adituak esanda, elkarrizketa, podcasta</em> edo ekitaldi bat.</p>
+    <form class="p-form reveal" id="prensaForm" novalidate>
+      <div><label for="f-nombre">Izena</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
+      <div><label for="f-email">Posta elektronikoa</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-medio">Hedabidea</label><input id="f-medio" name="medio" type="text" required></div>
+      <div><label for="f-formato">Formatua</label>
+        <select id="f-formato" name="formato" required>
+          <option value="">Aukeratu bat</option>
+          <option>Adituak esanda</option>
+          <option>Elkarrizketa (idatzia edo bideodeiz)</option>
+          <option>Podcasta</option>
+          <option>Hitzaldia edo tailerra ekitaldi batean</option>
+        </select></div>
+      <div><label for="f-fecha">Azken eguna</label><input id="f-fecha" name="fecha" type="date"></div>
+      <div class="full"><label for="f-msg">Mezua</label><textarea id="f-msg" name="mensaje" required></textarea></div>
+      <p class="aviso full">Zure datuak zure eskaerari erantzuteko bakarrik erabiltzen ditugu: ez zaitugu buletinean izena ematen. <a href="politica-privacidad.html">Pribatutasun-politika</a> (gaztelaniaz).</p>
+      <div class="full"><button type="submit" class="btn-primary" id="f-btn" data-umami-event="prentsa-enviar-solicitud">Bidali eskaera</button></div>
+    </form>
+    <p class="p-form-ok" id="prensaOk">Eskerrik asko. Zure posta zabaldu da, eskaera prest duela: <em>bidaltzea besterik ez duzu.</em> Zabaldu ez bada, idatzi hola@garoa-skinrituals.com helbidera.</p>
+  </div>
+</section>
+
+<!-- 08 CONTACTO -->
+<section class="p-contacto">
+  <p class="p-eyebrow"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;letter-spacing:.05em;text-transform:none;font-size:1rem">08</span> &nbsp; Prentsa-harremana</p>
+  <a class="mail" href="mailto:hola@garoa-skinrituals.com?subject=Prentsa" data-umami-event="prensa-email">hola@garoa-skinrituals.com</a>
+  <p><button type="button" class="copiar" data-mail="hola@garoa-skinrituals.com" data-umami-event="prensa-copiar-email">Kopiatu helbidea</button></p>
+  <p class="redes"><a href="https://instagram.com/garoa_skinrituals" target="_blank" rel="noopener">Instagram</a> · <a href="/">garoa-skinrituals.com</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>GAROA · Organic Skin Rituals · <span>Zure azala, zure errituala.</span></p>
+  <span class="foto-credit">Argazkiak · Olaia · Verbena Studio</span>
+</footer>
+
+</div><!-- /page-wrap -->
+
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Dropdown (Rituales, dentro del menú a pantalla completa)
+  function toggleDropdown(e) {
+    e.preventDefault();
+    document.getElementById('navDropdownMobile').classList.toggle('active');
+  }
+
+  // Menú: la página se encoge para revelarlo
+  function toggleMobileMenu(e) {
+    if (e) e.preventDefault();
+    document.body.classList.toggle('menu-open');
+  }
+
+  // Modals
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) m.classList.remove('open'), document.body.style.overflow = '';
+    });
+  });
+
+  // PWA service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=b.getAttribute('data-mail'),t=b.textContent;
+    function ok(){b.textContent='Kopiatuta ✓';setTimeout(function(){b.textContent=t;},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,function(){prompt('Kopiatu helbidea:',m);});}
+    else{prompt('Kopiatu helbidea:',m);}
+  });
+});
+</script>
+<script>
+// Formulario de prensa.
+// KIT_FORM_ID: id del formulario «Prensa» de Kit (single opt-in, etiquetas «prensa» + «solo-prensa»).
+// Mientras sea null, la solicitud solo se envía por correo.
+var KIT_FORM_ID = 10278000;
+(function(){
+  var f = document.getElementById('prensaForm'); if (!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    var d = new FormData(f);
+    if (KIT_FORM_ID) {
+      var k = new FormData();
+      k.append('email_address', d.get('email'));
+      k.append('fields[first_name]', d.get('nombre'));
+      try { fetch('https://app.convertkit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body: k, headers: { 'Accept': 'application/json' }, keepalive: true }); } catch (_) {}
+    }
+    var cuerpo = 'Izena: ' + d.get('nombre') + '\nPosta: ' + d.get('email') + '\nHedabidea: ' + d.get('medio') +
+      '\nFormatua: ' + d.get('formato') + '\nAzken eguna: ' + (d.get('fecha') || 'datarik gabe') + '\n\n' + d.get('mensaje');
+    window.location.href = 'mailto:hola@garoa-skinrituals.com?subject=' + encodeURIComponent('Prentsa-eskaera · ' + d.get('medio')) + '&body=' + encodeURIComponent(cuerpo);
+    f.style.display = 'none';
+    document.getElementById('prensaOk').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
