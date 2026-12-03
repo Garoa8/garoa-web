@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prensa · GAROA</title>
 <meta name="description" content="Sala de prensa de GAROA · Organic Skin Rituals: kit de prensa, biografía de la fundadora, imágenes y contacto.">
+<link rel="alternate" hreflang="es" href="https://garoa-skinrituals.com/prensa.html">
+<link rel="alternate" hreflang="en" href="https://garoa-skinrituals.com/prensa-en.html">
 <link rel="icon" type="image/png" href="garoa-flower.png">
 
 <!-- PWA -->
@@ -487,6 +489,81 @@
     .p-contacto { padding: 110px 24px; }
     .p-label { margin-bottom: 40px; }
   }
+
+  /* ===== v2 · sala de prensa ===== */
+  .p-hero2 { align-items: center; }
+  .p-pill {
+    display: inline-block; margin-top: 30px; padding: 9px 20px; border: 1px solid var(--garnet); border-radius: 999px;
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--garnet);
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .p-h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.06; letter-spacing: -0.01em;
+    color: var(--dark); margin: 30px 0 34px; max-width: 760px;
+    opacity: 0; animation: fadeUp 1s 0.4s forwards;
+  }
+  .p-h1 em { font-style: italic; color: var(--garnet); }
+  .p-escenas {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; line-height: 1.6; color: var(--text);
+    max-width: 600px; padding-top: 26px; border-top: 1px solid var(--garnet);
+    opacity: 0; animation: fadeUp 1s 0.55s forwards;
+  }
+  .p-para { margin-top: 22px; font-size: 0.95rem; line-height: 1.75; color: var(--text); max-width: 600px; opacity: 0; animation: fadeUp 1s 0.65s forwards; }
+  .p-cred { margin-top: 14px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: fadeUp 1s 0.7s forwards; }
+  .p-botones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; opacity: 0; animation: fadeUp 1s 0.8s forwards; }
+  .btn-linea {
+    display: inline-block; padding: 15px 40px; border: 1px solid var(--garnet); color: var(--garnet);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none;
+    transition: background .3s, color .3s;
+  }
+  .btn-linea:hover { background: var(--garnet); color: var(--cream); }
+
+  /* POR QUÉ AHORA */
+  .p-porque { background: var(--cream); border-top: 1px solid var(--pink); }
+  .p-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid var(--dark); padding-top: 40px; }
+  .p-cols h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; color: var(--dark); margin-bottom: 18px; }
+  .p-cols h3 em { font-style: italic; color: var(--garnet); }
+  .p-cols p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); }
+
+  /* ÁREAS (chips) */
+  .p-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .p-chips span { padding: 9px 18px; border-radius: 999px; background: var(--pink); color: var(--garnet); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* LOGOS FORMACIÓN */
+  .p-logos { display: flex; align-items: center; gap: 40px; margin-top: 40px; }
+  .p-logos img { height: 54px; width: auto; display: block; filter: grayscale(1); opacity: .75; }
+
+  /* TEMAS CON TITULAR */
+  .p-temas .t small { display: block; margin-top: 16px; }
+  .p-burbuja {
+    display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 22px 22px 22px 6px;
+    background: var(--garnet); color: var(--cream);
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.4;
+  }
+
+  /* FORMULARIO */
+  .p-form-sec { background: var(--cream); border-top: 1px solid var(--pink); }
+  .p-form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; max-width: 900px; }
+  .p-form label { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .p-form input, .p-form select, .p-form textarea {
+    width: 100%; padding: 13px 0; background: transparent; border: none; border-bottom: 1px solid var(--dark);
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--dark); border-radius: 0; -webkit-appearance: none; appearance: none;
+  }
+  .p-form textarea { min-height: 120px; resize: vertical; }
+  .p-form input:focus, .p-form select:focus, .p-form textarea:focus { outline: none; border-bottom-color: var(--garnet); }
+  .p-form .full { grid-column: 1 / -1; }
+  .p-form .aviso { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+  .p-form .aviso a { color: var(--garnet); }
+  .p-form-ok { display: none; max-width: 700px; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1.4; color: var(--dark); }
+  .p-form-ok em { font-style: italic; color: var(--garnet); }
+
+  @media (max-width: 900px) {
+    .p-cols { grid-template-columns: 1fr; gap: 40px; }
+    .p-form { grid-template-columns: 1fr; }
+    .p-logos { gap: 28px; }
+    .p-logos img { height: 44px; }
+  }
 </style>
 <!-- Analítica sin cookies (Umami) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
@@ -570,12 +647,18 @@
 
 
 <!-- HERO -->
-<header class="p-hero">
+<header class="p-hero p-hero2">
   <div>
-    <p class="p-eyebrow">Sala de prensa · 2026</p>
-    <h1 class="p-title">Prensa</h1>
-    <p class="p-claim">Ciencia que se convierte en <em>ritual.</em></p>
-    <p class="p-meta">GAROA · Organic Skin Rituals &nbsp;—&nbsp; Bilbao</p>
+    <p class="p-eyebrow">Dossier de prensa · Sarai Orrego &nbsp;·&nbsp; <a href="prensa-en.html" lang="en" style="color:inherit">English</a></p>
+    <span class="p-pill">Ni influencer ni esteticista</span>
+    <h1 class="p-h1">GAROA no vende cosméticos: <em>enseña a elegirlos</em> y a convertir su uso en un ritual.</h1>
+    <p class="p-escenas">Para la mujer que ha probado todo lo que está de moda para el glow y sigue viendo su piel apagada. La que, cuando se acuerda y si le da tiempo, se pone por la noche la crema de su hija. La que quiere que ese rato antes de dormir sea suyo, y acostarse con la cara fresca, sin capas de producto.</p>
+    <p class="p-para">Para periodistas, editoras y podcasts: Sarai atiende consultas y entrevistas sobre piel, ingredientes y ritual, con la mirada de una bioquímica.</p>
+    <p class="p-cred">Bioquímica y bióloga molecular (UPV/EHU) · Máster en Biomedicina · Bilbao</p>
+    <div class="p-botones">
+      <a class="btn-primary" href="#solicitud" data-umami-event="prensa-ir-formulario">Enviar solicitud</a>
+      <a class="btn-linea" href="#temas" data-umami-event="prensa-ver-temas">Ver los temas</a>
+    </div>
   </div>
   <figure class="p-hero-foto">
     <img src="prensa-retrato.jpg" alt="Sarai Orrego, fundadora de GAROA, pulverizando tónico sobre el rostro" draggable="false">
@@ -592,10 +675,31 @@
   </div>
 </section>
 
-<!-- 01 MARCA -->
+<!-- 01 POR QUÉ AHORA -->
+<section class="p-seccion p-porque">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">01</span> Por qué GAROA, por qué ahora</p>
+    <div class="p-cols">
+      <div class="reveal">
+        <h3>Las redes recomiendan <em>sin conocerte.</em></h3>
+        <p>Cada semana hay un ingrediente nuevo de moda, sin mirar tu piel, tu ciclo ni tu momento.</p>
+      </div>
+      <div class="reveal">
+        <h3>Las apps que leen el INCI <em>dan una nota y ya.</em></h3>
+        <p>Bueno o malo, sin contexto. No te dicen si ese producto es para ti ni en qué orden usarlo.</p>
+      </div>
+      <div class="reveal">
+        <h3>En la tienda <em>te venden, no te orientan.</em></h3>
+        <p>Sales con tres productos más y la misma duda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LA MARCA -->
 <section class="p-seccion">
   <div class="p-wrap">
-    <p class="p-label reveal"><span class="num">01</span> La marca</p>
+    <p class="p-label reveal"><span class="num">02</span> La marca</p>
     <div class="p-dic reveal">
       <div>
         <p class="p-dic-palabra">garoa</p>
@@ -617,12 +721,13 @@
   </div>
 </section>
 
-<!-- 02 QUÉ OFRECE -->
+<!-- 03 QUÉ OFRECE -->
 <section class="p-seccion p-ofrece">
   <div class="p-wrap">
-    <p class="p-label reveal"><span class="num">02</span> Qué ofrece GAROA</p>
-    <p class="p-experta-intro reveal">GAROA no vende cosméticos: <em>enseña a elegirlos</em> y a convertir su uso en un ritual.</p>
-
+    <p class="p-label reveal"><span class="num">03</span> Qué ofrece GAROA</p>
+    <div class="p-chips reveal">
+      <span>Barrera cutánea</span><span>Ingredientes e INCI</span><span>Piel y ciclo</span><span>Estrés y sistema nervioso</span><span>Natural, nada petroquímico</span>
+    </div>
     <p class="p-grupo reveal">Acompañamiento</p>
     <ul class="p-oferta">
       <li class="reveal"><span class="o-nom">The Complete Skin Ritual</span><span class="o-desc">Asesoría 1:1. Acompañamiento personal de tres semanas con Sarai: revisión del neceser producto a producto, dos semanas de prueba con diario de piel y una tercera de ajuste, para construir un ritual que funcione para cada persona.</span></li>
@@ -637,6 +742,53 @@
       <li class="reveal"><span class="o-nom">The Clean-Hair Ritual</span><span class="o-desc">Scrunchie y cinta de pelo de doble gasa 100 % algodón, rosa empolvado, con certificado OEKO-TEX® Clase 1, para recoger el pelo durante el cuidado de la piel.</span></li>
     </ul>
     <p class="p-donde reveal"><a href="tienda.html">Ver la tienda</a> &nbsp;·&nbsp; <a href="asesoria.html">Ver la asesoría</a></p>
+  </div>
+</section>
+
+<!-- CITA -->
+<section class="p-cita">
+  <blockquote class="reveal">«No creo en las rutinas de mil pasos para no envejecer. Creo en una piel sana y bonita como resultado de ritualizar el cuidado de la piel y vivirlo como recarga, presencia y placer sensorial.»</blockquote>
+  <cite class="reveal">Sarai Orrego · Fundadora de GAROA</cite>
+</section>
+
+<!-- 04 FUNDADORA -->
+<section class="p-seccion">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">04</span> La fundadora</p>
+    <div class="p-fundadora">
+      <figure class="reveal">
+        <img src="prensa-fundadora.jpg" alt="Retrato de Sarai Orrego, fundadora de GAROA, mirando hacia un lado" draggable="false">
+        <figcaption class="p-credit">© Olaia · Verbena Studio</figcaption>
+      </figure>
+      <div class="reveal">
+        <h2 class="p-nombre">Sarai Orrego</h2>
+        <p class="p-cargo">Bioquímica y bióloga molecular · Fundadora de GAROA</p>
+        <p class="p-bio">Sarai Orrego es bioquímica y bióloga molecular por la UPV/EHU, con un máster en Biomedicina y experiencia investigadora en un grupo de cáncer infantil. Al elegir entre investigación y docencia, optó por enseñar, pero nunca dejó de lado la cosmética natural: trabajó en el sector y se ha formado en formulación cosmética y en piel. En 2023 fue madre, y de ese giro vital nació GAROA · Organic Skin Rituals: la marca que siempre había soñado, creada también para poder conciliar. Su criterio se apoya en lo que dice la ciencia, no en las modas de la cosmética. Vive en Bilbao, su ciudad, con raíces gallegas y andaluzas.</p>
+        <dl class="p-datos">
+          <div><dt>Formación</dt><dd>Bioquímica y biología molecular (UPV/EHU) · Máster en Biomedicina · Formación en formulación cosmética y en piel</dd></div>
+          <div><dt>Marca</dt><dd>GAROA · Organic Skin Rituals, fundada en 2026</dd></div>
+          <div><dt>Desde</dt><dd>Bilbao, Bizkaia</dd></div>
+          <div><dt>Además</dt><dd>Docente de ciencias en secundaria y bachillerato</dd></div>
+          <div><dt>Newsletter</dt><dd>«La Pausa»</dd></div>
+        </dl>
+        <div class="p-logos"><img src="logo-ehu.png" alt="UPV/EHU · Universidad del País Vasco"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TEMAS -->
+<section class="p-seccion p-experta" id="temas">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">05</span> Temas para entrevistas</p>
+    <p class="p-experta-intro reveal">Sarai atiende consultas y entrevistas sobre <em>piel, ingredientes y ritual,</em> con la mirada de una bioquímica.</p>
+    <ol class="p-temas">
+      <li class="reveal"><span class="n">i.</span><span class="t">Cómo leer la lista de ingredientes de un cosmético<small><span class="p-burbuja">¿Se puede saber si una crema es para ti leyendo la etiqueta?</span></small></span></li>
+      <li class="reveal"><span class="n">ii.</span><span class="t">Mitos y verdades de ingredientes, explicados por una bioquímica<small><span class="p-burbuja">¿Qué mitos de la cosmética siguen circulando, y qué dice la ciencia?</span></small></span></li>
+      <li class="reveal"><span class="n">iii.</span><span class="t">La barrera cutánea: por qué menos productos puede ser más<small><span class="p-burbuja">¿Y si tu piel está peor por usar demasiados productos?</span></small></span></li>
+      <li class="reveal"><span class="n">iv.</span><span class="t">Ritual, belleza y sistema nervioso: el autocuidado con base científica<small><span class="p-burbuja">¿Por qué cuidarte la piel con calma también te calma a ti?</span></small></span></li>
+      <li class="reveal"><span class="n">v.</span><span class="t">El tónico: el paso más olvidado de la rutina y por qué merece su sitio<small><span class="p-burbuja">¿Para qué sirve de verdad el tónico?</span></small></span></li>
+    </ol>
   </div>
 </section>
 
@@ -670,56 +822,10 @@
   </div>
 </section>
 
-<!-- 03 FUNDADORA -->
+<!-- 06 IMÁGENES -->
 <section class="p-seccion">
   <div class="p-wrap">
-    <p class="p-label reveal"><span class="num">03</span> La fundadora</p>
-    <div class="p-fundadora">
-      <figure class="reveal">
-        <img src="prensa-fundadora.jpg" alt="Retrato de Sarai Orrego, fundadora de GAROA, mirando hacia un lado" draggable="false">
-        <figcaption class="p-credit">© Olaia · Verbena Studio</figcaption>
-      </figure>
-      <div class="reveal">
-        <h2 class="p-nombre">Sarai Orrego</h2>
-        <p class="p-cargo">Bioquímica y bióloga molecular · Fundadora de GAROA</p>
-        <p class="p-bio">Sarai Orrego es bioquímica y bióloga molecular por la UPV/EHU, con un máster en Biomedicina y experiencia investigadora en un grupo de cáncer infantil. Al elegir entre investigación y docencia, optó por enseñar, pero nunca dejó de lado la cosmética natural: trabajó en el sector y se ha formado en formulación cosmética y en piel. En 2023 fue madre, y de ese giro vital nació GAROA · Organic Skin Rituals: la marca que siempre había soñado, creada también para poder conciliar. Su criterio se apoya en lo que dice la ciencia, no en las modas de la cosmética. Vive en Bilbao, su ciudad, con raíces gallegas y andaluzas.</p>
-        <dl class="p-datos">
-          <div><dt>Formación</dt><dd>Bioquímica y biología molecular (UPV/EHU) · Máster en Biomedicina · Formación en formulación cosmética y en piel</dd></div>
-          <div><dt>Marca</dt><dd>GAROA · Organic Skin Rituals, fundada en 2026</dd></div>
-          <div><dt>Desde</dt><dd>Bilbao, Bizkaia</dd></div>
-          <div><dt>Además</dt><dd>Docente de ciencias en secundaria y bachillerato</dd></div>
-          <div><dt>Newsletter</dt><dd>«La Pausa»</dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CITA -->
-<section class="p-cita">
-  <blockquote class="reveal">«No creo en las rutinas de mil pasos para no envejecer. Creo en una piel sana y bonita como resultado de ritualizar el cuidado de la piel y vivirlo como recarga, presencia y placer sensorial.»</blockquote>
-  <cite class="reveal">Sarai Orrego · Fundadora de GAROA</cite>
-</section>
-
-<!-- 04 FUENTE EXPERTA -->
-<section class="p-seccion p-experta">
-  <div class="p-wrap">
-    <p class="p-label reveal"><span class="num">04</span> Fuente experta</p>
-    <p class="p-experta-intro reveal">Sarai atiende consultas y entrevistas sobre <em>piel, ingredientes y ritual,</em> con la mirada de una bioquímica.</p>
-    <ol class="p-temas">
-      <li class="reveal"><span class="n">i.</span><span class="t">Cómo leer la lista de ingredientes de un cosmético</span></li>
-      <li class="reveal"><span class="n">ii.</span><span class="t">Mitos y verdades de ingredientes, explicados por una bioquímica</span></li>
-      <li class="reveal"><span class="n">iii.</span><span class="t">La barrera cutánea: por qué menos productos puede ser más</span></li>
-      <li class="reveal"><span class="n">iv.</span><span class="t">Ritual, belleza y sistema nervioso: el autocuidado con base científica</span></li>
-      <li class="reveal"><span class="n">v.</span><span class="t">El tónico: el paso más olvidado de la rutina y por qué merece su sitio</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 05 IMÁGENES -->
-<section class="p-seccion">
-  <div class="p-wrap">
-    <p class="p-label reveal"><span class="num">05</span> Imágenes</p>
+    <p class="p-label reveal"><span class="num">06</span> Imágenes</p>
     <div class="p-galeria" oncontextmenu="return false">
       <figure class="g1 reveal"><img src="prensa-sarai-1.jpg" alt="Retrato de Sarai Orrego" draggable="false" loading="lazy"></figure>
       <figure class="g2 reveal"><img src="prensa-sombras.jpg" alt="Sombras de hojas sobre un vestido granate" draggable="false" loading="lazy"></figure>
@@ -731,16 +837,42 @@
     <div class="p-peticion reveal">
       <div>
         <h3>Imágenes en alta resolución, <em>bajo petición.</em></h3>
-        <p>Escríbenos a <strong>hola@garoa-skinrituals.com</strong> indicando el medio y la publicación, y te enviaremos el enlace de descarga. <strong>Crédito obligatorio: © Olaia · Verbena Studio.</strong></p>
+        <p>Escríbenos a <strong>hola@garoa-skinrituals.com</strong> indicando el medio y la publicación, y te enviaremos el enlace de descarga.</p>
       </div>
       <a class="btn-primary" href="mailto:hola@garoa-skinrituals.com?subject=Solicitud%20de%20im%C3%A1genes%20%C2%B7%20Prensa" data-umami-event="prensa-solicitar-imagenes">Solicitar imágenes</a>
     </div>
   </div>
 </section>
 
-<!-- 06 CONTACTO -->
+<!-- 07 SOLICITUD -->
+<section class="p-seccion p-form-sec" id="solicitud">
+  <div class="p-wrap">
+    <p class="p-label reveal"><span class="num">07</span> Enviar solicitud</p>
+    <p class="p-experta-intro reveal">Cuéntanos qué necesitas: <em>cita de experta, entrevista, podcast</em> o un evento.</p>
+    <form class="p-form reveal" id="prensaForm" novalidate>
+      <div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
+      <div><label for="f-email">Correo</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-medio">Medio</label><input id="f-medio" name="medio" type="text" required></div>
+      <div><label for="f-formato">Formato</label>
+        <select id="f-formato" name="formato" required>
+          <option value="">Elige uno</option>
+          <option>Cita de experta</option>
+          <option>Entrevista (escrita o por videollamada)</option>
+          <option>Podcast</option>
+          <option>Charla o taller en un evento</option>
+        </select></div>
+      <div><label for="f-fecha">Fecha límite</label><input id="f-fecha" name="fecha" type="date"></div>
+      <div class="full"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" required></textarea></div>
+      <p class="aviso full">Usamos tus datos solo para responder a tu solicitud: no te apuntamos a la newsletter. <a href="politica-privacidad.html">Política de privacidad</a>.</p>
+      <div class="full"><button type="submit" class="btn-primary" id="f-btn" data-umami-event="prensa-enviar-solicitud">Enviar solicitud</button></div>
+    </form>
+    <p class="p-form-ok" id="prensaOk">Gracias. Se ha abierto tu correo con la solicitud lista: <em>solo tienes que enviarla.</em> Si no se ha abierto, escríbenos a hola@garoa-skinrituals.com.</p>
+  </div>
+</section>
+
+<!-- 08 CONTACTO -->
 <section class="p-contacto">
-  <p class="p-eyebrow"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;letter-spacing:.05em;text-transform:none;font-size:1rem">06</span> &nbsp; Contacto de prensa</p>
+  <p class="p-eyebrow"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;letter-spacing:.05em;text-transform:none;font-size:1rem">08</span> &nbsp; Contacto de prensa</p>
   <a class="mail" href="mailto:hola@garoa-skinrituals.com?subject=Prensa" data-umami-event="prensa-email">hola@garoa-skinrituals.com</a>
   <p><button type="button" class="copiar" data-mail="hola@garoa-skinrituals.com" data-umami-event="prensa-copiar-email">Copiar correo</button></p>
   <p class="redes"><a href="https://instagram.com/garoa_skinrituals" target="_blank" rel="noopener">Instagram</a> · <a href="/">garoa-skinrituals.com</a></p>
@@ -817,6 +949,31 @@ document.querySelectorAll('.copiar').forEach(function(b){
     else{prompt('Copia el correo:',m);}
   });
 });
+</script>
+<script>
+// Formulario de prensa.
+// KIT_FORM_ID: id del formulario «Prensa» de Kit (single opt-in, etiquetas «prensa» + «solo-prensa»).
+// Mientras sea null, la solicitud solo se envía por correo.
+var KIT_FORM_ID = 10278000;
+(function(){
+  var f = document.getElementById('prensaForm'); if (!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    var d = new FormData(f);
+    if (KIT_FORM_ID) {
+      var k = new FormData();
+      k.append('email_address', d.get('email'));
+      k.append('fields[first_name]', d.get('nombre'));
+      try { fetch('https://app.convertkit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body: k, headers: { 'Accept': 'application/json' }, keepalive: true }); } catch (_) {}
+    }
+    var cuerpo = 'Nombre: ' + d.get('nombre') + '\nCorreo: ' + d.get('email') + '\nMedio: ' + d.get('medio') +
+      '\nFormato: ' + d.get('formato') + '\nFecha límite: ' + (d.get('fecha') || 'sin fecha') + '\n\n' + d.get('mensaje');
+    window.location.href = 'mailto:hola@garoa-skinrituals.com?subject=' + encodeURIComponent('Solicitud de prensa · ' + d.get('medio')) + '&body=' + encodeURIComponent(cuerpo);
+    f.style.display = 'none';
+    document.getElementById('prensaOk').style.display = 'block';
+  });
+})();
 </script>
 </body>
 </html>
