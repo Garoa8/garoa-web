@@ -247,6 +247,28 @@
   .modal-inner .btn-primary { margin-top: 8px; }
 
 
+  /* ── CINTA DE NOVEDADES (programada: Clean Hair desde 10/12, Light desde 17/12 (antes: preventa solo para La Pausa); vista previa ?anuncio) ── */
+  .cinta-novedades { display: none; }
+  .cinta-novedades.activa {
+    display: block; position: relative; z-index: 1;
+    width: 100vw; margin: 0 calc(50% - 50vw) 56px;
+    background: var(--garnet); overflow: hidden; padding: 12px 0;
+  }
+  .cinta-novedades-pista { display: flex; width: max-content; align-items: center; animation: cintaNovedades 45s linear infinite; }
+  .cinta-novedades:hover .cinta-novedades-pista { animation-play-state: paused; }
+  .cinta-novedades a {
+    display: flex; align-items: center; gap: 14px; padding: 0 26px; white-space: nowrap;
+    text-decoration: none; color: var(--cream);
+  }
+  .cinta-novedades .nuevo { font-family: 'Lato', sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--pink); }
+  .cinta-novedades .nombre { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.35rem; }
+  .cinta-novedades .nombre em { font-style: italic; color: var(--pink); }
+  .cinta-novedades .ver { font-family: 'Lato', sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid var(--cream); padding-bottom: 1px; }
+  .cinta-novedades a:hover .ver { color: var(--pink); border-color: var(--pink); }
+  .cinta-novedades img { width: 30px; height: auto; flex: none; }
+  @keyframes cintaNovedades { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cinta-novedades-pista { animation: none; } .cinta-novedades { overflow-x: auto; } }
+
   /* ── HERO ── */
   .hero {
     min-height: 100vh;
@@ -862,6 +884,7 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="cinta-novedades" id="cintaNovedades" aria-label="Novedades de GAROA"><div class="cinta-novedades-pista" id="cintaNovedadesPista"></div></div>
   <h1 class="hero-title">
     <span class="hero-line hero-line--left">Tu piel no necesita</span>
     <span class="hero-line hero-line--right">más productos.</span>
@@ -1314,5 +1337,25 @@
 })();
 </script>
 
+<script>
+  // Cinta de novedades: cada producto aparece desde su lanzamiento público (hora de Madrid).
+  (function () {
+    var productos = [
+      { desde: '2026-12-10T09:00:00+01:00', nombre: 'The Clean Hair <em>Ritual</em>', url: 'clean-hair-ritual.html', evento: 'home-cinta-clean-hair' },
+      { desde: '2026-12-17T09:00:00+01:00', nombre: 'The Light <em>Ritual</em>', url: 'light-ritual.html', evento: 'home-cinta-light' }
+    ];
+    var ahora = new Date(), previa = location.search.indexOf('anuncio') !== -1;
+    var activos = productos.filter(function (p) { return previa || ahora >= new Date(p.desde); });
+    if (!activos.length) return;
+    var trozo = '';
+    activos.forEach(function (p) {
+      trozo += '<a href="' + p.url + '" data-umami-event="' + p.evento + '"><span class="nuevo">Nuevo</span><span class="nombre">' + p.nombre + '</span><span class="ver">Descúbrelo</span></a><img src="narciso-icon-lino.png" alt="">';
+    });
+    var vueltas = Math.max(2, Math.ceil(6 / activos.length));
+    var mitad = new Array(vueltas + 1).join(trozo);
+    document.getElementById('cintaNovedadesPista').innerHTML = mitad + mitad;
+    document.getElementById('cintaNovedades').classList.add('activa');
+  })();
+</script>
 </body>
 </html>
