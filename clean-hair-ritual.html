@@ -26,7 +26,7 @@
   .volver:hover { text-decoration: underline; }
 
   /* Portada: el producto de fondo, enmarcado en crema */
-  .portada { position: relative; height: calc(100vh - 28px); min-height: 560px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
+  .portada { position: relative; height: 76vh; min-height: 460px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
   .portada picture, .portada picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,27,0.3) 0%, rgba(42,26,27,0) 25%); }
   .portada > div { position: relative; z-index: 1; }
@@ -66,8 +66,10 @@
   @media (max-width: 760px) {
     .collage { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 56px 16px 0; }
     .collage img, .collage .centro { position: static; width: 100%; transform: none; }
+    .collage .c1, .collage .c3, .collage .c4 { width: 100%; }
+    section.collage { margin-top: 24px !important; }
     .collage .centro { grid-column: 1 / -1; order: -1; margin-bottom: 18px; }
-    .collage .c3 { aspect-ratio: 4/5; height: 100%; margin-top: 30px; }
+    .collage .c3 { aspect-ratio: 4/5; height: auto; margin-top: 30px; }
     .collage .c4 { grid-column: 1 / -1; }
   }
 
@@ -77,7 +79,7 @@
 
   /* Carrusel de fotos verticales que pasan despacio, sin parar */
   .galeria { overflow: hidden; margin-top: 90px; }
-  .carrusel { display: flex; width: max-content; gap: 18px; animation: cinta 70s linear infinite; }
+  .carrusel { display: flex; width: max-content; gap: 18px; animation: cinta 77s linear infinite; }
   .carrusel:hover { animation-play-state: paused; }
   .carrusel img { height: clamp(300px, 42vh, 420px); width: auto; aspect-ratio: 4 / 5; object-fit: cover; flex: none; border-radius: 12px; display: block; }
   @media (max-width: 680px) { .carrusel { gap: 10px; } .carrusel img { height: 300px; } }
@@ -155,6 +157,26 @@
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cinta-pista { animation: none; } .carrusel { animation: none; } .galeria { overflow-x: auto; } }
+  .limitadas, .cierre .limitadas, .collage .centro .limitadas, .aroma .limitadas { font-family: 'Lato', sans-serif; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--garnet); margin: 24px 0 0; line-height: 1.6; }
+  .collage .centro .limitadas + .btn-sec, .limitadas + .btn-sec, .limitadas + .btn-primary { margin-top: 12px !important; }
+  /* Banda con el vídeo de fondo (recogerse el pelo) */
+  .tesis.tesis-video { position: relative; overflow: hidden; max-width: none; width: 100%; margin: 72px 0 0; padding: 0 24px; min-height: 300px; display: flex; align-items: center; justify-content: center; background: var(--garnet); text-align: center; }
+  .tesis-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+  .tesis-video::after { content: ''; position: absolute; inset: 0; background: rgba(62,8,11,0.56); }
+  .tesis.tesis-video p { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; color: var(--cream); }
+  .tesis.tesis-video p strong { color: var(--cream); }
+  /* Fotos con la cinta puesta (7/12/2026) */
+  .foto-ancha { max-width: 1100px; margin: 84px auto 0; padding: 0 24px; }
+  .foto-ancha img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 20%; border-radius: 18px; }
+  .pareja { max-width: 900px; margin: 64px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pareja img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; }
+  .pareja img:last-child { margin-top: 48px; }
+  @media (max-width: 680px) {
+    .foto-ancha { margin-top: 56px; padding: 0 14px; }
+    .foto-ancha img { aspect-ratio: 4 / 3; border-radius: 14px; }
+    .pareja { margin-top: 48px; padding: 0 14px; gap: 10px; }
+    .pareja img { border-radius: 12px; } .pareja img:last-child { margin-top: 28px; }
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
 </head>
@@ -162,8 +184,8 @@
 
 <section class="portada">
   <picture>
-    <source media="(max-width: 700px)" srcset="chr-portada-movil.jpg">
-    <img src="chr-portada.jpg" alt="El narciso de GAROA bordado en la cinta de doble gasa rosa de The Clean Hair Ritual">
+    <source media="(max-width: 700px)" srcset="chr-portada-movil.jpg?c=2">
+    <img src="chr-portada.jpg?c=2" alt="El narciso de GAROA bordado en la cinta de doble gasa rosa de The Clean Hair Ritual">
   </picture>
   <div class="portada-arriba">
     <a class="volver" href="/">← Volver a GAROA</a>
@@ -187,15 +209,16 @@
 </div></div>
 
 <section class="collage reveal" style="margin-top: 90px;">
-  <img class="c1" data-v="0.10" src="chr-collage-1.jpg" alt="La faja de The Clean Hair Ritual sobre la cinta rosa">
-  <img class="c3" data-v="-0.08" src="chr-collage-3.jpg" alt="Scrunchie de doble gasa rosa">
+  <img class="c1" data-v="0.10" src="chr-collage-26.jpg?c=2" alt="Los scrunchies en la muñeca, con la etiqueta de GAROA">
+  <img class="c3" data-v="-0.08" src="chr-collage-3.jpg?c=2" alt="Scrunchie de doble gasa rosa">
   <div class="centro">
     <span class="page-label">The Clean Hair Ritual</span>
     <h1>Te recoges el pelo <em>y empieza tu momento.</em></h1>
     <p class="hero-sub">Una cinta y un scrunchie de doble gasa de algodón, cosidos uno a uno en un taller de Bilbao, con el narciso de GAROA bordado.</p>
+    <p class="limitadas">Unidades limitadas</p>
     <a class="btn-sec" href="#precio" data-umami-event="clean-hair-ir-a-precio">Lo quiero</a>
   </div>
-  <img class="c4" data-v="0.16" src="chr-collage-4.jpg" alt="La cinta y el scrunchie de The Clean Hair Ritual">
+  <img class="c4" data-v="0.16" src="chr-collage-4.jpg?c=2" alt="La cinta y el scrunchie de The Clean Hair Ritual">
 </section>
 
 <section class="banda">
@@ -212,23 +235,26 @@
 
 <section class="galeria" aria-label="Fotos de The Clean Hair Ritual">
   <div class="carrusel">
+    <img src="chr-car-4.jpg?c=2" alt="La cinta y el scrunchie con el narciso bordado" loading="lazy" decoding="async">
+    <img src="chr-puesta-57.jpg" alt="De perfil, con la cinta puesta y el moño recogido con el scrunchie" loading="lazy" decoding="async">
     <img src="chr-car-1.jpg" alt="Envuelto en papel de seda granate con el sello del narciso" loading="lazy" decoding="async">
-    <img src="chr-car-2.jpg" alt="Scrunchie de doble gasa rosa en la muñeca" loading="lazy" decoding="async">
-    <img src="chr-car-3.jpg" alt="La cinta con su faja de The Clean Hair Ritual" loading="lazy" decoding="async">
-    <img src="chr-car-4.jpg" alt="La cinta y el scrunchie con el narciso bordado" loading="lazy" decoding="async">
+    <img src="chr-car-3.jpg?c=2" alt="La cinta con su faja de The Clean Hair Ritual" loading="lazy" decoding="async">
+    <img src="chr-car-2.jpg?c=2" alt="Scrunchie de doble gasa rosa en la muñeca" loading="lazy" decoding="async">
     <img src="chr-car-5.jpg" alt="Cerrado con el sello del narciso, con la tote de GAROA detrás" loading="lazy" decoding="async">
-    <img src="chr-car-6.jpg" alt="La faja de The Clean Hair Ritual sobre la cinta" loading="lazy" decoding="async">
+    <img src="chr-car-6.jpg?c=2" alt="La faja de The Clean Hair Ritual sobre la cinta" loading="lazy" decoding="async">
+    <img src="chr-car-4.jpg?c=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="chr-puesta-57.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img src="chr-car-1.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="chr-car-2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="chr-car-3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="chr-car-4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="chr-car-3.jpg?c=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="chr-car-2.jpg?c=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img src="chr-car-5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="chr-car-6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="chr-car-6.jpg?c=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
 </section>
 
-<div class="tesis reveal">
-  <p>Para que esos cinco minutos sean <strong>tu momento</strong>, y no una pelea con tu flequillo.</p>
+<div class="tesis tesis-video">
+  <video id="videoBanda" muted loop playsinline preload="none" poster="chr-video-poster.jpg" aria-hidden="true" tabindex="-1"><source src="chr-video.mp4" type="video/mp4"></video>
+  <p class="reveal">Para que esos cinco minutos sean <strong>tu momento</strong>, y no una pelea con tu flequillo.</p>
 </div>
 
 <div class="content">
@@ -244,13 +270,14 @@
   </div>
 </div>
 
-<div class="content">
-  <ul class="bucle reveal">
-    <li>Por qué una cinta sin goma se queda en su sitio mejor que una con goma (y lo que eso cambia cuando te inclinas sobre el lavabo).</li>
-    <li>La tela que no parece de toalla, aunque la uses como una.</li>
-    <li>Por qué elegí doble gasa, y no otra tela, para algo que vas a lavar tantas veces.</li>
-  </ul>
+<figure class="foto-ancha reveal"><img src="chr-puesta-33.jpg" alt="La cinta y el scrunchie puestos, con la mirada hacia abajo" loading="lazy" decoding="async"></figure>
 
+<div class="pareja reveal">
+  <img src="chr-puesta-47.jpg" alt="Colocándose la cinta, con los dedos sobre el velcro" loading="lazy" decoding="async">
+  <img src="chr-puesta-49.jpg" alt="Cerrando el velcro de la cinta, con el narciso en primer plano" loading="lazy" decoding="async">
+</div>
+
+<div class="content">
   <div class="quien-es reveal">
     <span class="kicker">Para quién es</span>
     <h2>Si te reconoces aquí, es para ti</h2>
@@ -278,6 +305,8 @@
   </div>
 </div>
 
+<figure class="foto-ancha reveal"><img src="chr-puesta-31.jpg" alt="La mirada por debajo de la cinta, con el narciso bordado" loading="lazy" decoding="async"></figure>
+
 <div class="espejo reveal">
   <p>Esta noche: luz baja, la cinta puesta y el pelo recogido. Y cinco minutos que son solo tuyos.</p>
 </div>
@@ -286,7 +315,8 @@
   <span class="etiqueta" id="etiqueta"></span>
   <span class="cifra">45€</span>
   <p class="nota" id="nota"></p>
-  <p class="envio">Gastos de envío aparte.</p>
+  <p class="envio">Envío a península y Baleares: 4,50€.</p>
+  <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" id="btnCompra" data-umami-event="clic-comprar-clean-hair">Lo quiero</a>
   <p class="navidad" id="navidad"></p>
 </section>
@@ -314,6 +344,7 @@
 <section class="cierre reveal">
   <h2>The Clean Hair Ritual</h2>
   <p>Cosidos uno a uno en un taller de Bilbao.</p>
+  <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" id="btnCompra2" href="#precio" data-umami-event="clean-hair-cierre-a-precio">Lo quiero</a>
 </section>
 
@@ -326,7 +357,7 @@
 
 <script>
   // Enlace de pago de Stripe: se pega aquí cuando esté creado.
-  const PAGO = '';
+  const PAGO = 'https://buy.stripe.com/fZu3cwe05fK72iPfombII08';
   // Fechas (hora de Madrid)
   const PREVENTA = new Date('2026-12-08T09:00:00+01:00');
   const LANZAMIENTO = new Date('2026-12-10T09:00:00+01:00');
@@ -353,7 +384,6 @@
     btn.href = PAGO;
   } else {
     btn.classList.add('inactivo');
-    btn.textContent = ahora < PREVENTA ? 'Disponible el 8 de diciembre' : 'Muy pronto';
     btn.removeAttribute('href');
   }
 
@@ -379,6 +409,12 @@
     window.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { mover(); pendiente = false; }); } }, { passive: true });
     window.addEventListener('resize', mover);
     mover();
+  }
+
+  // Vídeo de la banda: solo se carga y se mueve cuando está en pantalla
+  const videoBanda = document.getElementById('videoBanda');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(e => { if (e[0].isIntersecting) videoBanda.play().catch(() => {}); else videoBanda.pause(); }, { threshold: 0.1 }).observe(videoBanda);
   }
 </script>
 </body>

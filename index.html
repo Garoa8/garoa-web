@@ -251,8 +251,9 @@
   .cinta-novedades { display: none; }
   .cinta-novedades.activa {
     display: block; position: relative; z-index: 1;
-    width: 100vw; margin: 0 calc(50% - 50vw) 56px;
+    width: 100%; margin: 0;
     background: var(--garnet); overflow: hidden; padding: 12px 0;
+    border-top: 1px solid rgba(233,217,214,0.28);
   }
   .cinta-novedades-pista { display: flex; width: max-content; align-items: center; animation: cintaNovedades 45s linear infinite; }
   .cinta-novedades:hover .cinta-novedades-pista { animation-play-state: paused; }
@@ -266,6 +267,19 @@
   .cinta-novedades .ver { font-family: 'Lato', sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid var(--cream); padding-bottom: 1px; }
   .cinta-novedades a:hover .ver { color: var(--pink); border-color: var(--pink); }
   .cinta-novedades img { width: 30px; height: auto; flex: none; }
+  /* Foto grande del lanzamiento, pegada bajo la cinta (sale a la vez que Clean Hair, 10/12 9:00) */
+  .novedad, .foto-novedad { display: none; }
+  .novedad.activa { display: block; position: relative; padding: 54px 0 0; background: var(--garnet); }
+  .novedad.activa ~ .hero { padding-top: 80px; }
+  .foto-novedad.activa { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+  .foto-novedad img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* sombra suave arriba para que se lean el logo y el menú */
+  .foto-novedad::after { content: ''; position: absolute; inset: 0 0 auto; height: 320px; background: linear-gradient(180deg, rgba(42,26,27,0.66) 0%, rgba(42,26,27,0.5) 50%, rgba(42,26,27,0) 100%); pointer-events: none; }
+  /* Con novedad, las dos franjas cambian de sitio: la cinta en movimiento arriba (fija) y la de la asesoría al pie de la foto */
+  body.con-novedad .cinta-novedades.activa { position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 54px; display: flex; align-items: center; border-top: 0; }
+  body.con-novedad nav { top: 54px !important; }
+  .novedad .aviso-top { position: sticky; top: auto; bottom: 0; z-index: 2; margin: -68px 0 28px; }
+  @media (max-width: 760px) { .foto-novedad.activa { aspect-ratio: 3 / 4; } .foto-novedad::after { height: 230px; } .novedad .aviso-top { margin: -40px 0 0; } }
   @keyframes cintaNovedades { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .cinta-novedades-pista { animation: none; } .cinta-novedades { overflow-x: auto; } }
 
@@ -882,9 +896,14 @@
   </div>
 </div>
 
+<!-- NOVEDAD (aparece sola en cada lanzamiento público) -->
+<section class="novedad" id="novedad">
+  <a class="foto-novedad" id="fotoNovedad" href="clean-hair-ritual.html" data-umami-event="home-foto-clean-hair" aria-label="Descubre The Clean Hair Ritual"></a>
+  <div class="cinta-novedades" id="cintaNovedades" aria-label="Novedades de GAROA"><div class="cinta-novedades-pista" id="cintaNovedadesPista"></div></div>
+</section>
+
 <!-- HERO -->
 <section class="hero">
-  <div class="cinta-novedades" id="cintaNovedades" aria-label="Novedades de GAROA"><div class="cinta-novedades-pista" id="cintaNovedadesPista"></div></div>
   <h1 class="hero-title">
     <span class="hero-line hero-line--left">Tu piel no necesita</span>
     <span class="hero-line hero-line--right">más productos.</span>
@@ -1159,7 +1178,9 @@
   const heroEl = document.querySelector('.hero');
   const scrollThreshold = heroEl ? Math.max(heroEl.offsetHeight - 100, 60) : 60;
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > scrollThreshold);
+    // Con la foto clara de novedad, la barra se vuelve sólida enseguida para que se lea
+    const limite = document.querySelector('.foto-novedad.activa') ? 60 : scrollThreshold;
+    nav.classList.toggle('scrolled', window.scrollY > limite);
   });
 
   // Frase del hero: no se revela sola al cargar — solo cuando el usuario
@@ -1172,6 +1193,8 @@
     let revealed = false;
     function checkHeroScroll() {
       if (revealed || window.scrollY <= 40) return;
+      // Con la foto de novedad encima, la frase espera a que se llegue al hero
+      if (heroEl.getBoundingClientRect().top > window.innerHeight * 0.55) return;
       revealed = true;
       heroLines.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 150));
       const extrasDelay = heroLines.length * 150 + 150;
@@ -1299,6 +1322,7 @@
     box-shadow:0 10px 30px rgba(84,11,14,.16);text-decoration:none;color:#540B0E;
     opacity:0;transform:translate(-50%,18px);white-space:nowrap;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
   .pildora-test.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  body.en-novedad .pildora-test{opacity:0;pointer-events:none}
   .pildora-test:hover{box-shadow:0 14px 36px rgba(84,11,14,.24)}
   .pildora-test__icono{width:40px;height:40px;border-radius:50%;background:#E9D9D6;display:flex;align-items:center;justify-content:center;flex:none}
   .pildora-test__icono img{width:24px;height:24px;object-fit:contain}
@@ -1344,7 +1368,8 @@
       { desde: '2026-12-10T09:00:00+01:00', nombre: 'The Clean Hair <em>Ritual</em>', url: 'clean-hair-ritual.html', evento: 'home-cinta-clean-hair' },
       { desde: '2026-12-17T09:00:00+01:00', nombre: 'The Light <em>Ritual</em>', url: 'light-ritual.html', evento: 'home-cinta-light' }
     ];
-    var ahora = new Date(), previa = location.search.indexOf('anuncio') !== -1;
+    // Vista previa: ?anuncio (todo) o ?fecha=AAAA-MM-DD (como si fuera ese día)
+    var ahora = (function () { var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/); return m ? new Date(m[1] + 'T09:00:00+01:00') : new Date(); })(), previa = location.search.indexOf('anuncio') !== -1;
     var activos = productos.filter(function (p) { return previa || ahora >= new Date(p.desde); });
     if (!activos.length) return;
     var trozo = '';
@@ -1355,6 +1380,19 @@
     var mitad = new Array(vueltas + 1).join(trozo);
     document.getElementById('cintaNovedadesPista').innerHTML = mitad + mitad;
     document.getElementById('cintaNovedades').classList.add('activa');
+    // La foto solo se carga cuando toca, para no pesar antes
+    var foto = document.getElementById('fotoNovedad');
+    foto.innerHTML = '<picture><source media="(max-width: 760px)" srcset="home-chr-movil.jpg"><img src="home-chr.jpg" alt="La cinta rosa con el narciso bordado de The Clean Hair Ritual, puesta"></picture>';
+    foto.classList.add('activa');
+    var bloque = document.getElementById('novedad');
+    bloque.classList.add('activa');
+    var aviso = document.querySelector('.aviso-top');
+    aviso.parentNode.insertBefore(document.getElementById('cintaNovedades'), aviso);
+    bloque.appendChild(aviso);
+    document.body.classList.add('con-novedad');
+    // La píldora del test espera a que se pase la foto, para no taparla
+    function enNovedad() { document.body.classList.toggle('en-novedad', bloque.getBoundingClientRect().bottom > window.innerHeight * 0.8); }
+    window.addEventListener('scroll', enNovedad, { passive: true }); window.addEventListener('resize', enNovedad); window.addEventListener('load', enNovedad); enNovedad();
   })();
 </script>
 </body>

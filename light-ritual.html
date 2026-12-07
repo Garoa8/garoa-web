@@ -26,7 +26,7 @@
   .volver:hover { text-decoration: underline; }
 
   /* Portada: el producto de fondo, enmarcado en crema */
-  .portada { position: relative; height: calc(100vh - 28px); min-height: 560px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
+  .portada { position: relative; height: 76vh; min-height: 460px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
   .portada picture, .portada picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,27,0.3) 0%, rgba(42,26,27,0) 25%); }
   .portada > div { position: relative; z-index: 1; }
@@ -66,8 +66,10 @@
   @media (max-width: 760px) {
     .collage { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 56px 16px 0; }
     .collage img, .collage .centro { position: static; width: 100%; transform: none; }
+    .collage .c1, .collage .c3, .collage .c4 { width: 100%; }
+    section.collage { margin-top: 24px !important; }
     .collage .centro { grid-column: 1 / -1; order: -1; margin-bottom: 18px; }
-    .collage .c3 { aspect-ratio: 4/5; height: 100%; margin-top: 30px; }
+    .collage .c3 { aspect-ratio: 4/5; height: auto; margin-top: 30px; }
     .collage .c4 { grid-column: 1 / -1; }
   }
 
@@ -196,6 +198,8 @@
   .aroma-unico p { font-size: 1rem; line-height: 1.8; margin-bottom: 10px; }
   .aroma-unico p.grande { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: var(--dark); margin-bottom: 18px; }
   .aroma-unico p.cuando { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--garnet); margin: 20px 0 26px; }
+  .limitadas, .cierre .limitadas, .collage .centro .limitadas, .aroma .limitadas { font-family: 'Lato', sans-serif; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--garnet); margin: 24px 0 0; line-height: 1.6; }
+  .collage .centro .limitadas + .btn-sec, .limitadas + .btn-sec, .limitadas + .btn-primary { margin-top: 12px !important; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
 </head>
@@ -235,6 +239,7 @@
     <span class="nombre-vela"><em>Green Hush</em></span>
     <h1>Enciendes la vela y tu cerebro recibe la señal: <strong>se acabaron las preocupaciones, empieza tu descanso.</strong></h1>
     <p class="hero-sub">Una vela de cera de soja con perfume de autor, en un vaso de cerámica artesana con tapa de madera. Hecha a mano por mí, una a una.</p>
+    <p class="limitadas">Unidades limitadas</p>
     <a class="btn-sec" href="#precio" data-umami-event="light-ir-a-precio">Lo quiero</a>
   </div>
   <img class="c4" data-v="0.16" src="lr-collage-4.jpg" alt="La vela de GAROA con la tapa y el apagavelas">
@@ -286,6 +291,7 @@
   <p>Verde, como una hoja de higuera recién partida.</p>
   <p>Y al fondo, algo cálido y limpio, como un jersey de lana recién lavado. Cuando apagas la vela y te vas a dormir, la habitación todavía huele así.</p>
   <p class="cuando">Para las noches en que solo te apetece quedarte.</p>
+  <p class="limitadas">Unidades limitadas</p>
   <a class="btn-sec" href="#precio" data-umami-event="light-aroma-green-hush">Lo quiero</a>
 </section>
 
@@ -317,12 +323,6 @@
       <li><strong>Hecha a mano</strong>Una a una, por mí, en tandas pequeñas.</li>
     </ul>
   </div>
-
-  <ul class="bucle reveal">
-    <li>Por qué la primera vez que la enciendes decide cómo va a arder el resto de su vida (y cuánto rato tienes que dejarla).</li>
-    <li>El gesto de dos segundos, antes de cada encendido, que evita que la llama ahúme el vaso.</li>
-    <li>Dónde colocarla para que el perfume llegue a toda la habitación (y dónde no ponerla nunca).</li>
-  </ul>
 
   <div class="quien-es reveal">
     <span class="kicker">Para quién es</span>
@@ -360,6 +360,7 @@
   <span class="cifra" id="cifra"></span>
   <p class="nota" id="nota"></p>
   <p class="envio">Gastos de envío aparte.</p>
+  <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" id="btnCompra" data-umami-event="clic-comprar-light">Lo quiero</a>
   <p class="navidad" id="navidad"></p>
 </section>
@@ -394,6 +395,7 @@
 <section class="cierre reveal">
   <h2>The Light <em>Ritual</em></h2>
   <p>Hecha a mano, una a una.</p>
+  <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" href="#precio" data-umami-event="light-cierre-a-precio">Lo quiero</a>
 </section>
 
@@ -437,7 +439,6 @@
     btn.href = PAGO;
   } else {
     btn.classList.add('inactivo');
-    btn.textContent = ahora < PREVENTA ? 'Disponible el 15 de diciembre' : 'Muy pronto';
     btn.removeAttribute('href');
   }
 
