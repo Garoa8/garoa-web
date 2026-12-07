@@ -271,15 +271,35 @@
   .novedad, .foto-novedad { display: none; }
   .novedad.activa { display: block; position: relative; padding: 54px 0 0; background: var(--garnet); }
   .novedad.activa ~ .hero { padding-top: 80px; }
-  .foto-novedad.activa { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
-  .foto-novedad img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .foto-novedad.activa { display: block; position: relative; width: 100%; text-decoration: none; background: var(--cream); }
+  .novedad-fotos { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: clamp(440px, calc(100vh - 202px), 860px); }
+  .novedad-fotos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .novedad-fotos .producto { object-position: 50% 100%; }
+  .novedad-fotos .pack { width: auto; aspect-ratio: 4 / 5; max-width: 36vw; }
+  .novedad-fotos .mano { object-position: 25% 50%; }
+  .novedad-pie { display: flex; align-items: center; justify-content: center; gap: 34px; height: 108px; padding: 0 24px; }
+  .novedad-pie .nombre { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.2rem; line-height: 1.1; color: var(--dark); }
+  .novedad-pie .nombre em { font-style: italic; color: var(--garnet); }
+  .novedad-pie .boton { font-family: 'Lato', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream); background: var(--garnet); border-radius: 999px; padding: 17px 38px; white-space: nowrap; transition: opacity 0.2s; }
+  .foto-novedad:hover .boton { opacity: 0.85; }
   /* sombra suave arriba para que se lean el logo y el menú */
   .foto-novedad::after { content: ''; position: absolute; inset: 0 0 auto; height: 320px; background: linear-gradient(180deg, rgba(42,26,27,0.66) 0%, rgba(42,26,27,0.5) 50%, rgba(42,26,27,0) 100%); pointer-events: none; }
   /* Con novedad, las dos franjas cambian de sitio: la cinta en movimiento arriba (fija) y la de la asesoría al pie de la foto */
   body.con-novedad .cinta-novedades.activa { position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 54px; display: flex; align-items: center; border-top: 0; }
   body.con-novedad nav { top: 54px !important; }
-  .novedad .aviso-top { position: sticky; top: auto; bottom: 0; z-index: 2; margin: -68px 0 28px; }
-  @media (max-width: 760px) { .foto-novedad.activa { aspect-ratio: 3 / 4; } .foto-novedad::after { height: 230px; } .novedad .aviso-top { margin: -40px 0 0; } }
+  .novedad .aviso-top { position: static; margin: 0; }
+  @media (max-width: 760px) {
+    .foto-novedad.activa { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 125vw 80px 58vw; }
+    .novedad-fotos { display: contents; }
+    .novedad-fotos .producto { grid-column: 1 / -1; order: -2; }
+    .novedad-fotos .pack { width: 100%; max-width: none; object-position: 50% 60%; }
+    .novedad-fotos .mano { object-position: 20% 50%; }
+    .novedad-pie { grid-column: 1 / -1; order: -1; }
+    .novedad-pie { height: 80px; gap: 16px; padding: 0 18px; justify-content: space-between; }
+    .novedad-pie .nombre { font-size: 1.4rem; }
+    .novedad-pie .boton { font-size: 0.7rem; letter-spacing: 0.16em; padding: 15px 22px; }
+    .foto-novedad::after { height: 190px; }
+  }
   @keyframes cintaNovedades { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .cinta-novedades-pista { animation: none; } .cinta-novedades { overflow-x: auto; } }
 
@@ -1382,7 +1402,7 @@
     document.getElementById('cintaNovedades').classList.add('activa');
     // La foto solo se carga cuando toca, para no pesar antes
     var foto = document.getElementById('fotoNovedad');
-    foto.innerHTML = '<picture><source media="(max-width: 760px)" srcset="home-chr-movil.jpg"><img src="home-chr.jpg" alt="La cinta rosa con el narciso bordado de The Clean Hair Ritual, puesta"></picture>';
+    foto.innerHTML = '<span class="novedad-fotos"><img class="producto" src="home-chr-cinta.jpg" alt="La cinta y el scrunchie rosas de The Clean Hair Ritual, enteros sobre lino"><img class="pack" src="home-chr-pack.jpg" alt="The Clean Hair Ritual con su faja, junto a la postal de GAROA"><img class="mano" src="home-chr-24.jpg" alt="El brazo extendido, con los scrunchies en la muñeca"></span><span class="novedad-pie"><span class="nombre">The Clean Hair <em>Ritual</em></span><span class="boton">Descúbrelo</span></span>';
     foto.classList.add('activa');
     var bloque = document.getElementById('novedad');
     bloque.classList.add('activa');
