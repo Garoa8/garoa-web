@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tienda · Próximamente · GAROA Organic Skin Rituals</title>
-<meta name="description" content="Los primeros productos GAROA están en preparación. Apúntate a La Pausa para enterarte en cuanto estén listos.">
+<title>Tienda · GAROA Organic Skin Rituals</title>
+<meta name="description" content="Piezas de ritual GAROA: The Clean Hair Ritual y The Light Ritual, hechas a mano en pocas unidades.">
 <link rel="icon" type="image/png" href="narciso.garoa.png">
 <link rel="canonical" href="https://garoa-skinrituals.com/tienda.html">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -134,6 +134,27 @@
   .fila h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.9rem; color: var(--dark); }
   .fila p { grid-column: 2; font-size: .92rem; line-height: 1.8; color: var(--text); max-width: 52ch; }
 
+  /* ── PRODUCTOS ──────────────────────────────────── */
+  .productos { max-width: 1080px; margin: 0 auto; padding: 150px 40px 40px; text-align: center; }
+  .productos > .meta { color: var(--muted); display: block; margin-bottom: 64px; }
+  .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 64px; text-align: center; }
+  .rejilla.una { grid-template-columns: minmax(0, 420px); }
+  .producto[hidden] { display: none; }
+  .producto.pronto { order: 2; }
+  .producto.pronto a { pointer-events: none; cursor: default; }
+  .producto.pronto .marco img { filter: saturate(.85); }
+  .producto .aviso-pronto { display: none; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--garnet); margin: 14px 0 22px; }
+  .producto.pronto .aviso-pronto { display: block; }
+  .producto.pronto .precio, .producto.pronto .enlace { display: none; }
+  .producto .marco img { aspect-ratio: 4 / 5; animation: none; transition: transform 1.2s ease; }
+  .producto a:hover .marco img { transform: scale(1.04); }
+  .producto .meta { display: block; color: var(--garnet); margin: 26px 0 12px; }
+  .producto h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.9rem, 3vw, 2.5rem); color: var(--dark); white-space: nowrap; }
+  .producto h2 em { font-style: italic; }
+  .producto p { font-size: .92rem; line-height: 1.8; color: var(--text); max-width: 36ch; margin: 12px auto 0; }
+  .producto .precio { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--garnet); margin: 14px 0 22px; }
+  .producto .enlace { color: var(--garnet); }
+
   /* ── CIERRE GRANATE ─────────────────────────────── */
   .cierre { background: var(--garnet); color: var(--cream); text-align: center; padding: 150px 32px; }
   .cierre .meta { color: rgba(249,247,246,.55); }
@@ -167,6 +188,8 @@
     .izq .luz, .der-col .luz { transform: translateY(10px); }
     .portada-pie { padding: 18px 16px; }
     .manifiesto { padding: 110px 20px 100px; }
+    .productos { padding: 90px 16px 20px; }
+    .rejilla { grid-template-columns: minmax(0, 420px); gap: 72px; }
     .figuras { padding: 0 16px 110px; gap: 0 12px; }
     .fig-a { grid-column: 1 / span 12; }
     .fig-b { grid-column: 1 / span 6; margin-top: 48px; }
@@ -201,23 +224,47 @@
 
   <div class="escena">
     <div class="izq">
-      <h1 class="titulo serif luz">Muy</h1>
+      <h1 class="titulo serif luz">Piezas</h1>
     </div>
     <div class="media">
-      <video id="heroVideo" muted playsinline autoplay preload="auto" poster="tienda-gua-sha-poster.jpg" aria-label="Gua sha de cuarzo rosa iluminándose con la luz de la mañana">
-        <source src="tienda-gua-sha-luz.mp4" type="video/mp4">
-      </video>
-      <img src="tienda-gua-sha-poster.jpg" alt="Gua sha de cuarzo rosa sobre madera, con luz natural">
+      <img id="heroFoto" src="lr-collage-1.jpg" alt="La vela de The Light Ritual con su tapa de madera, junto a la bolsa de algodón de GAROA" style="display:block">
     </div>
     <div class="der-col">
-      <span class="titulo serif luz t2">pronto.</span>
+      <span class="titulo serif luz t2">de ritual.</span>
       <p class="serif luz t3">Las primeras piezas de ritual GAROA, elegidas una a una para que las disfrutes.</p>
     </div>
   </div>
 
   <div class="portada-pie meta">
-    <span>Nº 01 — The Gua Sha Ritual</span>
+    <span>La tienda de GAROA</span>
     <span>Diciembre 2026</span>
+  </div>
+</section>
+
+<section class="productos">
+  <span class="meta sube" id="cabProductos">Ya disponibles</span>
+  <div class="rejilla" id="rejilla">
+    <article class="producto sube" data-desde="2026-12-17T09:00:00+01:00" hidden>
+      <a href="light-ritual.html" data-umami-event="tienda-light">
+        <div class="marco"><img src="home-lr-foto.jpg" alt="La vela de GAROA encendida, junto a otra con su tapa de madera y dos cerillas" loading="lazy"></div>
+        <span class="meta">Nuevo</span>
+        <h2>The Light <em>Ritual</em></h2>
+        <p>Una vela de cera de soja con perfume de autor, en un vaso de cerámica artesana. Hecha a mano, una a una.</p>
+        <div class="precio">55 €</div>
+        <div class="aviso-pronto">A la venta el 17 de diciembre</div>
+        <span class="enlace">Quiero verlo</span>
+      </a>
+    </article>
+    <article class="producto sube" data-desde="2026-12-10T09:00:00+01:00" hidden>
+      <a href="clean-hair-ritual.html" data-umami-event="tienda-clean-hair">
+        <div class="marco"><img src="home-chr-pack.jpg?c=2" alt="The Clean Hair Ritual con su faja, junto a la postal de GAROA" loading="lazy"></div>
+        <span class="meta">Nuevo</span>
+        <h2>The Clean Hair <em>Ritual</em></h2>
+        <p>La cinta y el scrunchie de doble gasa de algodón, cosidos uno a uno en un taller de Bilbao.</p>
+        <div class="precio">45 €</div>
+        <span class="enlace">Quiero verlo</span>
+      </a>
+    </article>
   </div>
 </section>
 
@@ -227,17 +274,6 @@
   <p class="firma serif">— Sarai, fundadora de GAROA</p>
 </section>
 
-<section class="figuras">
-  <figure class="fig-a sube" data-px="0.04">
-    <div class="marco"><img src="tienda-foto-sobre.jpg" alt="The Gua Sha Ritual: gua sha corazón y stick de cuarzo rosa en su sobre granate" loading="lazy"></div>
-  </figure>
-  <figure class="fig-b sube" data-px="-0.06">
-    <div class="marco"><img src="tienda-foto-manos.jpg" alt="Manos sosteniendo un gua sha corazón de cuarzo rosa" loading="lazy"></div>
-  </figure>
-  <figure class="fig-c sube" data-px="0.08">
-    <div class="marco"><img src="tienda-foto-stick.jpg" alt="Stick y gua sha corazón de cuarzo rosa sobre madera, con flores secas" loading="lazy"></div>
-  </figure>
-</section>
 
 <section class="indice">
   <div class="indice-cab sube">
@@ -264,9 +300,9 @@
 </section>
 
 <section class="cierre">
-  <span class="meta">En preparación</span>
+  <span class="meta">Lo próximo</span>
   <h2 class="serif">Sé de las primeras<br><em>en saberlo.</em></h2>
-  <p>Apúntate a La Pausa y te aviso cuando abra la tienda — sin spam, solo cuando haya algo real que contar.</p>
+  <p>Apúntate a La Pausa y te aviso cuando llegue una pieza nueva — sin spam, solo cuando haya algo real que contar.</p>
   <a href="newsletter.html" class="enlace">Quiero que me avisen</a>
 </section>
 
@@ -282,9 +318,35 @@
 </footer>
 
 <script>
+  // Cada producto aparece desde su lanzamiento (hora de Madrid). Vista previa: ?fecha=AAAA-MM-DD
+  (function () {
+    var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/);
+    var ahora = m ? new Date(m[1] + 'T09:00:00+01:00') : new Date(), n = 0;
+    // Lo que ya está a la venta se muestra normal; lo que llega en menos de 15 días, como «Próximamente»
+    document.querySelectorAll('.producto').forEach(function (p) {
+      var desde = new Date(p.dataset.desde);
+      if (ahora >= desde) { p.hidden = false; n++; }
+      else if (desde - ahora < 15 * 864e5) {
+        p.hidden = false; p.classList.add('pronto'); n++;
+        p.querySelector('.meta').textContent = 'Próximamente';
+        p.querySelector('a').removeAttribute('href');
+        if (document.getElementById('cabProductos').textContent === 'Ya disponibles') document.getElementById('cabProductos').textContent = 'Ya disponible y muy pronto';
+      }
+    });
+    if (n < 2) document.getElementById('rejilla').classList.add('una');
+  })();
+  // Portada: desde el 17/12, la vela; antes, The Clean Hair Ritual (lo único a la venta)
+  (function () {
+    var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/);
+    var ahora = m ? new Date(m[1] + 'T09:00:00+01:00') : new Date();
+    if (ahora < new Date('2026-12-17T09:00:00+01:00')) {
+      var f = document.getElementById('heroFoto');
+      f.src = 'chr-portada-movil.jpg'; f.alt = 'The Clean Hair Ritual: cinta y scrunchie de doble gasa de algodón';
+    }
+  })();
   // El titular aparece en cuanto empieza a entrar la luz (≈1,2 s), o antes si la persona hace scroll.
   (function () {
-    var v = document.getElementById('heroVideo'), p = document.getElementById('portada'), done = false;
+    var v = document.getElementById('heroVideo') || document.createElement('video'), p = document.getElementById('portada'), done = false;
     function show() { if (!done) { done = true; p.classList.add('visible'); } }
     requestAnimationFrame(function () { setTimeout(function () { p.classList.add('abierta'); }, 250); });
     v.addEventListener('timeupdate', function () { if (v.currentTime > 1.2) show(); });

@@ -273,9 +273,10 @@
   .novedad.activa ~ .hero { padding-top: 80px; }
   .foto-novedad.activa { display: block; position: relative; width: 100%; text-decoration: none; background: var(--cream); }
   .novedad-fotos { display: grid; grid-template-columns: 1fr 1fr; height: clamp(480px, calc(100vh - 94px), 960px); }
-  .novedad-fotos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .novedad-fotos img, .novedad-fotos video { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .novedad-fotos .producto { object-position: 50% 100%; }
   .novedad-fotos .pack { object-position: 50% 60%; order: -1; }
+  .novedad-fotos .vela { object-position: 50% 30%; }
   .novedad-pie { position: absolute; z-index: 1; left: 50%; top: 56%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 110px 150px; white-space: nowrap; background: radial-gradient(closest-side, rgba(42,26,27,0.72) 0%, rgba(42,26,27,0.55) 50%, rgba(42,26,27,0) 100%); }
   .novedad-pie .nombre { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.3rem, 3.7vw, 3.5rem); line-height: 1.05; color: var(--cream); text-shadow: 0 1px 18px rgba(42,26,27,0.5); }
   .novedad-pie .nombre em { font-style: italic; color: var(--cream); }
@@ -290,6 +291,7 @@
   @media (max-width: 760px) {
     .novedad-fotos { grid-template-columns: 1fr; grid-template-rows: 116vw 112vw; height: auto; }
     .novedad-fotos .pack { object-position: 50% 0; order: 0; }
+    .novedad-fotos .vela { object-position: 50% 0; }
     .novedad-pie { top: 116vw; left: 0; right: 0; transform: none; gap: 14px; padding: 20px 18px 60px; background: linear-gradient(180deg, rgba(42,26,27,0.74) 0%, rgba(42,26,27,0.55) 55%, rgba(42,26,27,0) 100%); }
     .novedad-pie .nombre { font-size: 2.1rem; }
     .novedad-pie .boton { font-size: 0.76rem; padding: 15px 36px; }
@@ -1380,24 +1382,36 @@
   // Cinta de novedades: cada producto aparece desde su lanzamiento público (hora de Madrid).
   (function () {
     var productos = [
-      { desde: '2026-12-10T09:00:00+01:00', nombre: 'The Clean Hair <em>Ritual</em>', url: 'clean-hair-ritual.html', evento: 'home-cinta-clean-hair' },
-      { desde: '2026-12-17T09:00:00+01:00', nombre: 'The Light <em>Ritual</em>', url: 'light-ritual.html', evento: 'home-cinta-light' }
+      { desde: '2026-12-10T09:00:00+01:00', nombre: 'The Clean Hair <em>Ritual</em>', url: 'clean-hair-ritual.html', evento: 'home-cinta-clean-hair', eventoFoto: 'home-foto-clean-hair',
+        fotos: '<img class="producto" src="home-chr-cinta.jpg" alt="La cinta y el scrunchie rosas de The Clean Hair Ritual, enteros sobre lino"><img class="pack" src="home-chr-pack.jpg?c=2" alt="The Clean Hair Ritual con su faja, junto a la postal de GAROA">' },
+      { desde: '2026-12-17T09:00:00+01:00', nombre: 'The Light <em>Ritual</em>', url: 'light-ritual.html', evento: 'home-cinta-light', eventoFoto: 'home-foto-light',
+        fotos: '<video muted loop playsinline preload="none" poster="home-lr-poster.jpg" src="home-lr.mp4" aria-hidden="true" tabindex="-1"></video><img class="vela" src="home-lr-foto.jpg" alt="La vela de GAROA encendida, junto a otra con su tapa de madera y dos cerillas">' }
     ];
     // Vista previa: ?anuncio (todo) o ?fecha=AAAA-MM-DD (como si fuera ese día)
     var ahora = (function () { var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/); return m ? new Date(m[1] + 'T09:00:00+01:00') : new Date(); })(), previa = location.search.indexOf('anuncio') !== -1;
     var activos = productos.filter(function (p) { return previa || ahora >= new Date(p.desde); });
     if (!activos.length) return;
-    var trozo = '';
-    activos.forEach(function (p) {
-      trozo += '<a href="' + p.url + '" data-umami-event="' + p.evento + '"><span class="nuevo">Nuevo</span><span class="nombre">' + p.nombre + '</span><span class="ver">Descúbrelo</span></a><img src="narciso-icon-lino.png" alt="">';
-    });
-    var vueltas = Math.max(2, Math.ceil(6 / activos.length));
+    // Con un producto, la cinta lo nombra; con varios, un solo mensaje que lleva a la tienda
+    var trozo = activos.length > 1
+      ? '<a href="tienda.html" data-umami-event="home-cinta-tienda"><span class="nombre">Nuevos productos para tu ritual</span><span class="ver">Descúbrelos</span></a><img src="narciso-icon-lino.png" alt="">'
+      : '<a href="' + activos[0].url + '" data-umami-event="' + activos[0].evento + '"><span class="nuevo">Nuevo</span><span class="nombre">' + activos[0].nombre + '</span><span class="ver">Descúbrelo</span></a><img src="narciso-icon-lino.png" alt="">';
+    var vueltas = 6;
     var mitad = new Array(vueltas + 1).join(trozo);
     document.getElementById('cintaNovedadesPista').innerHTML = mitad + mitad;
     document.getElementById('cintaNovedades').classList.add('activa');
     // La foto solo se carga cuando toca, para no pesar antes
     var foto = document.getElementById('fotoNovedad');
-    foto.innerHTML = '<span class="novedad-fotos"><img class="producto" src="home-chr-cinta.jpg" alt="La cinta y el scrunchie rosas de The Clean Hair Ritual, enteros sobre lino"><img class="pack" src="home-chr-pack.jpg?c=2" alt="The Clean Hair Ritual con su faja, junto a la postal de GAROA"></span><span class="novedad-pie"><span class="nombre">The Clean Hair <em>Ritual</em></span><span class="boton">Descúbrelo</span></span>';
+    // Se ve el último producto lanzado: Clean Hair desde el 10/12 y Light desde el 17/12
+    var ultimo = activos[activos.length - 1];
+    foto.href = ultimo.url;
+    foto.setAttribute('data-umami-event', ultimo.eventoFoto);
+    foto.setAttribute('aria-label', 'Descubre ' + ultimo.nombre.replace(/<[^>]+>/g, ''));
+    foto.innerHTML = '<span class="novedad-fotos">' + ultimo.fotos + '</span><span class="novedad-pie"><span class="nombre">' + ultimo.nombre + '</span><span class="boton">Descúbrelo</span></span>';
+    var video = foto.querySelector('video');
+    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.muted = true;
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) video.play().catch(function () {}); else video.pause(); }, { threshold: 0.1 }).observe(video);
+    }
     foto.classList.add('activa');
     var bloque = document.getElementById('novedad');
     bloque.classList.add('activa');

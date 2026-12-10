@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Teleprompter</title>
+<style>
+  :root { --tam:48px; --ancho:60vw; --granate:#540B0E; --crema:#F9F7F6; --rosa:#E9D9D6; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:#000; color:var(--crema); font-family:-apple-system,"Helvetica Neue",sans-serif; }
+
+  /* ---------- Preparación ---------- */
+  #prep { max-width:640px; margin:0 auto; padding:24px 18px 60px; font-size:16px; }
+  #prep h1 { font-size:22px; font-weight:600; margin:0 0 4px; color:var(--rosa); }
+  #prep .sub { color:#999; font-size:13px; margin:0 0 20px; }
+  #prep label { display:block; margin:16px 0 6px; color:#bbb; font-size:14px; }
+  #prep select, #prep input[type=text], #prep textarea { width:100%; font:inherit; background:#1a1a1a; color:var(--crema); border:1px solid #333; border-radius:8px; padding:10px; }
+  #prep textarea { height:220px; resize:vertical; line-height:1.4; }
+  .fila { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .fila input[type=range] { flex:1; }
+  .fila .val { width:56px; text-align:right; color:#999; font-size:14px; }
+  .chk { display:flex; gap:8px; align-items:center; margin:10px 0; color:#ddd; }
+  .chk input { width:22px; height:22px; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 16px; background:#2a2a2a; color:var(--crema); }
+  button.principal { background:var(--granate); color:var(--crema); width:100%; padding:16px; font-size:18px; font-weight:600; margin-top:24px; }
+  .ayuda { color:#888; font-size:13px; line-height:1.5; margin-top:22px; }
+  .ayuda b { color:#ccc; }
+
+  /* ---------- Lectura ---------- */
+  #lectura { position:fixed; inset:0; display:none; overflow:hidden; background:#000; }
+  #escenario { position:absolute; inset:0; }
+  #texto { position:absolute; left:50%; top:0; width:var(--ancho); margin-left:calc(var(--ancho) / -2);
+           font-size:var(--tam); line-height:1.35; font-weight:600; transition:transform .35s ease-out; will-change:transform; }
+  #texto p { margin:0 0 .7em; }
+  #texto .nota { font-size:.38em; color:#666; letter-spacing:.25em; margin:0 0 1em; font-weight:400; }
+  #texto span.w { transition:color .2s; }
+  #texto span.dicha { color:#4a4a4a; }
+  #guia { position:absolute; left:0; right:0; height:0; border-top:2px solid var(--granate); opacity:.8; pointer-events:none; }
+  #controles { position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right)); display:flex; gap:10px; z-index:5; }
+  #controles button { width:44px; height:44px; padding:0; border-radius:50%; background:#1a1a1acc; font-size:20px; }
+  #punto { width:12px; height:12px; border-radius:50%; background:#555; align-self:center; }
+  #punto.on { background:#3c3; box-shadow:0 0 8px #3c3; }
+  #punto.error { background:#c33; }
+  #aviso { position:absolute; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%); font-size:14px; color:#c99; z-index:5; text-align:center; }
+</style>
+<!-- Analítica sin cookies (Umami) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
+</head>
+<body>
+
+<div id="prep">
+  <h1>Teleprompter GAROA</h1>
+  <p class="sub">Para el LENSGO. Los guiones se guardan solo en este móvil.</p>
+
+  <label for="lista">Guion</label>
+  <select id="lista"></select>
+
+  <label for="titulo">Título</label>
+  <input type="text" id="titulo" placeholder="Ej.: 16-navidad">
+
+  <label for="guionTxt">Texto (pega aquí el guion; deja una línea en blanco entre párrafos; «[pausa]» en una línea sola = pausa)</label>
+  <textarea id="guionTxt"></textarea>
+  <div class="fila" style="margin-top:8px">
+    <button id="guardar">Guardar</button>
+    <button id="borrar">Borrar este guion</button>
+  </div>
+
+  <label>Tamaño de letra</label>
+  <div class="fila"><input type="range" id="tam" min="28" max="90" step="2"><span class="val" id="tamV"></span></div>
+
+  <label>Ancho de la columna</label>
+  <div class="fila"><input type="range" id="ancho" min="30" max="95" step="5"><span class="val" id="anchoV"></span></div>
+
+  <label>Altura de la línea de lectura</label>
+  <div class="fila"><input type="range" id="altura" min="15" max="60" step="5"><span class="val" id="alturaV"></span></div>
+
+  <div class="chk"><input type="checkbox" id="espejo"><label for="espejo" style="margin:0">Espejo (para el cristal)</label></div>
+  <div class="chk"><input type="checkbox" id="volteo"><label for="volteo" style="margin:0">Dar la vuelta arriba/abajo (solo si se ve al revés)</label></div>
+  <div class="chk"><input type="checkbox" id="voz"><label for="voz" style="margin:0">Seguir mi voz</label></div>
+
+  <button class="principal" id="empezar">Empezar</button>
+
+  <div class="ayuda">
+    <b>Voz:</b> el texto avanza cuando dices las palabras. Si repites una frase, vuelve atrás sola.<br>
+    <b>Mando o toque:</b> → / ↓ / espacio = frase siguiente · ← / ↑ = frase anterior. Tocar una palabra = saltar ahí.<br>
+    <b>Salir:</b> botón ⚙︎ arriba a la derecha.
+  </div>
+</div>
+
+<div id="lectura">
+  <div id="escenario">
+    <div id="guia"></div>
+    <div id="texto"></div>
+  </div>
+  <div id="controles"><span id="punto"></span><button id="bVoz" title="Voz">🎙</button><button id="bSalir" title="Ajustes">⚙︎</button></div>
+  <div id="aviso"></div>
+</div>
+
+<script>
+const PRUEBA = {
+  titulo: 'Prueba de encuadre (30 s)',
+  texto: `Hola, esto es una prueba del teleprompter.
+
+Estoy mirando directamente a la cámara mientras leo este texto.
+
+[pausa]
+
+Quiero comprobar tres cosas: que no se ven los bordes del cristal, que la letra se lee bien desde aquí y que mis ojos no se mueven de un lado a otro.
+
+[repite la frase siguiente dos veces]
+
+Si el texto me sigue cuando hablo, al repetir esta frase tiene que volver atrás.
+
+[pausa]
+
+Y ahora termino la prueba con calma, respirando, como si fuera un reel de verdad.`
+};
+
+const $ = id => document.getElementById(id);
+const LS_G = 'tp-guiones', LS_P = 'tp-prefs';
+let guiones = JSON.parse(localStorage.getItem(LS_G) || '[]');
+let prefs = Object.assign({ tam:48, ancho:60, altura:30, espejo:true, volteo:false, voz:true, ultimo:-1 }, JSON.parse(localStorage.getItem(LS_P) || '{}'));
+
+/* ---------- Preparación ---------- */
+function pintarLista(sel) {
+  $('lista').innerHTML = '<option value="-1">' + PRUEBA.titulo + '</option>' +
+    guiones.map((g, i) => `<option value="${i}">${g.titulo.replace(/</g,'&lt;')}</option>`).join('') +
+    '<option value="nuevo">+ Guion nuevo</option>';
+  $('lista').value = String(sel);
+  cargar();
+}
+function cargar() {
+  const v = $('lista').value;
+  if (v === 'nuevo') { $('titulo').value = ''; $('guionTxt').value = ''; $('guionTxt').focus(); return; }
+  const g = v === '-1' ? PRUEBA : guiones[+v];
+  $('titulo').value = g.titulo; $('guionTxt').value = g.texto;
+  prefs.ultimo = +v; guardarPrefs();
+}
+$('lista').onchange = cargar;
+$('guardar').onclick = () => {
+  const titulo = $('titulo').value.trim() || 'Sin título', texto = $('guionTxt').value;
+  const v = $('lista').value;
+  let i = guiones.findIndex(g => g.titulo === titulo);
+  if (v !== 'nuevo' && v !== '-1' && guiones[+v].titulo === titulo) i = +v;
+  if (i >= 0) guiones[i] = { titulo, texto }; else { guiones.unshift({ titulo, texto }); i = 0; }
+  localStorage.setItem(LS_G, JSON.stringify(guiones));
+  pintarLista(i);
+};
+$('borrar').onclick = () => {
+  const v = $('lista').value;
+  if (v === '-1' || v === 'nuevo') return;
+  guiones.splice(+v, 1); localStorage.setItem(LS_G, JSON.stringify(guiones)); pintarLista(-1);
+};
+
+function guardarPrefs() { localStorage.setItem(LS_P, JSON.stringify(prefs)); }
+function enlazarRango(id, sufijo) {
+  const r = $(id), out = $(id + 'V');
+  r.value = prefs[id]; out.textContent = prefs[id] + sufijo;
+  r.oninput = () => { prefs[id] = +r.value; out.textContent = r.value + sufijo; guardarPrefs(); aplicarEstilo(); };
+}
+enlazarRango('tam', ' px'); enlazarRango('ancho', ' %'); enlazarRango('altura', ' %');
+['espejo','volteo','voz'].forEach(id => { $(id).checked = prefs[id]; $(id).onchange = () => { prefs[id] = $(id).checked; guardarPrefs(); aplicarEstilo(); }; });
+
+function aplicarEstilo() {
+  const d = document.documentElement.style;
+  d.setProperty('--tam', prefs.tam + 'px');
+  d.setProperty('--ancho', prefs.ancho + 'vw');
+  $('escenario').style.transform = `scale(${prefs.espejo ? -1 : 1}, ${prefs.volteo ? -1 : 1})`;
+  $('guia').style.top = prefs.altura + '%';
+  if (enLectura) colocar(false);
+}
+
+/* ---------- Texto ---------- */
+const norm = w => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
+const igual = (a, b) => a === b || (a.length >= 4 && b.length >= 4 && a.slice(0, 4) === b.slice(0, 4) && Math.abs(a.length - b.length) <= 3);
+
+let palabras = [], spans = [], inicios = [], pos = 0, enLectura = false;
+
+function montarTexto(texto) {
+  const cont = $('texto'); cont.innerHTML = '';
+  palabras = []; spans = []; inicios = [0]; pos = 0;
+  const parrafos = texto.replace(/\r/g, '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  for (const par of parrafos) {
+    for (const linea of par.split('\n')) {
+      const l = linea.trim();
+      if (/^\[.*\]$/.test(l) || /^[·\s]*pausa[·\s]*$/i.test(l)) {
+        const n = document.createElement('div'); n.className = 'nota'; n.textContent = '· ' + l.replace(/[\[\]·]/g, '').trim() + ' ·';
+        cont.appendChild(n); continue;
+      }
+      if (!l) continue;
+      const p = document.createElement('p');
+      for (const tok of l.split(/\s+/)) {
+        const n = norm(tok);
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = tok;
+        if (n) {
+          const i = palabras.length;
+          palabras.push(n); spans.push(s);
+          s.onclick = e => { e.stopPropagation(); irA(i); };
+          if (/[.!?…:]["»”)]*$/.test(tok)) inicios.push(i + 1);
+        }
+        p.appendChild(s); p.appendChild(document.createTextNode(' '));
+      }
+      cont.appendChild(p);
+      if (palabras.length) inicios.push(palabras.length);
+    }
+  }
+  inicios = [...new Set(inicios)].filter(i => i < palabras.length).sort((a, b) => a - b);
+}
+
+function colocar(animar = true) {
+  const t = $('texto');
+  if (!animar) t.style.transition = 'none';
+  const ref = spans[Math.min(pos, spans.length - 1)];
+  const lineaY = window.innerHeight * prefs.altura / 100;
+  const y = ref ? ref.offsetTop : 0;
+  t.style.transform = `translateY(${lineaY - y + 8}px)`;
+  spans.forEach((s, i) => s.classList.toggle('dicha', i < pos));
+  if (!animar) { t.offsetHeight; t.style.transition = ''; }
+}
+function irA(i) { pos = Math.max(0, Math.min(palabras.length, i)); colocar(); }
+function fraseSiguiente() { const n = inicios.find(i => i > pos); irA(n === undefined ? palabras.length : n); }
+function fraseAnterior() {
+  const actual = [...inicios].reverse().find(i => i <= pos - 1) ?? 0;
+  const prev = [...inicios].reverse().find(i => i < actual);
+  irA(pos - actual > 2 ? actual : (prev ?? 0));
+}
+
+/* ---------- Voz ---------- */
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, escuchando = false;
+
+function seguir(transcripcion) {
+  const R = transcripcion.split(/\s+/).map(norm).filter(Boolean).slice(-6);
+  if (!R.length) return;
+  const ult = R[R.length - 1];
+  let mejor = null;
+  for (let j = Math.max(0, pos - 30); j < Math.min(palabras.length, pos + 25); j++) {
+    if (!igual(ult, palabras[j])) continue;
+    let score = 1, k = j - 1;
+    for (let i = R.length - 2; i >= 0 && k >= 0; i--) {
+      for (let kk = k; kk >= Math.max(0, k - 2); kk--) {
+        if (igual(R[i], palabras[kk])) { score++; k = kk - 1; break; }
+      }
+    }
+    const cerca = j >= pos - 1 && j <= pos + 6;
+    if (score < (cerca ? 2 : 3)) continue;
+    const dist = j >= pos ? j - pos : (pos - j) * 3;
+    if (!mejor || score > mejor.score || (score === mejor.score && dist < mejor.dist)) mejor = { j, score, dist };
+  }
+  if (mejor && mejor.j + 1 !== pos) irA(mejor.j + 1);
+}
+
+function arrancarVoz() {
+  if (!Rec) { aviso('Este navegador no reconoce la voz: usa el mando'); return; }
+  rec = new Rec();
+  rec.lang = 'es-ES'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let t = '';
+    for (let i = 0; i < e.results.length; i++) t += ' ' + e.results[i][0].transcript;
+    seguir(t);
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { escuchando = false; punto('error'); aviso('Micrófono bloqueado: actívalo en Ajustes › Safari, o usa el mando'); }
+  };
+  rec.onend = () => { if (escuchando) setTimeout(() => { try { rec.start(); } catch (_) {} }, 150); else punto(''); };
+  escuchando = true;
+  try { rec.start(); punto('on'); } catch (_) {}
+}
+function pararVoz() { escuchando = false; if (rec) try { rec.stop(); } catch (_) {} punto(''); }
+function punto(c) { $('punto').className = c; }
+let tAviso;
+function aviso(m) { $('aviso').textContent = m; clearTimeout(tAviso); tAviso = setTimeout(() => $('aviso').textContent = '', 6000); }
+
+/* ---------- Pantalla encendida ---------- */
+let wake = null;
+async function pantallaEncendida() { try { wake = await navigator.wakeLock.request('screen'); } catch (_) {} }
+document.addEventListener('visibilitychange', () => { if (enLectura && document.visibilityState === 'visible') pantallaEncendida(); });
+
+/* ---------- Empezar / salir ---------- */
+$('empezar').onclick = () => {
+  montarTexto($('guionTxt').value || PRUEBA.texto);
+  $('prep').style.display = 'none'; $('lectura').style.display = 'block';
+  enLectura = true; aplicarEstilo(); colocar(false);
+  pantallaEncendida();
+  if (prefs.voz) arrancarVoz();
+};
+$('bSalir').onclick = e => {
+  e.stopPropagation(); pararVoz(); enLectura = false;
+  if (wake) { wake.release(); wake = null; }
+  $('lectura').style.display = 'none'; $('prep').style.display = 'block';
+};
+$('bVoz').onclick = e => { e.stopPropagation(); escuchando ? pararVoz() : arrancarVoz(); };
+
+document.addEventListener('keydown', e => {
+  if (!enLectura) return;
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); fraseSiguiente(); }
+  else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); fraseAnterior(); }
+});
+window.addEventListener('resize', () => enLectura && colocar(false));
+
+pintarLista(prefs.ultimo >= 0 && prefs.ultimo < guiones.length ? prefs.ultimo : -1);
+aplicarEstilo();
+</script>
+</body>
+</html>

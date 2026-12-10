@@ -28,10 +28,12 @@
   /* Portada: el producto de fondo, enmarcado en crema */
   .portada { position: relative; height: 76vh; min-height: 460px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
   .portada picture, .portada picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,27,0.3) 0%, rgba(42,26,27,0) 25%); }
+  .portada video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
+  .portada video.en-marcha { opacity: 1; }
+  .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(249,247,246,0.45) 0%, rgba(249,247,246,0) 24%); }
   .portada > div { position: relative; z-index: 1; }
   .portada-arriba { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; }
-  .portada .volver { color: var(--cream); margin: 0; }
+  .portada .volver { color: var(--garnet); font-weight: 700; margin: 0; }
   .portada-arriba img { height: 64px; width: auto; }
   .portada-abajo { text-align: center; padding: 0 24px 54px; max-width: 720px; margin: 0 auto; }
   .page-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px; display: block; }
@@ -155,6 +157,22 @@
   .faq a { color: var(--garnet); }
 
   .cierre { text-align: center; padding: 64px 24px 72px; }
+  .otra { max-width: 860px; margin: 0 auto 80px; padding: 0 24px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+  .otra img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; display: block; }
+  .otra .etq { font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .otra h2 { margin: 0 0 8px; }
+  .otra h2 em { font-style: italic; }
+  .otra p { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; }
+  @media (max-width: 600px) { .otra { grid-template-columns: 1fr; text-align: center; gap: 18px; } .otra img { max-width: 260px; margin: 0 auto; } }
+
+  /* Móvil: sin foto de portada, para que el nombre, la descripción y el botón se vean sin bajar (corrección de Ana, 9/12/2026) */
+  @media (max-width: 760px) {
+    .portada { height: auto; min-height: 0; margin: 0; border-radius: 0; overflow: visible; }
+    .portada picture, .portada video, .portada::after { display: none; }
+    .collage { padding-top: 4px; }
+    section.collage { margin-top: 0 !important; }
+  }
+
   .cierre h2 { margin-bottom: 8px; }
   .cierre p { color: var(--muted); font-size: 0.95rem; }
 
@@ -207,12 +225,13 @@
 
 <section class="portada">
   <picture>
-    <source media="(max-width: 700px)" srcset="lr-portada-movil.jpg">
-    <img src="lr-portada.jpg" alt="Encendiendo con una cerilla la vela de GAROA, junto a su tapa de madera con el narciso grabado">
+    <source media="(max-width: 700px)" srcset="lr-video-movil-poster.jpg">
+    <img src="lr-video-poster.jpg" alt="Encendiendo la vela de GAROA con una cerilla">
   </picture>
+  <video id="videoPortada" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="portada-arriba">
     <a class="volver" href="/">← Volver a GAROA</a>
-    <a href="/"><img src="narciso.garoa.cream.png" alt="GAROA Organic Skin Rituals"></a>
+    <a href="/"><img src="narciso.garoa.png" alt="GAROA Organic Skin Rituals"></a>
   </div>
 </section>
 
@@ -232,8 +251,8 @@
 </div></div>
 
 <section class="collage reveal" style="margin-top: 90px;">
-  <img class="c1" data-v="0.10" src="lr-collage-1.jpg" alt="La vela de GAROA con su tapa de madera y la bolsa de algodón">
-  <img class="c3" data-v="-0.08" src="lr-collage-3.jpg" alt="El vaso de cerámica artesana con GAROA estampado en el barro">
+  <img class="c1" data-v="0.10" src="lr-enc-collage.jpg" alt="La vela de GAROA encendida, con su tapa de madera y dos cerillas">
+  <img class="c3" data-v="-0.08" src="lr-collage-1.jpg" alt="La vela de GAROA con su tapa de madera y la bolsa de algodón">
   <div class="centro">
     <span class="serie">The Light <em>Ritual</em></span>
     <span class="nombre-vela"><em>Green Hush</em></span>
@@ -297,16 +316,20 @@
 
 <section class="galeria" aria-label="Fotos de The Light Ritual">
   <div class="carrusel">
-    <img src="lr-car-1.jpg" alt="La vela de GAROA junto a su bolsa de algodón" loading="lazy" decoding="async">
-    <img src="lr-car-2.jpg" alt="La tapa de madera de haya con el narciso grabado" loading="lazy" decoding="async">
+    <img src="lr-enc-1.jpg" alt="La vela encendida junto a su tapa con el narciso grabado" loading="lazy" decoding="async">
     <img src="lr-car-3.jpg" alt="La vela, la tapa y la bolsa vistas desde arriba" loading="lazy" decoding="async">
+    <img src="lr-enc-2.jpg" alt="La llama de la vela, de cerca" loading="lazy" decoding="async">
+    <img src="lr-enc-3.jpg" alt="La vela encendida, con la tapa y dos cerillas" loading="lazy" decoding="async">
     <img src="lr-car-4.jpg" alt="Dos velas de GAROA con cerillas" loading="lazy" decoding="async">
-    <img src="lr-car-5.jpg" alt="La vela con su tapa y la bolsa de algodón" loading="lazy" decoding="async">
-    <img src="lr-car-1.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="lr-car-2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="lr-enc-4.jpg" alt="La llama y la cera vistas desde arriba" loading="lazy" decoding="async">
+    <img src="lr-enc-5.jpg" alt="Dos velas de GAROA, una encendida y otra con su tapa" loading="lazy" decoding="async">
+    <img src="lr-enc-1.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img src="lr-car-3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="lr-enc-2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="lr-enc-3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img src="lr-car-4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img src="lr-car-5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="lr-enc-4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img src="lr-enc-5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -398,6 +421,15 @@
   <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" href="#precio" data-umami-event="light-cierre-a-precio">Lo quiero</a>
 </section>
+<section class="otra reveal" aria-label="Otra pieza de ritual">
+  <img src="home-chr-pack.jpg" alt="The Clean Hair Ritual: la cinta y el scrunchie rosas con su faja" loading="lazy">
+  <div>
+    <p class="etq">Otra pieza de ritual</p>
+    <h2>The Clean Hair <em>Ritual</em></h2>
+    <p>La cinta y el scrunchie de doble gasa de algodón, cosidos uno a uno en un taller de Bilbao.</p>
+    <a class="btn-sec" href="clean-hair-ritual.html" data-umami-event="light-ver-clean-hair">Quiero verlo</a>
+  </div>
+</section>
 
 <footer>
   <a href="/">GAROA · Organic Skin Rituals</a><br>
@@ -409,7 +441,7 @@
 <script>
   // Precio (con IVA) y enlaces de pago de Stripe: se pegan aquí cuando estén.
   const PRECIO = '55€';
-  const PAGO = '';
+  const PAGO = 'https://buy.stripe.com/8x27sM3lr8hFbTpa42bII0a';
   // Fechas (hora de Madrid)
   const PREVENTA = new Date('2026-12-15T09:00:00+01:00');
   const LANZAMIENTO = new Date('2026-12-17T09:00:00+01:00');
@@ -444,6 +476,14 @@
 
   if (ahora < NAVIDAD) navidad.textContent = 'Pedidos hasta el lunes 21 de diciembre a las 14:00 para recibirla antes de Navidad.';
 
+
+  // Portada: solo se descarga el vídeo que toca (móvil u ordenador); si no puede reproducirse, queda la foto
+  const videoPortada = document.getElementById('videoPortada');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(max-width: 760px)').matches) {
+    videoPortada.src = 'lr-video.mp4';
+    videoPortada.addEventListener('playing', () => videoPortada.classList.add('en-marcha'), { once: true });
+    new IntersectionObserver(e => { if (e[0].isIntersecting) videoPortada.play().catch(() => {}); else videoPortada.pause(); }, { threshold: 0.1 }).observe(videoPortada);
+  }
 
   const observador = new IntersectionObserver(entradas => {
     entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });

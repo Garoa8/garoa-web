@@ -148,6 +148,15 @@
   .faq a { color: var(--garnet); }
 
   .cierre { text-align: center; padding: 64px 24px 72px; }
+  .otra { max-width: 860px; margin: 0 auto 80px; padding: 0 24px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+  .otra[hidden] { display: none; }
+  .otra img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; display: block; }
+  .otra .etq { font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .otra h2 { margin: 0 0 8px; }
+  .otra h2 em { font-style: italic; }
+  .otra p { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; }
+  @media (max-width: 600px) { .otra { grid-template-columns: 1fr; text-align: center; gap: 18px; } .otra img { max-width: 260px; margin: 0 auto; } }
+
   .cierre h2 { margin-bottom: 8px; }
   .cierre p { color: var(--muted); font-size: 0.95rem; }
 
@@ -347,6 +356,15 @@
   <p class="limitadas">Unidades limitadas</p>
   <a class="btn-primary" id="btnCompra2" href="#precio" data-umami-event="clean-hair-cierre-a-precio">Lo quiero</a>
 </section>
+<section class="otra reveal" id="otraLight" hidden aria-label="Otra pieza de ritual">
+  <img src="home-lr-foto.jpg" alt="The Light Ritual: la vela de GAROA encendida, junto a otra con su tapa de madera" loading="lazy">
+  <div>
+    <p class="etq">Otra pieza de ritual</p>
+    <h2>The Light <em>Ritual</em></h2>
+    <p>Una vela de cera de soja con perfume de autor, en un vaso de cerámica artesana. Hecha a mano, una a una.</p>
+    <a class="btn-sec" href="light-ritual.html" data-umami-event="clean-hair-ver-light">Quiero verlo</a>
+  </div>
+</section>
 
 <footer>
   <a href="/">GAROA · Organic Skin Rituals</a><br>
@@ -416,6 +434,11 @@
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     new IntersectionObserver(e => { if (e[0].isIntersecting) videoBanda.play().catch(() => {}); else videoBanda.pause(); }, { threshold: 0.1 }).observe(videoBanda);
   }
+</script>
+<script>
+  // Bloque «Otra pieza de ritual» → The Light Ritual: visible desde su lanzamiento público (17/12/2026 9:00). Vista previa: ?fecha=AAAA-MM-DD
+  (function () { var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/), ahora = m ? new Date(m[1] + 'T09:00:00+01:00') : new Date();
+    if (ahora >= new Date('2026-12-17T09:00:00+01:00')) document.getElementById('otraLight').hidden = false; })();
 </script>
 </body>
 </html>
