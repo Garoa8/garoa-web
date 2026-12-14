@@ -342,7 +342,7 @@
   </details>
   <details>
     <summary>¿Me llega antes de Navidad?</summary>
-    <p>Si haces el pedido antes del lunes 21 de diciembre a las 14:00, sí.</p>
+    <p>Si haces el pedido antes del lunes 21 de diciembre a las 12:00, sí.</p>
   </details>
   <details>
     <summary>¿Y si cuando me llega no me convence?</summary>
@@ -379,7 +379,7 @@
   // Fechas (hora de Madrid)
   const PREVENTA = new Date('2026-12-08T09:00:00+01:00');
   const LANZAMIENTO = new Date('2026-12-10T09:00:00+01:00');
-  const NAVIDAD = new Date('2026-12-21T14:00:00+01:00');
+  const NAVIDAD = new Date('2026-12-21T12:00:00+01:00');
 
   const ahora = new Date();
   const etiqueta = document.getElementById('etiqueta');
@@ -405,7 +405,7 @@
     btn.removeAttribute('href');
   }
 
-  if (ahora < NAVIDAD) navidad.textContent = 'Pedidos hasta el lunes 21 de diciembre a las 14:00 para recibirlo antes de Navidad.';
+  if (ahora < NAVIDAD) navidad.textContent = 'Pedidos hasta el lunes 21 de diciembre a las 12:00 para recibirlo antes de Navidad.';
 
 
   const observador = new IntersectionObserver(entradas => {
@@ -440,5 +440,6 @@
   (function () { var m = location.search.match(/fecha=(\d{4}-\d{2}-\d{2})/), ahora = m ? new Date(m[1] + 'T09:00:00+01:00') : new Date();
     if (ahora >= new Date('2026-12-17T09:00:00+01:00')) document.getElementById('otraLight').hidden = false; })();
 </script>
+<script src="carrito.js" data-producto="chr"></script>
 </body>
 </html>
