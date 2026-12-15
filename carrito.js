@@ -6,7 +6,7 @@
    y los botones «Lo quiero» vuelven solos a los enlaces de pago de siempre.            */
 (function () {
   var CARRITO_ACTIVO = true;
-  var DESDE = new Date('2026-12-17T09:00:00+01:00');      // se enciende el jueves 17 a las 9:00
+  var DESDE = new Date('2026-12-15T09:00:00+01:00');      // se enciende el martes 15 a las 9:00 (preventa de la vela)
   var FUNCION = 'https://garoa-carrito.hola-305.workers.dev'; // dirección de la función de Cloudflare
   var PRODUCTOS = {
     chr:   { nombre: 'The Clean Hair', precio: 45, max: 1, foto: 'home-chr-pack.jpg?c=2', pagina: 'clean-hair-ritual.html',
