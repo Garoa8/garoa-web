@@ -6,19 +6,32 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pedidos</title>
 <meta name="apple-mobile-web-app-title" content="Pedidos">
-<link rel="apple-touch-icon" href="pd-icono.png">
-<link rel="icon" href="pd-icono.png">
+<link rel="apple-touch-icon" sizes="180x180" href="pd-icono-180.png">
+<link rel="icon" href="pd-icono-180.png">
 <style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#540B0E; color:#F9F7F6; font-family:Georgia,serif; text-align:center; }
-  a { color:#E9D9D6; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#540B0E; color:#F9F7F6; font-family:Georgia,serif; text-align:center; padding:24px; box-sizing:border-box; }
+  img { width:110px; height:110px; border-radius:24px; display:block; margin:0 auto 22px; }
+  h1 { font-weight:normal; font-size:26px; margin:0 0 14px; }
+  p { line-height:1.6; margin:0 0 18px; color:#E9D9D6; }
+  a.boton { display:inline-block; background:#F9F7F6; color:#540B0E; text-decoration:none; padding:12px 26px; border-radius:999px; font-size:16px; }
+  #saltando { display:none; }
 </style>
+<script>
+  // Página puente (15/12/2026, v2). El acceso de la pantalla de inicio se guarda con «#ir»:
+  // si la página se abre con #ir → salta a la app. Si se escribe la dirección a mano → se queda
+  // quieta para poder pulsar Compartir → Añadir a pantalla de inicio (y que coja el icono).
+  // No contiene datos; la app exige la sesión de hola@garoa-skinrituals.com.
+  var APP = 'https://script.google.com/a/macros/garoa-skinrituals.com/s/AKfycbxWaHmSSqO8OcG1e2FFUK_VEnRq2BEhcYHJfYqPxczyjzdejshhfMyvdCxzz3CUWf1h/exec';
+  if (location.hash === '#ir') { location.replace(APP); }
+  else { history.replaceState(null, '', location.pathname + '#ir'); }
+</script>
 </head>
 <body>
-<p>Abriendo los pedidos…<br><br><a id="ir" href="https://script.google.com/a/macros/garoa-skinrituals.com/s/AKfycbxWaHmSSqO8OcG1e2FFUK_VEnRq2BEhcYHJfYqPxczyjzdejshhfMyvdCxzz3CUWf1h/exec">← Ir a la app de pedidos</a></p>
-<script>
-  // Página puente (15/12/2026): solo da el icono para la pantalla de inicio y lleva a la app.
-  // No contiene datos; la app exige la sesión de hola@garoa-skinrituals.com.
-  setTimeout(function () { location.replace(document.getElementById('ir').href); }, 300);
-</script>
+<div>
+  <img src="pd-icono-180.png" alt="">
+  <h1>Pedidos · GAROA</h1>
+  <p>Para tenerla en la pantalla de inicio:<br>pulsa <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>.</p>
+  <a class="boton" id="ir" href="https://script.google.com/a/macros/garoa-skinrituals.com/s/AKfycbxWaHmSSqO8OcG1e2FFUK_VEnRq2BEhcYHJfYqPxczyjzdejshhfMyvdCxzz3CUWf1h/exec">Abrir la app →</a>
+</div>
 </body>
 </html>
