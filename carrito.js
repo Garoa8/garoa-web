@@ -13,7 +13,7 @@
              planB: 'https://buy.stripe.com/fZu3cwe05fK72iPfombII08' },
     light: { nombre: 'The Light',      precio: 55, max: 5, foto: 'home-lr-foto.jpg',      pagina: 'light-ritual.html',
              planB: 'https://buy.stripe.com/8x27sM3lr8hFbTpa42bII0a' },
-    reset: { nombre: 'The Reset',      precio: 95, max: 1, foto: 'lr-enc-collage.jpg',    pagina: 'reset-ritual.html',   // pack (19/12/2026)
+    reset: { nombre: 'The Reset', fin: 'Pack', precio: 95, max: 1, foto: 'lr-enc-collage.jpg',    pagina: 'reset-ritual.html',   // pack (19/12/2026)
              planB: 'https://buy.stripe.com/00wdRa09f2Xl6z5ekibII0b' }
   };
   // Solo informativo (para mostrar el total): quien cobra de verdad es la función
@@ -118,7 +118,7 @@
       if (!b[id]) return;
       var p = PRODUCTOS[id]; sub += p.precio * b[id];
       html += '<div class="gb-item"><img src="' + p.foto + '" alt=""><div>' +
-        '<h3>' + p.nombre + ' <em>Ritual</em></h3>' +
+        '<h3>' + p.nombre + ' <em>' + (p.fin || 'Ritual') + '</em></h3>' +
         '<div class="gb-cant"><button type="button" data-menos="' + id + '" aria-label="Una menos">−</button><span>' + b[id] + '</span>' +
         '<button type="button" data-mas="' + id + '" aria-label="Una más"' + (b[id] >= p.max ? ' disabled' : '') + '>+</button></div>' +
         '<button class="gb-quitar" type="button" data-quitar="' + id + '">Quitar</button></div>' +
@@ -131,13 +131,13 @@
     }
     // Si lleva el Clean Hair y una vela sueltos: ofrecer juntarlos en el pack (5 € menos)
     if (b.chr && b.light && !b.reset) {
-      html += '<div class="gb-sugerencia"><span>Juntos son <i>The Reset Ritual</i>: te ahorras 5 €.</span>' +
+      html += '<div class="gb-sugerencia"><span>Juntos son <i>The Reset Pack</i>: te ahorras 5 €.</span>' +
         '<button type="button" data-pack="1">Cambiar</button></div>';
     }
     // Sugerir el otro ritual si aún no está en el carrito (el pack ya lleva el Clean Hair)
     Object.keys(PRODUCTOS).forEach(function (id) {
       if (b[id] || (id === 'chr' && b.reset) || (id === 'reset' && (b.chr || b.light))) return;
-      html += '<div class="gb-sugerencia"><span>¿Te llevas también <i>' + PRODUCTOS[id].nombre + ' Ritual</i>?</span>' +
+      html += '<div class="gb-sugerencia"><span>¿Te llevas también <i>' + PRODUCTOS[id].nombre + ' ' + (PRODUCTOS[id].fin || 'Ritual') + '</i>?</span>' +
         '<button type="button" data-mas="' + id + '">Añadir</button></div>';
     });
     lista.innerHTML = html;
