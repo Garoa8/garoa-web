@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reset Ritual · GAROA Organic Skin Rituals</title>
+<meta name="description" content="The Light Ritual y The Clean Hair Ritual juntos, con un 5 % de descuento: la vela y la cinta con su scrunchie para cambiar de escena antes de tu ritual de noche.">
+<link rel="canonical" href="https://garoa-skinrituals.com/reset-ritual.html">
+<link rel="icon" type="image/png" href="narciso.garoa.png">
+<link rel="apple-touch-icon" href="narciso.garoa.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --garnet: #540B0E;
+    --cream:  #F9F7F6;
+    --pink:   #E9D9D6;
+    --dark:   #2A1A1B;
+    --text:   #3D2B2C;
+    --muted:  #8A7070;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text); font-family: 'Lato', sans-serif; font-weight: 300; }
+
+  .volver { display: inline-block; margin: 20px 24px 0; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--garnet); text-decoration: none; }
+  .volver:hover { text-decoration: underline; }
+
+  /* Portada: el producto de fondo, enmarcado en crema */
+  .portada { position: relative; height: 76vh; min-height: 460px; margin: 14px; border-radius: 18px; overflow: hidden; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
+  .portada picture, .portada picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .portada video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
+  .portada video.en-marcha { opacity: 1; }
+  .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(249,247,246,0.45) 0%, rgba(249,247,246,0) 24%); }
+  .portada > div { position: relative; z-index: 1; }
+  .portada-arriba { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; }
+  .portada .volver { color: var(--garnet); font-weight: 700; margin: 0; }
+  .portada-arriba img { height: 64px; width: auto; }
+  .portada-abajo { text-align: center; padding: 0 24px 54px; max-width: 720px; margin: 0 auto; }
+  .page-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px; display: block; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 300; line-height: 1.08; margin-bottom: 18px; text-shadow: 0 2px 24px rgba(42,26,27,0.3); }
+  h1 em { font-style: italic; color: var(--pink); }
+  .hero-sub { font-size: 1rem; line-height: 1.75; max-width: 460px; margin: 0 auto; }
+  @media (max-width: 520px) { .portada-arriba img { height: 48px; } .portada .volver { font-size: 0.62rem; } }
+
+  /* Cinta en movimiento */
+  .cinta { background: var(--garnet); overflow: hidden; padding: 12px 0; margin-top: 4px; }
+  .cinta-pista { display: flex; width: max-content; align-items: center; animation: cinta 50s linear infinite; }
+  .cinta span { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.35rem; color: var(--cream); white-space: nowrap; padding: 0 26px; }
+  .cinta span em { font-style: italic; color: var(--pink); }
+  .cinta img { width: 34px; height: auto; flex: none; }
+  @keyframes cinta { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Collage: titular en el centro y fotos flotando alrededor */
+  .collage { position: relative; max-width: 1240px; margin: 0 auto; min-height: 720px; padding: 0 24px; }
+  .collage img { position: absolute; object-fit: cover; border-radius: 16px; display: block; }
+  .collage .c1 { left: 4%; top: 20px; width: 21%; aspect-ratio: 4/5; }
+  .collage .c3 { left: 20%; top: 430px; width: 15%; aspect-ratio: 4/5; }
+  .collage .c4 { right: 0; top: 150px; width: 31%; aspect-ratio: 4/3; }
+  .collage img { will-change: transform; }
+  .collage .centro { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); width: min(400px, 34%); text-align: center; }
+  .collage .centro .page-label { color: var(--garnet); }
+  .collage .centro h1 { color: var(--dark); text-shadow: none; font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+  .collage .centro h1 em { color: var(--garnet); }
+  .collage .centro .hero-sub { color: var(--muted); font-size: 0.95rem; }
+  .collage .centro .btn-sec { margin-top: 24px; }
+  .collage .centro p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.2; color: var(--dark); font-weight: 300; }
+  .collage .centro p strong { color: var(--garnet); font-weight: 400; font-style: italic; }
+  @media (max-width: 760px) {
+    .collage { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 56px 16px 0; }
+    .collage img, .collage .centro { position: static; width: 100%; transform: none; }
+    .collage .c1, .collage .c3, .collage .c4 { width: 100%; }
+    section.collage { margin-top: 24px !important; }
+    .collage .centro { grid-column: 1 / -1; order: -1; margin-bottom: 18px; }
+    .collage .c3 { aspect-ratio: 4/5; height: auto; margin-top: 30px; }
+    .collage .c4 { grid-column: 1 / -1; }
+  }
+
+  /* Frase grande con fotos redondas dentro */
+  .frase { max-width: 1100px; margin: 110px auto 0; padding: 0 24px; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.22; color: var(--dark); }
+  .frase em { font-style: italic; color: var(--garnet); }
+
+  /* Carrusel de fotos verticales que pasan despacio, sin parar */
+  .galeria { overflow: hidden; margin-top: 90px; }
+  .carrusel { display: flex; width: max-content; gap: 18px; animation: cinta 70s linear infinite; }
+  .carrusel:hover { animation-play-state: paused; }
+  .carrusel img { height: clamp(300px, 42vh, 420px); width: auto; aspect-ratio: 4 / 5; object-fit: cover; flex: none; border-radius: 12px; display: block; }
+  @media (max-width: 680px) { .carrusel { gap: 10px; } .carrusel img { height: 300px; } }
+
+  /* Ajustes de la vela */
+  .collage .centro .serie { font-size: clamp(2.2rem, 3.4vw, 3rem); margin-bottom: 10px; }
+  .collage .centro .nombre-vela { margin: 0 0 16px; }
+  .collage .centro h1 { font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.25; }
+  .collage .centro h1 strong { font-weight: 400; font-style: italic; color: var(--garnet); }
+  .collage { min-height: 780px; }
+
+  .banda { background: var(--garnet); padding: 60px 0 56px; margin-top: 48px; }
+  .escena { max-width: 520px; margin: 0 auto; padding: 0 24px; }
+  .escena p { font-size: 1.02rem; line-height: 1.85; color: rgba(249,247,246,0.9); margin-bottom: 14px; }
+  .escena p.grande { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; line-height: 1.45; color: var(--cream); }
+  .escena p.final { color: var(--pink); font-weight: 400; margin-top: 26px; margin-bottom: 0; }
+
+  .tesis { text-align: center; padding: 56px 24px 8px; max-width: 600px; margin: 0 auto; }
+  .tesis p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.35; color: var(--dark); font-weight: 300; }
+  .tesis p strong { color: var(--garnet); font-weight: 600; }
+
+  .content { max-width: 560px; margin: 40px auto 0; padding: 0 24px; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.7rem; color: var(--dark); margin-bottom: 18px; line-height: 1.25; }
+  .kicker { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--garnet); margin-bottom: 10px; }
+
+  .incluye { background: #fff; border: 1px solid var(--pink); padding: 34px 30px; border-radius: 4px; }
+  .incluye li { list-style: none; font-size: 0.95rem; line-height: 1.7; padding: 14px 0; border-top: 1px solid rgba(84,11,14,0.12); }
+  .incluye li:first-child { border-top: none; padding-top: 0; }
+  .incluye strong { display: block; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--garnet); margin-bottom: 4px; }
+
+  .bucle { margin-top: 44px; }
+  .bucle li { list-style: none; position: relative; padding: 0 0 18px 34px; font-size: 1rem; line-height: 1.7; }
+  .bucle li::before { content: '√'; position: absolute; left: 4px; top: -2px; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--garnet); }
+
+  .quien-es { margin-top: 48px; }
+  .situacion { background: var(--pink); padding: 24px 26px; margin-bottom: 12px; border-radius: 4px; }
+  .situacion p { font-size: 0.95rem; line-height: 1.75; }
+  .situacion p + p { margin-top: 6px; }
+  .situacion .cita { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--dark); line-height: 1.4; }
+
+  .sarai { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; margin-top: 52px; }
+  @media (max-width: 520px) { .sarai { grid-template-columns: 1fr; text-align: center; } .sarai img.retrato { margin: 0 auto; } }
+  .sarai img.retrato { width: 150px; height: 150px; object-fit: cover; border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; display: block; }
+  .sarai p { font-size: 0.95rem; line-height: 1.8; margin-bottom: 12px; }
+  .logos { display: flex; gap: 18px; align-items: center; margin-top: 6px; }
+  @media (max-width: 520px) { .logos { justify-content: center; } }
+  .logos img { height: 34px; width: auto; opacity: 0.85; }
+
+  .espejo { text-align: center; padding: 56px 24px 0; max-width: 520px; margin: 0 auto; }
+  .espejo p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.4rem; line-height: 1.55; color: var(--dark); }
+
+  .precio { text-align: center; padding: 44px 24px 8px; max-width: 520px; margin: 0 auto; scroll-margin-top: 20px; }
+  .precio .etiqueta { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--garnet); display: block; margin-bottom: 12px; }
+  .precio .cifra { font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-weight: 300; color: var(--dark); line-height: 1; }
+  .precio .nota { font-size: 0.9rem; color: var(--text); margin-top: 14px; line-height: 1.7; }
+  .precio .envio { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+  .btn-primary { display: block; text-align: center; margin: 24px auto 0; max-width: 380px; padding: 18px 24px; background: var(--garnet); color: var(--cream); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none; border-radius: 999px; transition: background 0.3s; }
+  .btn-primary:hover { background: var(--dark); }
+  .btn-primary.inactivo { background: var(--muted); pointer-events: none; }
+  .btn-sec { display: inline-block; padding: 14px 28px; border: 1px solid var(--garnet); color: var(--garnet); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; border-radius: 999px; transition: background 0.3s, color 0.3s; }
+  .btn-sec:hover { background: var(--garnet); color: var(--cream); }
+  .navidad { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 18px; line-height: 1.7; }
+
+  .faq { max-width: 560px; margin: 56px auto 0; padding: 0 24px; }
+  .faq details { border-top: 1px solid rgba(84,11,14,0.15); padding: 18px 0; }
+  .faq details:last-of-type { border-bottom: 1px solid rgba(84,11,14,0.15); }
+  .faq summary { cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--dark); list-style: none; position: relative; padding-right: 28px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: -2px; font-size: 1.4rem; color: var(--garnet); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { font-size: 0.93rem; line-height: 1.75; margin-top: 10px; }
+  .faq a { color: var(--garnet); }
+  .faq details p.clp { font-size: 0.74rem; line-height: 1.55; opacity: 0.6; margin-top: 16px; }
+  .faq details p.clp .pictos { display: block; margin-bottom: 6px; }
+  .faq details p.clp .pictos img { display: inline-block; margin-right: 6px; vertical-align: middle; }
+  .faq details ul { font-size: 0.93rem; line-height: 1.75; margin: 10px 0 0; padding-left: 1.2em; }
+
+  .cierre { text-align: center; padding: 64px 24px 72px; }
+  .otra { max-width: 860px; margin: 0 auto 80px; padding: 0 24px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+  .otra img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; display: block; }
+  .otra .etq { font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .otra h2 { margin: 0 0 8px; }
+  .otra h2 em { font-style: italic; }
+  .otra p { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; }
+  @media (max-width: 600px) { .otra { grid-template-columns: 1fr; text-align: center; gap: 18px; } .otra img { max-width: 260px; margin: 0 auto; } }
+
+  /* Móvil: sin foto de portada, para que el nombre, la descripción y el botón se vean sin bajar (corrección de Ana, 9/12/2026) */
+  @media (max-width: 760px) {
+    .portada { height: auto; min-height: 0; margin: 0; border-radius: 0; overflow: visible; }
+    .portada picture, .portada video, .portada::after { display: none; }
+    .collage { padding-top: 4px; }
+    section.collage { margin-top: 0 !important; }
+  }
+
+  .cierre h2 { margin-bottom: 8px; }
+  .cierre p { color: var(--muted); font-size: 0.95rem; }
+
+  footer { background: var(--dark); color: rgba(249,247,246,0.45); text-align: center; padding: 32px 24px; font-size: 0.72rem; letter-spacing: 0.15em; line-height: 2; }
+  footer a { color: rgba(249,247,246,0.45); text-decoration: none; margin: 0 8px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cinta-pista, .carrusel { animation: none; } .galeria { overflow-x: auto; } }
+</style>
+<style>
+  .serie { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 8vw, 3.8rem); font-weight: 400; line-height: 1.05; color: var(--garnet); display: block; margin-bottom: 18px; }
+  .serie em, .cierre h2 em, .pieza h3 em { font-style: italic; }
+  .suma { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 3.2vw, 1.35rem); font-weight: 400; color: var(--garnet); display: block; margin: -6px 0 22px; }
+  .suma em { font-style: italic; }
+  .collage .centro .serie { font-size: clamp(2.2rem, 3.4vw, 3rem); margin-bottom: 10px; }
+  .collage .centro h1 { font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.25; }
+  .collage .centro h1 strong { font-weight: 400; font-style: italic; color: var(--garnet); }
+  .collage { min-height: 780px; }
+
+  /* Portada doble: un producto a cada lado */
+  .portada.doble picture { position: absolute; top: 0; bottom: 0; width: 50%; }
+  .portada.doble picture.izq { left: 0; }
+  .portada.doble picture.der { left: 50%; }
+  .portada.doble picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .portada.doble picture.der img { object-position: 50% 25%; }
+
+  /* Pasos */
+  .pasos { margin-top: 8px; }
+  .paso { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 24px 0; border-top: 1px solid rgba(84,11,14,0.12); align-items: baseline; }
+  .paso:first-of-type { border-top: none; }
+  .paso .num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.2rem; color: var(--garnet); line-height: 1; }
+  .paso h3 { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--garnet); margin-bottom: 8px; }
+  .paso p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; line-height: 1.45; color: var(--dark); }
+  .paso p + p { margin-top: 6px; }
+
+  .ciencia { background: var(--pink); padding: 56px 0 52px; margin-top: 56px; }
+  .ciencia .escena p { color: var(--text); }
+  .ciencia .escena p.grande { color: var(--dark); }
+  .ciencia .escena p.final { color: var(--garnet); }
+
+  /* Las dos piezas */
+  .piezas-intro { text-align: center; max-width: 560px; margin: 72px auto 0; padding: 0 24px; }
+  .piezas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; margin: 28px auto 0; padding: 0 24px; }
+  @media (max-width: 640px) { .piezas { grid-template-columns: 1fr; } }
+  .pieza { background: #fff; border: 1px solid var(--pink); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .pieza img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .pieza > div { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+  .pieza h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.6rem; color: var(--dark); margin-bottom: 10px; }
+  .pieza p { font-size: 0.95rem; line-height: 1.75; margin-bottom: 10px; }
+  .pieza .suelta { font-size: 0.8rem; color: var(--muted); margin: auto 0 0; padding-top: 10px; }
+  .pieza .suelta a { color: var(--garnet); }
+
+  .precio .antes { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--muted); text-decoration: line-through; margin-right: 14px; vertical-align: 0.5em; }
+  .precio .ahorro { display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 999px; background: var(--pink); color: var(--garnet); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  .limitadas, .cierre .limitadas, .collage .centro .limitadas { font-family: 'Lato', sans-serif; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--garnet); margin: 24px 0 0; line-height: 1.6; }
+  .collage .centro .limitadas + .btn-sec, .limitadas + .btn-sec, .limitadas + .btn-primary { margin-top: 12px !important; }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f0614c03-35fa-4f95-bce6-00043441a337"></script>
+</head>
+<body>
+
+<section class="portada doble">
+  <picture class="izq"><img src="lr-video-poster.jpg" alt="Encendiendo la vela de GAROA con una cerilla"></picture>
+  <picture class="der"><img src="chr-puesta-47.jpg" alt="Sarai colocándose la cinta de The Clean Hair Ritual"></picture>
+  <div class="portada-arriba">
+    <a class="volver" href="tienda.html">← Volver a la tienda</a>
+    <a href="/"><img src="narciso.garoa.png" alt="GAROA Organic Skin Rituals"></a>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-pista">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+  <span>The Reset <em>Ritual</em></span><img src="narciso-icon-lino.png" alt="">
+</div></div>
+
+<section class="collage reveal" style="margin-top: 90px;">
+  <img class="c1" data-v="0.10" src="lr-enc-collage.jpg" alt="La vela de GAROA encendida, con su tapa de madera y dos cerillas">
+  <img class="c3" data-v="-0.08" src="chr-collage-26.jpg" alt="El scrunchie rosa de The Clean Hair Ritual en la muñeca">
+  <div class="centro">
+    <span class="serie">The Reset <em>Ritual</em></span>
+    <span class="suma">The Light <em>Ritual</em> + The Clean Hair <em>Ritual</em></span>
+    <h1>Enciendes la vela, te recoges el pelo y tu cabeza lo entiende: <strong>el día se ha quedado fuera.</strong></h1>
+    <p class="hero-sub">La vela y el conjunto de cinta y scrunchie, juntos y un 5 % más baratos que por separado.</p>
+    <p class="limitadas">Unidades limitadas</p>
+    <a class="btn-sec" href="#precio" data-umami-event="reset-ir-a-precio">Lo quiero</a>
+  </div>
+  <img class="c4" data-v="0.16" src="home-chr-cinta.jpg" alt="La cinta y el scrunchie de The Clean Hair Ritual con un frasco de aceite">
+</section>
+
+<section class="banda">
+  <div class="escena reveal">
+    <p class="grande">Estás frente al espejo con el agua corriendo.</p>
+    <p>Tus manos hacen la limpieza.</p>
+    <p>Tu cabeza sigue en la reunión de esta tarde, en la lista de la compra, en el mensaje que no has contestado.</p>
+    <p>Terminas, te secas la cara y no te acuerdas de haberlo hecho.</p>
+    <p class="final">Tu cara estaba en el baño. Tú, todavía en el día.</p>
+  </div>
+</section>
+
+<div class="tesis reveal">
+  <p>Dos gestos, siempre en el mismo orden, para <strong>cambiar de escena.</strong></p>
+</div>
+
+<div class="content">
+  <div class="reveal">
+    <span class="kicker">El orden importa</span>
+    <h2>Primero la luz. Después el pelo. Luego, tú.</h2>
+    <div class="pasos">
+      <div class="paso"><span class="num">1</span><div><h3>Enciendes la vela</h3><p>El rasgado de la cerilla. La luz grande apagada.</p><p>La habitación se vuelve color miel y empieza a oler a hoja de higuera.</p></div></div>
+      <div class="paso"><span class="num">2</span><div><h3>Te recoges el pelo</h3><p>La cinta de doble gasa en la frente y el scrunchie en el moño.</p><p>Con las manos en el pelo, ya estás de lleno en tu momento.</p></div></div>
+      <div class="paso"><span class="num">3</span><div><h3>Empieza tu ritual</h3><p>Tus productos, los de siempre.</p><p>Solo que ahora tu cabeza está en el mismo sitio que tus manos.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="ciencia">
+  <div class="escena reveal">
+    <span class="kicker">Lo que pasa por dentro</span>
+    <p class="grande">Tu cerebro no vive el día de corrido. Lo va cortando en escenas.</p>
+    <p>Cada vez que algo cambia (el sitio, la luz, lo que haces con las manos) cierra una escena y abre la siguiente.</p>
+    <p>Por eso a veces cruzas una puerta y se te olvida a qué ibas: la puerta ha hecho de corte.</p>
+    <p>La vela y la cinta hacen ese mismo trabajo. Cuando se repiten cada noche, siempre antes de lo mismo, tu cerebro las asocia con lo que viene después; y con el tiempo, con encender la cerilla ya empieza a bajar el ritmo.</p>
+    <p class="final">No necesitas más tiempo para tu ritual. Necesitas que empiece de verdad.</p>
+  </div>
+</section>
+
+<div class="piezas-intro reveal">
+  <span class="kicker">Qué incluye</span>
+  <h2>Los dos rituales, juntos</h2>
+</div>
+<div class="piezas reveal">
+  <article class="pieza">
+    <img src="home-lr-foto.jpg" alt="La vela de GAROA encendida, con su tapa de madera y dos cerillas" loading="lazy">
+    <div>
+      <h3>The Light <em>Ritual</em></h3>
+      <p>Vela de cera de soja con perfume de autor, en un vaso de cerámica artesana con tapa de haya y el narciso grabado. Hecha a mano por mí, una a una.</p>
+      <p>Aroma Green Hush: fresco y verde, hoja de higuera sobre un fondo cálido y limpio. Unas 20 horas de luz.</p>
+      <p class="suelta">Por separado, 55 €. <a href="light-ritual.html">Ver la vela</a></p>
+    </div>
+  </article>
+  <article class="pieza">
+    <img src="chr-collage-4.jpg" alt="La cinta y el scrunchie rosas de The Clean Hair Ritual" loading="lazy">
+    <div>
+      <h3>The Clean Hair <em>Ritual</em></h3>
+      <p>Una cinta ancha con velcro y un scrunchie de la misma tela, en doble gasa 100 % algodón rosa empolvado, con el narciso de GAROA bordado.</p>
+      <p>Cosidos uno a uno en un taller de Bilbao.</p>
+      <p class="suelta">Por separado, 45 €. <a href="clean-hair-ritual.html">Ver la cinta y el scrunchie</a></p>
+    </div>
+  </article>
+</div>
+
+<div class="content">
+  <div class="quien-es reveal">
+    <span class="kicker">Para quién es</span>
+    <h2>Si te reconoces aquí, es para ti</h2>
+    <div class="situacion">
+      <p class="cita">«Un pequeño descanso, como un reseteo.»</p>
+      <p>Llegas agobiada y necesitas un corte claro entre lo de fuera y lo tuyo.</p>
+    </div>
+    <div class="situacion">
+      <p class="cita">«Que sea mi momento.»</p>
+      <p>Quieres un ritual de noche que se note, y meterte en la cama tranquila y con la cabeza en calma.</p>
+    </div>
+    <div class="situacion">
+      <p class="cita">Un regalo que se huele y se usa.</p>
+      <p>Para alguien que siempre cuida de todos: la vela y el conjunto, para que el rato de la noche sea suyo.</p>
+    </div>
+  </div>
+
+  <div class="sarai reveal">
+    <img class="retrato" src="sarai-presentacion.jpg" alt="Sarai Orrego, fundadora de GAROA">
+    <div>
+      <span class="kicker">Por qué los he juntado</span>
+      <p>Soy Sarai, bioquímica y bióloga molecular. Sé lo que hacen en el cerebro un olor y un gesto repetidos.</p>
+      <p>Por eso he juntado las dos piezas en el orden en que se usan: primero la luz, después el pelo.</p>
+    </div>
+  </div>
+</div>
+
+<div class="espejo reveal">
+  <p>Esta noche: la cerilla, la luz miel, la cinta en la frente. Y el resto del día, al otro lado de la puerta.</p>
+</div>
+
+<section class="precio reveal" id="precio">
+  <span class="etiqueta">The Reset Ritual</span>
+  <span class="antes">100 €</span><span class="cifra" id="cifra">95 €</span>
+  <br><span class="ahorro">Te ahorras 5 € · un 5 %</span>
+  <p class="nota">La vela y el conjunto de cinta y scrunchie, en el mismo envío.</p>
+  <p class="envio">Gastos de envío aparte.</p>
+  <p class="limitadas">Unidades limitadas</p>
+  <a class="btn-primary" id="btnCompra" data-umami-event="clic-comprar-reset">Lo quiero</a>
+  <p class="navidad" id="navidad"></p>
+</section>
+
+<section class="faq reveal">
+  <details>
+    <summary>¿Puedo comprar solo una de las dos?</summary>
+    <p>Sí. Tienes <a href="light-ritual.html">The Light Ritual</a> y <a href="clean-hair-ritual.html">The Clean Hair Ritual</a> por separado. El 5 % de descuento es solo para el pack.</p>
+  </details>
+  <details>
+    <summary>¿Me sirve si ya tengo mis productos?</summary>
+    <p>Sí, es justo para eso. No cambia lo que te pones en la cara; cambia cómo empieza el rato.</p>
+  </details>
+  <details>
+    <summary>¿Es un perfume natural?</summary>
+    <p>No. Es un perfume de autor, creado por perfumistas en Barcelona. No lleva ftalatos y cumple IFRA y la normativa europea. La cera sí es de soja.</p>
+  </details>
+  <details>
+    <summary>¿Cómo se lavan la cinta y el scrunchie?</summary>
+    <p>A 30 °C, en programa suave, sin lejía y sin secadora. Plancha a temperatura baja si hace falta.</p>
+  </details>
+  <details>
+    <summary>Seguridad de la vela</summary>
+    <ul>
+      <li>No la dejes nunca encendida sin vigilar.</li>
+      <li>Mantenla lejos de niños, mascotas, cortinas y corrientes.</li>
+      <li>Ponla sobre una superficie estable que aguante el calor y no la muevas mientras esté encendida.</li>
+      <li>No la tengas encendida más de 4 horas seguidas.</li>
+    </ul>
+    <p>Tienes todas las advertencias y la etiqueta de seguridad del perfume en la <a href="light-ritual.html">página de la vela</a>.</p>
+  </details>
+  <details>
+    <summary>¿Me llega antes de Navidad?</summary>
+    <p>Si haces el pedido antes del lunes 21 de diciembre a las 12:00, sí.</p>
+  </details>
+  <details>
+    <summary>¿Y si cuando me llega no me convence?</summary>
+    <p>Tienes 14 días desde que lo recibes para devolverlo. Te lo cuento todo en las <a href="condiciones-servicio.html">condiciones de venta</a>.</p>
+  </details>
+</section>
+
+<section class="cierre reveal">
+  <h2>The Reset <em>Ritual</em></h2>
+  <p>La vela y la cinta con su scrunchie, por 95 €.</p>
+  <p class="limitadas">Unidades limitadas</p>
+  <a class="btn-primary" href="#precio" data-umami-event="reset-cierre-a-precio">Lo quiero</a>
+</section>
+
+<footer>
+  <a href="/">GAROA · Organic Skin Rituals</a><br>
+  <a href="condiciones-servicio.html#garantia">Garantía legal · 3 años</a>
+  <a href="condiciones-servicio.html">Condiciones de venta</a>
+  <a href="politica-privacidad.html">Privacidad</a>
+</footer>
+
+<script>
+  // Enlace de pago del pack: se pega aquí cuando esté (hasta entonces el botón sale en gris).
+  const PAGO = 'https://buy.stripe.com/00wdRa09f2Xl6z5ekibII0b';
+  const NAVIDAD = new Date('2026-12-21T12:00:00+01:00');
+
+  const ahora = new Date();
+  const btn = document.getElementById('btnCompra');
+  if (PAGO) { btn.href = PAGO; } else { btn.classList.add('inactivo'); btn.removeAttribute('href'); }
+
+  if (ahora < NAVIDAD) document.getElementById('navidad').textContent = 'Pedidos hasta el lunes 21 de diciembre a las 12:00 para recibirlo antes de Navidad.';
+
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
+
+  // Collage: cada foto se mueve a su ritmo al bajar (solo en pantallas grandes)
+  const capas = document.querySelectorAll('.collage img[data-v]');
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mover() {
+    if (window.innerWidth <= 760) { capas.forEach(i => i.style.transform = ''); return; }
+    const c = document.querySelector('.collage').getBoundingClientRect();
+    const d = window.innerHeight / 2 - (c.top + c.height / 2);
+    capas.forEach(i => { i.style.transform = 'translateY(' + (d * parseFloat(i.dataset.v)).toFixed(1) + 'px)'; });
+  }
+  if (!quieto && capas.length) {
+    let pendiente = false;
+    window.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { mover(); pendiente = false; }); } }, { passive: true });
+    window.addEventListener('resize', mover);
+    mover();
+  }
+</script>
+<script src="carrito.js" data-producto="reset"></script>
+</body>
+</html>

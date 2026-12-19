@@ -1,0 +1,16 @@
+{
+  "name": "Pedidos · GAROA",
+  "short_name": "Pedidos",
+  "start_url": "/pd-hldapz.html?ir=1",
+  "scope": "/pd-hldapz.html",
+  "display": "browser",
+  "background_color": "#540B0E",
+  "theme_color": "#540B0E",
+  "icons": [
+    {
+      "src": "/pd-icono-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

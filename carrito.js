@@ -1,6 +1,6 @@
 /* GAROA · Carrito de compra (14/12/2026 · v2: se llama «carrito», casilla de código)
    Se carga en tienda.html, clean-hair-ritual.html y light-ritual.html:
-   <script src="carrito.js" data-producto="chr|light"></script>
+   <script src="carrito.js" data-producto="chr|light|reset"></script>
    ─────────────────────────────────────────────────────────────
    SI EL CARRITO FALLA: cambia CARRITO_ACTIVO a false, sube este archivo + sw.js,
    y los botones «Lo quiero» vuelven solos a los enlaces de pago de siempre.            */
@@ -12,10 +12,12 @@
     chr:   { nombre: 'The Clean Hair', precio: 45, max: 1, foto: 'home-chr-pack.jpg?c=2', pagina: 'clean-hair-ritual.html',
              planB: 'https://buy.stripe.com/fZu3cwe05fK72iPfombII08' },
     light: { nombre: 'The Light',      precio: 55, max: 5, foto: 'home-lr-foto.jpg',      pagina: 'light-ritual.html',
-             planB: 'https://buy.stripe.com/8x27sM3lr8hFbTpa42bII0a' }
+             planB: 'https://buy.stripe.com/8x27sM3lr8hFbTpa42bII0a' },
+    reset: { nombre: 'The Reset',      precio: 95, max: 1, foto: 'lr-enc-collage.jpg',    pagina: 'reset-ritual.html',   // pack (19/12/2026)
+             planB: 'https://buy.stripe.com/00wdRa09f2Xl6z5ekibII0b' }
   };
   // Solo informativo (para mostrar el total): quien cobra de verdad es la función
-  function envioBase(b) { return b.light ? 7.9 : 4.5; }
+  function envioBase(b) { return (b.light || b.reset) ? 7.9 : 4.5; }
 
   // Vista previa antes de encenderse: ?carrito   ·   o con la fecha: ?fecha=2026-12-17
   var q = location.search, m = q.match(/fecha=(\d{4}-\d{2}-\d{2})/);
@@ -127,9 +129,14 @@
       pie.innerHTML = '';
       return;
     }
-    // Sugerir el otro ritual si aún no está en el carrito
+    // Si lleva el Clean Hair y una vela sueltos: ofrecer juntarlos en el pack (5 € menos)
+    if (b.chr && b.light && !b.reset) {
+      html += '<div class="gb-sugerencia"><span>Juntos son <i>The Reset Ritual</i>: te ahorras 5 €.</span>' +
+        '<button type="button" data-pack="1">Cambiar</button></div>';
+    }
+    // Sugerir el otro ritual si aún no está en el carrito (el pack ya lleva el Clean Hair)
     Object.keys(PRODUCTOS).forEach(function (id) {
-      if (b[id]) return;
+      if (b[id] || (id === 'chr' && b.reset) || (id === 'reset' && (b.chr || b.light))) return;
       html += '<div class="gb-sugerencia"><span>¿Te llevas también <i>' + PRODUCTOS[id].nombre + ' Ritual</i>?</span>' +
         '<button type="button" data-mas="' + id + '">Añadir</button></div>';
     });
@@ -180,6 +187,7 @@
     if ((id = t.dataset.mas)) { b[id] = Math.min((b[id] || 0) + 1, PRODUCTOS[id].max); evento('carrito-anadir-' + id); }
     else if ((id = t.dataset.menos)) { b[id] = (b[id] || 0) - 1; }
     else if ((id = t.dataset.quitar)) { b[id] = 0; }
+    else if (t.dataset.pack) { b.chr--; b.light--; b.reset = 1; id = 'light'; if (!b.chr) delete b.chr; evento('carrito-a-pack'); }
     else return;
     if (b[id] <= 0) delete b[id];
     guardar(b);

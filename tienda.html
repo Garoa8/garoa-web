@@ -154,6 +154,16 @@
   .producto p { font-size: .92rem; line-height: 1.8; color: var(--text); max-width: 36ch; margin: 12px auto 0; }
   .producto .precio { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--garnet); margin: 14px 0 22px; }
   .producto .enlace { color: var(--garnet); }
+  /* Pack (19/12/2026): ficha ancha bajo los dos rituales, con las dos piezas en la foto */
+  .producto.pack { grid-column: 1 / -1; }
+  .producto.pack a { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; text-align: left; }
+  .producto.pack .marco { display: grid; grid-template-columns: 1fr 1fr; }
+  .producto.pack .marco img { aspect-ratio: 4 / 5; }
+  .producto.pack .meta { margin-top: 0; }
+  .producto.pack h2 { white-space: normal; }
+  .producto.pack p { margin-left: 0; }
+  .producto.pack .antes { color: var(--muted); text-decoration: line-through; font-size: 1.15rem; margin-right: 10px; }
+  .producto.pack .ahorro { display: inline-block; margin-left: 10px; font-family: 'Lato', sans-serif; font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--garnet); background: var(--pink); padding: 6px 12px; border-radius: 999px; vertical-align: middle; }
 
   /* ── CIERRE GRANATE ─────────────────────────────── */
   .cierre { background: var(--garnet); color: var(--cream); text-align: center; padding: 150px 32px; }
@@ -190,6 +200,9 @@
     .manifiesto { padding: 110px 20px 100px; }
     .productos { padding: 90px 16px 20px; }
     .rejilla { grid-template-columns: minmax(0, 420px); gap: 72px; }
+    .producto.pack a { grid-template-columns: 1fr; gap: 0; text-align: center; }
+    .producto.pack .meta { margin-top: 26px; }
+    .producto.pack p { margin-left: auto; }
     .figuras { padding: 0 16px 110px; gap: 0 12px; }
     .fig-a { grid-column: 1 / span 12; }
     .fig-b { grid-column: 1 / span 6; margin-top: 48px; }
@@ -263,6 +276,18 @@
         <p>La cinta y el scrunchie de doble gasa de algodón, cosidos uno a uno en un taller de Bilbao.</p>
         <div class="precio">45 €</div>
         <span class="enlace">Quiero verlo</span>
+      </a>
+    </article>
+    <article class="producto pack sube" data-desde="2026-12-19T00:00:00+01:00" hidden>
+      <a href="reset-ritual.html" data-umami-event="tienda-reset">
+        <div class="marco"><img src="lr-enc-collage.jpg" alt="La vela de GAROA encendida, con su tapa de madera" loading="lazy"><img src="chr-collage-26.jpg" alt="El scrunchie de The Clean Hair Ritual en la muñeca" loading="lazy"></div>
+        <div>
+          <span class="meta">Pack</span>
+          <h2>The Reset <em>Ritual</em></h2>
+          <p>The Light Ritual y The Clean Hair Ritual juntos. Enciendes la vela, te recoges el pelo y el día se queda fuera.</p>
+          <div class="precio"><span class="antes">100 €</span>95 €<span class="ahorro">Te ahorras 5 €</span></div>
+          <span class="enlace">Quiero verlo</span>
+        </div>
       </a>
     </article>
   </div>
