@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reto de 5 días · Crea tu neceser · GAROA Organic Skin Rituals</title>
+<title>Reto de 5 días · Audita tu neceser · GAROA Organic Skin Rituals</title>
 <meta name="description" content="Cinco días para auditar tu neceser. Te acompaño a descubrir qué te sobra y qué necesita de verdad tu piel.">
 <link rel="icon" type="image/png" href="narciso.garoa.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -93,6 +93,7 @@
     padding: 14px 0; border-top: 1px solid rgba(84,11,14,0.15);
   }
   .dias li:first-child { border-top: none; }
+  .no-es { margin-top: 22px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--garnet); }
   .dias strong { display: block; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--garnet); margin-bottom: 4px; }
 
   .objecion { background: var(--pink); padding: 36px 28px; margin-top: 56px; }
@@ -119,6 +120,14 @@
     padding: 10px 0 10px 22px; position: relative;
   }
   .que-incluye li::before { content: '·'; position: absolute; left: 4px; color: var(--garnet); font-weight: 700; }
+
+  .bonus { background: var(--pink); border-radius: 24px; padding: 32px 28px; }
+  .bonus .apartado-bonus { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--garnet); margin-bottom: 6px; }
+  .bonus .regalo { padding: 18px 0; border-top: 1px solid rgba(84, 11, 14, 0.15); }
+  .bonus .regalo:first-of-type { border-top: none; }
+  .bonus h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.5rem; color: var(--garnet); margin-bottom: 4px; }
+  .bonus h3 em { font-style: italic; }
+  .bonus p { font-size: 0.92rem; line-height: 1.7; }
 
   .precio { text-align: center; padding: 48px 0 8px; }
   .precio .etiqueta {
@@ -152,6 +161,9 @@
 
   .faq h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.25rem; color: var(--dark); margin: 24px 0 6px; }
   .faq p { font-size: 0.92rem; line-height: 1.8; margin-bottom: 0; }
+  .faq .mas-dudas { margin-top: 28px; }
+  .faq a { color: var(--garnet); }
+  .devoluciones { text-align: center; font-size: 0.78rem; color: var(--muted); line-height: 1.7; margin-top: 48px; }
 
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
@@ -228,6 +240,8 @@
     font-size: 2.4rem; font-weight: 300; color: var(--garnet); line-height: 1;
   }
   .dias li.reveal { transition-duration: 0.8s; }
+  .dias .llevas { display: block; margin-top: 8px; color: var(--dark); }
+  .dias .llevas em { font-style: normal; font-weight: 700; color: var(--garnet); }
 
   .objecion, .que-incluye { border-radius: 24px; }
   .antes-despues { border-radius: 20px; overflow: hidden; }
@@ -250,9 +264,9 @@
 </header>
 
 <div class="hero reveal">
-  <span class="page-label">Reto de 5 días · del 23 al 27 de noviembre · en Telegram</span>
+  <span class="page-label">Reto de 5 días · del 18 al 22 de enero · en Telegram</span>
   <h1>Crea el neceser que <em>tú y tu piel necesitáis.</em></h1>
-  <p class="hero-sub">Cinco días para auditar tu neceser. Te acompaño a descubrir qué te sobra y qué necesita de verdad tu piel.</p>
+  <p class="hero-sub">Cinco días para revisar tu neceser conmigo, bote a bote, y quedarte solo con lo que tu piel necesita ahora.</p>
   <a class="btn-primary js-compra" href="#precio" data-umami-event="clic-comprar-reto-hero">Quiero hacer el reto</a>
 </div>
 
@@ -260,20 +274,16 @@
   <div class="arco organico" id="arco"><img id="fotoHero" src="reto-neceser.jpg" alt="Manos sacando un frasco de un neceser burdeos"></div>
 </div>
 
-<div class="cinta" aria-hidden="true"><div class="cinta-pista">
-  <span>Tu piel hoy</span><span class="punto">·</span><span>Saca tu neceser</span><span class="punto">·</span><span>Lee la etiqueta</span><span class="punto">·</span><span>Se queda o se va</span><span class="punto">·</span><span>Compra con criterio</span><span class="punto">·</span>
-  <span>Tu piel hoy</span><span class="punto">·</span><span>Saca tu neceser</span><span class="punto">·</span><span>Lee la etiqueta</span><span class="punto">·</span><span>Se queda o se va</span><span class="punto">·</span><span>Compra con criterio</span><span class="punto">·</span>
-</div></div>
 
 <div class="brecha-seccion">
   <div class="brecha reveal">
     <span class="apartado">Dónde estás ahora</span>
     <p class="destacado">Seguro que te suena.</p>
-    <p>El limpiador sin aclarado que te compraste porque se lo viste a varias influencers. La crema de día ligera que te recomendó tu amiga. Y los mil sérums con todos los activos de moda, abiertos, a medias y revueltos en el cajón del baño.</p>
-    <p>Al final, ponerte con la rutina se ha convertido en <strong>otra decisión más del día</strong>, cuando tendría que ser tu rato para recargarte.</p>
+    <p>El limpiador sin aclarado que te compraste porque se lo viste a varias influencers. La crema de día ligera que te recomendó tu amiga. Y los mil sérums con todos los activos de moda, abiertos, a medias y revueltos en el cajón del baño. Y ahora, encima, el estuche que te regalaron en Navidad, todavía con el lazo.</p>
+    <p>Al final la rutina se queda en «cuando me acuerdo y si me da tiempo». Y cuando te pones, es <strong>otra decisión más del día</strong>, delante del espejo, con un bote en cada mano.</p>
     <div class="separador"></div>
     <span class="apartado">Dónde quieres estar</span>
-    <p>Abrir el cajón y saber qué coger sin pensarlo. Pocos productos, los tuyos, y saber por qué están ahí. Que cuidarte la piel sea <strong>un ratito para ti</strong>, sin dudas y sin tener que pensarlo.</p>
+    <p>Abrir el cajón y saber qué coger. Pocos productos, los tuyos, y saber por qué está cada uno ahí. Que ese rato delante del espejo vuelva a ser <strong>tu momento</strong>.</p>
   </div>
 </div>
 
@@ -287,7 +297,7 @@
         <img class="peque" src="reto-neceser-2.jpg" alt="" aria-hidden="true">
       </div>
       <div>
-        <p>En las asesorías veo siempre lo mismo: rutinas desordenadas, muchísimo producto y poca constancia. Y no es culpa tuya. Lo que le va bien a tu madre puede no irte bien a ti, y tu piel de hace unos meses no es la de hoy. Por eso hay que aprender a escuchar esos cambios.</p>
+        <p>En las asesorías veo siempre lo mismo: rutinas desordenadas, muchísimo producto y poca constancia. Y tiene explicación: lo que le va bien a tu madre puede no irte bien a ti, y tu piel de hace unos meses no es la de hoy. En enero, con la calefacción dentro y el frío fuera, menos todavía. Por eso hay que aprender a escuchar esos cambios.</p>
         <p>Es mucho más fácil hacerlo acompañada. Y quiero que esto sea algo que te recargue, no una cosa más en tu lista de pendientes.</p>
         <p class="firma">Sarai, bióloga molecular y fundadora de GAROA</p>
       </div>
@@ -297,46 +307,64 @@
   <section class="bloque">
     <h2 class="reveal">Los <em>5 días</em></h2>
     <ul class="dias">
-      <li class="reveal"><span class="num">01</span><strong>Día 1 · Tu piel hoy</strong>Haces un test y ves dónde estás y qué necesitas ahora mismo.</li>
-      <li class="reveal"><span class="num">02</span><strong>Día 2 · Saca tu neceser</strong>Fuera todo lo caducado. Te vas a sorprender de lo que acabas tirando.</li>
-      <li class="reveal"><span class="num">03</span><strong>Día 3 · Lee la etiqueta</strong>Pasamos lo que te queda por una herramienta para leer el INCI, y por fin entiendes qué lleva cada bote.</li>
-      <li class="reveal"><span class="num">04</span><strong>Día 4 · Se queda o se va</strong>Con tu test del día 1 y criterio de verdad (natural, comedogénico…) decides qué se queda y qué se va.</li>
-      <li class="reveal"><span class="num">05</span><strong>Día 5 · Compra con criterio</strong>Montamos juntas tu rutina con lo que se ha quedado, y sabrás exactamente qué te falta y qué no vuelves a comprar.</li>
+      <li class="reveal"><span class="num">01</span><strong>Día 1 · Tu piel hoy</strong><span class="txt">Haces mi test, que tiene base científica y no es el típico de «tipo de piel». Con él descubres qué te pide tu piel ahora mismo: calma, agua y barrera, o equilibrio.<span class="llevas"><em>Te llevas:</em> saber por fin qué necesita tu piel en este momento, para que todo lo demás tenga sentido. Y además, poder hacerlo en cada cambio que notes para saber qué te pide exactamente en cada momento de tu vida.</span></span></li>
+      <li class="reveal"><span class="num">02</span><strong>Día 2 · Saca tu neceser</strong><span class="txt">Lo sacamos todo y apartamos lo caducado o estropeado. Te enseño a leer los símbolos del envase y las señales de que un producto ya no sirve.<span class="llevas"><em>Te llevas:</em> un neceser más ligero y tu inventario hecho. Y aprendes a repetirlo cuando en un tiempo lo necesites.</span></span></li>
+      <li class="reveal"><span class="num">03</span><strong>Día 3 · Lee la etiqueta</strong><span class="txt">Aprendes a leer la lista de ingredientes y la pasas por mi herramienta. Haces una foto y te dice qué lleva cada bote y si encaja con tu piel.<span class="llevas"><em>Te llevas:</em> saber qué hay de verdad dentro de cada bote, más allá de lo que promete, sin saber química. La aplicación es un bonus que podrás usar durante todo un año y cada vez que vayas a comprar cosmética. Está enlazada con lo que te pide tu piel, así que además te avisa de lo que no le va, independientemente del tipo de cosmética que uses.</span></span></li>
+      <li class="reveal"><span class="num">04</span><strong>Día 4 · Se queda o se va</strong><span class="txt">Cruzamos lo que te pide tu piel (día 1) con lo que llevan tus productos (día 3), y decides si cada uno se queda, se queda en pausa o se va (para donar, regalar o tirar).<span class="llevas"><em>Te llevas:</em> un neceser con solo lo que te sirve, y sin culpa por lo que sueltas. Aprendes un sistema que te sirve para siempre.</span></span></li>
+      <li class="reveal"><span class="num">05</span><strong>Día 5 · Compra con criterio</strong><span class="txt">Montamos tu rutina base, en su orden, con lo que se ha quedado. Y te doy las 4 preguntas que me hago antes de comprar cualquier cosmético.<span class="llevas"><em>Te llevas:</em> tu rutina clara y, si te falta algo, tu lista, para no volver a comprar a ciegas. Además, te llevas el segundo bonus: una aplicación que te ordena la rutina y te hace un PDF descargable para que lo imprimas y lo coloques en tu baño. Así nunca tendrás que pensar antes del ritual.</span></span></li>
     </ul>
+    <p class="no-es reveal">Esto no es una lista de la compra. El día 5 puede que descubras que no te falta nada.</p>
+  </section>
+
+  <section class="bloque reveal">
+    <div class="que-incluye">
+      <h2>Qué incluye <em>el reto</em></h2>
+      <ul>
+        <li>Nada más pagar, el PDF «Día 0» y el enlace al canal, para que empieces ya a prepararte: juntar todos tus productos, hacer la foto del antes y echar un ojo a tu inventario.</li>
+        <li>Un audio mío cada día, cortito, explicándote la tarea.</li>
+        <li>Un PDF con la tarea del día, pensado para leer en el móvil. Los PDF son tuyos para siempre.</li>
+        <li>Un canal privado de Telegram con un grupo de comentarios, para compartir y preguntarme. Te respondo dudas hasta el 7 de febrero.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloque reveal">
+    <div class="bonus">
+      <h2>Y dos <em>regalos</em></h2>
+      <div class="regalo">
+        <span class="apartado-bonus">Bonus 1</span>
+        <h3>Lee <em>la etiqueta</em></h3>
+        <p>Mi herramienta para leer el INCI con el criterio de GAROA. Haces una foto a la lista de ingredientes o la pegas, y te dice qué lleva ese bote y cómo encaja con lo que te pide tu piel según tu test del día 1. Tienes acceso a la herramienta durante un año.</p>
+      </div>
+      <div class="regalo">
+        <span class="apartado-bonus">Bonus 2</span>
+        <h3>Tu rutina, <em>en su orden</em></h3>
+        <p>La herramienta que coloca en el orden correcto todos los productos de tu rutina. Te hace una lista personalizada para que puedas imprimirla y tenerla siempre a mano en tu baño.</p>
+      </div>
+    </div>
   </section>
 
   <section class="objecion reveal">
     <h2>«Ya, pero es que me gasté un dineral en esa crema»</h2>
     <p>Lo sé, da muchísima rabia. Pero piénsalo así: un pantalón que no te vale no lo guardas años en el armario por lo que te costó. Lo donas, se lo das a alguien o lo sueltas.</p>
-    <p>Con la cosmética pasa lo mismo. Si no le hace bien a tu piel, te está ocupando sitio. Si está sin abrir o casi nueva, la regalas y le das una segunda vida.</p>
+    <p>Con la cosmética pasa lo mismo. Si no le hace bien a tu piel, te está ocupando sitio. Si está sin abrir (como ese estuche de Navidad) o casi nueva, se la regalas a alguien y le das una segunda vida.</p>
   </section>
 
   <section class="bloque reveal">
     <h2>Antes y <em>después</em></h2>
     <div class="antes-despues">
       <div class="cab">Antes</div><div class="cab">Después</div>
-      <div>Un cajón lleno y la sensación de no tener nada que te funcione</div><div>Pocos productos y todos con sentido</div>
-      <div>«¿Esto me lo pongo antes o después?»</div><div>Lo haces sin pensar</div>
-      <div>Compras lo que ves en redes</div><div>Compras sabiendo lo que buscas</div>
-      <div>La rutina es una tarea más</div><div>La rutina es tu rato</div>
+      <div>Un cajón lleno y la sensación de no tener nada que te funcione</div><div>Pocos productos y todos con sentido, específicamente para tu piel</div>
+      <div>«¿Esto me lo pongo antes o después?»</div><div>Tienes clara tu rutina de skincare diaria y en qué orden tienes que aplicarte cada producto</div>
+      <div>Compras a ciegas, por el bote o por la última recomendación</div><div>Compras sabiendo exactamente lo que necesita tu piel</div>
+      <div>La rutina es una tarea más</div><div>Tu rutina de skincare se convierte en tu ritual, en un momento para ti que disfrutas y que tienes ganas de que llegue cada día</div>
     </div>
   </section>
 
   <section class="bloque para-quien reveal">
     <h2>Para quién es</h2>
-    <p>Para ti, si tienes la piel cansada de probar y quieres una rutina sencilla que de verdad te funcione.</p>
+    <p>Para ti, si has probado todas las recomendaciones, sigues sin terminar de entender tu piel y quieres una rutina sencilla que de verdad te funcione.</p>
     <p><strong>No es para ti</strong> si buscas el producto milagro que lo arregle todo en una noche.</p>
-  </section>
-
-  <section class="bloque reveal">
-    <div class="que-incluye">
-      <h2>Qué incluye</h2>
-      <ul>
-        <li>Un audio mío cada día, cortito, explicándote la tarea.</li>
-        <li>Un PDF con la tarea del día, pensado para leer en el móvil. Los PDF son tuyos para siempre.</li>
-        <li>Un canal privado de Telegram con un grupo de comentarios, para compartir y preguntarme. Te respondo dudas hasta dos semanas después del reto.</li>
-      </ul>
-    </div>
   </section>
 
   <section class="precio reveal" id="precio">
@@ -357,12 +385,15 @@
   </section>
 
   <section class="bloque faq reveal">
-    <h2>Preguntas</h2>
+    <h2>Preguntas frecuentes</h2>
     <h3>¿Y si no tengo tiempo?</h3>
-    <p>Depende de cuánta cosmética tengas para revisar, pero cada tarea está pensada para hacerla en un rato y cuando te venga bien. Si un día no puedes, la retomas al siguiente.</p>
+    <p>Cada tarea está pensada para hacerla en unos 15 minutos al día, cuando mejor te venga. Si un día no puedes, la retomas al siguiente. Y no estás sola: te acompaño y respondo tus dudas hasta el 7 de febrero.</p>
     <h3>¿Tengo que comprar algo?</h3>
     <p>No es obligatorio. Puede que, cuando veas qué necesita tu piel, te falte algún producto. Si es así, el día 5 sabrás exactamente cuál, y no comprarás nada a ciegas.</p>
+    <p class="mas-dudas">Si tienes alguna pregunta más, puedes escribirme a <a href="mailto:hola@garoa-skinrituals.com">hola@garoa-skinrituals.com</a>.</p>
   </section>
+
+  <p class="devoluciones">Al ser un producto digital de acceso inmediato, no se admiten devoluciones.</p>
 
 </div>
 
@@ -373,18 +404,22 @@
 
 <script>
   // ── Datos del reto ──
-  const APERTURA = '2026-11-09';            // abre la venta
-  const ANTICIPADO = '2026-11-08T18:30:00'; // acceso anticipado para La Pausa (enlace reto.html?pausa)
-  const FIN_LANZAMIENTO = '2026-11-15';     // último día a 37 €
-  const CIERRE = '2026-11-22';              // último día de inscripción
-  const PRECIO_LANZAMIENTO = '37 €';
-  const PRECIO = '47 €';
-  const PAGO_LANZAMIENTO = 'https://buy.stripe.com/3cI8wQ9JPeG3e1x2BAbII02';  // Payment Link de Stripe a 37 €
-  const PAGO = 'https://buy.stripe.com/8x2fZi2hn0Pd1eL1xwbII03';  // Payment Link de Stripe a 47 €
+  // Edición de enero 2027 (v8, 18/12/2026). Las de noviembre: Archivo/reto-v7-2026-12-18-antes-enero.html
+  const APERTURA = '2026-12-31';            // abre la venta
+  const ANTICIPADO = '2026-12-30T18:30:00'; // acceso anticipado para La Pausa (enlace reto.html?pausa)
+  const FIN_LANZAMIENTO = '2027-01-05';     // último día a 47 € (desde Reyes, 57 €)
+  const CIERRE = '2027-01-17';              // último día de inscripción
+  const INICIO = '2027-01-18';              // primer día del reto
+  const PRECIO_LANZAMIENTO = '47 €';
+  const PRECIO = '57 €';
+  const PAGO_LANZAMIENTO = 'https://buy.stripe.com/8x2fZi2hn0Pd1eL1xwbII03';  // Payment Link de Stripe a 47 €
+  const PAGO = 'https://buy.stripe.com/dRmeVebRXfK7f5B1xwbII0c';  // Payment Link de Stripe a 57 € (creado 19/12, límite 10)
   // Plazas que quedan (máximo 10, decisión 2/11 con la mentora). null = «Solo 10 plazas»; ≤5 = número exacto; 0 = agotado. Sin urgencia inventada.
   const QUEDAN = null;
 
   const fecha = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dia = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' });  // «martes 5»
+  const siguiente = (iso) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); };
   const ahora = new Date();
   // Acceso anticipado: quien llega con ?pausa (email de La Pausa) puede comprar desde ANTICIPADO. Se recuerda en este navegador.
   let esPausa = /[?&]pausa/i.test(location.search);  // tolera «?pausa.» u otros restos pegados al enlace
@@ -418,35 +453,34 @@
     $('aviso').innerHTML = '¿Quieres enterarte de la próxima edición? <a href="newsletter.html">Apúntate a La Pausa</a>.';
   } else if (ahora < abre || !pago) {
     $('barra').textContent = esPausa
-      ? 'Acceso anticipado La Pausa · abre el domingo 8 a las 18:30 · ' + PRECIO_LANZAMIENTO
-      : 'La venta abre el ' + fecha(APERTURA) + ' · ' + PRECIO_LANZAMIENTO + ' solo la primera semana';
+      ? 'Acceso anticipado La Pausa · abre el ' + dia(ANTICIPADO.slice(0, 10)) + ' a las 18:30 · ' + PRECIO_LANZAMIENTO
+      : 'La venta abre el ' + fecha(APERTURA) + ' · ' + PRECIO_LANZAMIENTO + ' hasta el ' + dia(FIN_LANZAMIENTO);
     $('etiqueta').textContent = 'Próximamente';
     $('cifra').textContent = PRECIO_LANZAMIENTO;
     $('nota').textContent = 'Precio de lanzamiento del ' + fecha(APERTURA) + ' al ' + fecha(FIN_LANZAMIENTO) + '. Después, ' + PRECIO + '.';
     inactivo('Muy pronto');
-    $('aviso').innerHTML = '¿Quieres que te avise cuando abra? <a href="ingredientes.html">Descarga mi guía gratis</a> y te escribo el día 9.';
+    $('aviso').innerHTML = '¿Quieres que te avise cuando abra? <a href="ingredientes.html">Descarga mi guía gratis</a> y te escribo el ' + fecha(APERTURA) + '.';
   } else if (enLanzamiento) {
     $('barra').innerHTML = anticipadoActivo
-      ? 'Acceso anticipado La Pausa · ' + PRECIO_LANZAMIENTO + ' hasta el domingo 15 · <span class="plazas">' + textoPlazas + '</span>'
-      : 'Precio de lanzamiento ' + PRECIO_LANZAMIENTO + ' · solo hasta el domingo 15 a las 23:59 · <span class="plazas">' + textoPlazas + '</span>';
+      ? 'Acceso anticipado La Pausa · ' + PRECIO_LANZAMIENTO + ' hasta el ' + dia(FIN_LANZAMIENTO) + ' · <span class="plazas">' + textoPlazas + '</span>'
+      : 'Precio de lanzamiento ' + PRECIO_LANZAMIENTO + ' · solo hasta el ' + dia(FIN_LANZAMIENTO) + ' a las 23:59 · <span class="plazas">' + textoPlazas + '</span>';
     $('etiqueta').textContent = anticipadoActivo ? 'Acceso anticipado · La Pausa' : 'Precio de lanzamiento';
     $('cifra').textContent = PRECIO_LANZAMIENTO;
-    $('nota').innerHTML = 'Hasta el ' + fecha(FIN_LANZAMIENTO) + ' a las 23:59.<br>Desde el lunes 16: ' + PRECIO + '. Las inscripciones cierran el ' + fecha(CIERRE) + '.';
+    $('nota').innerHTML = 'Hasta el ' + fecha(FIN_LANZAMIENTO) + ' a las 23:59.<br>Desde el ' + dia(siguiente(FIN_LANZAMIENTO)) + ': ' + PRECIO + '. Las inscripciones cierran el ' + fecha(CIERRE) + '.';
     botones.forEach(b => b.href = pago);
-    $('aviso').textContent = 'Pago único. Al pagar recibes al instante el PDF «Día 0» y el enlace al canal privado de Telegram; por eso, al recibirlos, pierdes el derecho de desistimiento.';
+    $('aviso').textContent = 'Pago único. Al pagar recibes al instante el PDF «Día 0» y el enlace al canal privado de Telegram.';
   } else {
-    $('barra').innerHTML = 'Inscripciones abiertas hasta el domingo 22 a las 23:59 · <span class="plazas">' + textoPlazas + '</span>';
+    $('barra').innerHTML = 'Inscripciones abiertas hasta el ' + dia(CIERRE) + ' a las 23:59 · <span class="plazas">' + textoPlazas + '</span>';
     $('etiqueta').textContent = 'Precio';
     $('cifra').textContent = PRECIO;
-    $('nota').textContent = 'Las inscripciones cierran el ' + fecha(CIERRE) + ' a las 23:59. Empezamos el lunes 23.';
+    $('nota').textContent = 'Las inscripciones cierran el ' + fecha(CIERRE) + ' a las 23:59. Empezamos el ' + fecha(INICIO) + '.';
     botones.forEach(b => b.href = pago);
-    $('aviso').textContent = 'Pago único. Al pagar recibes al instante el PDF «Día 0» y el enlace al canal privado de Telegram; por eso, al recibirlos, pierdes el derecho de desistimiento.';
+    $('aviso').textContent = 'Pago único. Al pagar recibes al instante el PDF «Día 0» y el enlace al canal privado de Telegram.';
   }
 
   // ── Temporizador (sale de las mismas fechas; desaparece al cerrar) ──
   (function () {
     const fases = [
-      [abre, 'Abre en'],
       [finLanz, 'El precio de ' + PRECIO_LANZAMIENTO + ' termina en'],
       [cierra, 'Las inscripciones cierran en'],
     ];
