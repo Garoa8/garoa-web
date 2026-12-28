@@ -459,7 +459,7 @@
     $('cifra').textContent = PRECIO_LANZAMIENTO;
     $('nota').textContent = 'Precio de lanzamiento del ' + fecha(APERTURA) + ' al ' + fecha(FIN_LANZAMIENTO) + '. Después, ' + PRECIO + '.';
     inactivo('Muy pronto');
-    $('aviso').innerHTML = '¿Quieres que te avise cuando abra? <a href="ingredientes.html">Descarga mi guía gratis</a> y te escribo el ' + fecha(APERTURA) + '.';
+    $('aviso').textContent = '';
   } else if (enLanzamiento) {
     $('barra').innerHTML = anticipadoActivo
       ? 'Acceso anticipado La Pausa · ' + PRECIO_LANZAMIENTO + ' hasta el ' + dia(FIN_LANZAMIENTO) + ' · <span class="plazas">' + textoPlazas + '</span>'
