@@ -1,4 +1,4 @@
-const CACHE = 'garoa-v200';
+const CACHE = 'garoa-v151';
 const URLS = [
   '/',
   '/derechos-de-autor.html',
@@ -29,8 +29,7 @@ const URLS = [
 ];
 
 self.addEventListener('install', e => {
-  // cache:'reload' → siempre la versión recién subida, nunca la que el navegador tuviera guardada (19/12/2026)
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS.map(u => new Request(u, { cache: 'reload' })))));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS)));
   self.skipWaiting();
 });
 
